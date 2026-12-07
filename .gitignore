@@ -1,0 +1,7 @@
+# 개인 데이터: 절대 올리지 않기
+prefs.json
+daily.json
+limits_cache.json
+
+__pycache__/
+*.zip
