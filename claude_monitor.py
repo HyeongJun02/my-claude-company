@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.1.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.2.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
@@ -420,7 +420,9 @@ def change(op):
             hexc = lambda v: v if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v) else ""
             prefs["boss"] = {"name": str(op.get("name", "")).strip()[:12], "style": word(op.get("style")),
                              "hair": hexc(op.get("hair")), "skin": hexc(op.get("skin")), "sun": bool(op.get("sun")),
-                             "speed": word(op.get("speed")), "ghost": bool(op.get("ghost", True))}
+                             "speed": word(op.get("speed")), "ghost": bool(op.get("ghost", True)),
+                             "outfit": word(op.get("outfit")), "top": hexc(op.get("top")), "acc": hexc(op.get("acc")),
+                             "bot": hexc(op.get("bot")), "anywhere": bool(op.get("anywhere", True))}
         elif op.get("op") == "ack":
             p = next(ROOT.glob(f"*/{i}.jsonl"), None)
             if p is None:
@@ -433,6 +435,14 @@ def change(op):
                 p = next(ROOT.glob(f"*/{j}.jsonl"), None) if re.fullmatch(r"[0-9a-fA-F-]{8,64}", j) else None
                 if p is not None:
                     prefs["gone"][j] = p.stat().st_mtime
+        elif op.get("op") == "seat":  # 같은 방 안에서 자리 옮기기. 그 자리에 누가 있으면 서로 바꿈
+            seats, n, cur = prefs.setdefault("seats", {}), op.get("seat"), prefs.get("seats", {}).get(i)
+            if not cur or not isinstance(n, int) or isinstance(n, bool) or not 0 <= n < 200:
+                return False
+            for k, v in seats.items():
+                if k != i and list(v) == [cur[0], n]:
+                    seats[k] = [cur[0], cur[1]]
+            seats[i] = [cur[0], n]
         elif op.get("op") == "unhide":  # 퇴근한 직원 다시 부르기
             prefs["gone"].clear()
         elif op.get("op") == "unack":

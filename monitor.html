@@ -113,28 +113,33 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 #lobby .mat{position:absolute;left:0;top:50%;margin-top:-40px;width:26px;height:80px;background:#7a3b3b;border:3px solid #4a2222;border-left:0}
 #hall{grid-column:2/-2;grid-row:3;background:var(--hallf);box-shadow:inset 0 6px 0 #0000001f}
 #work{display:contents}
-.room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:76px 18px 24px;background:var(--floor);border:8px solid var(--wall2)}
-.room.bot{padding:86px 18px 18px}.room{box-shadow:inset 0 0 0 2px #ffffff12,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
-.door{position:absolute;left:50%;width:76px;margin-left:-38px;height:8px;background:var(--hallf)}.room.top .door{bottom:-8px}.room.bot .door{top:-8px}
+.room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:84px 18px 24px;background:var(--floor);border:8px solid var(--wall2)}
+.room.bot{padding:92px 18px 18px}.room{box-shadow:inset 0 0 0 2px #ffffff12,inset 10px 0 0 #00000014,inset -10px 0 0 #00000014,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
+.door{position:absolute;left:24px;width:76px;height:8px;background:var(--hallf)}.room.top .door{bottom:-8px}.room.bot .door{top:-8px}
 /* 입체(3/4 시점): 벽은 앞면이 보이고, 가구 · 사람은 바닥에 그림자 */
 .room{--face:color-mix(in srgb,var(--wall2),#fff 20%);--base:color-mix(in srgb,var(--wall2),#000 30%)}
 .room::before,.room.top::after{content:"";position:absolute;pointer-events:none;
   background:linear-gradient(#ffffff24 0 2px,#0000 2px calc(100% - 7px),var(--base) 0),repeating-linear-gradient(90deg,#ffffff0b 0 12px,#0000 12px 24px),var(--face)}
-.room::before{z-index:0;left:0;right:0;top:0;height:40px;box-shadow:0 5px 0 #00000038}  /* 방 안쪽 윗벽 */
+.room::before{z-index:0;left:0;right:0;top:0;height:60px;box-shadow:0 6px 0 #00000040;  /* 방 안쪽 뒷벽: 벽지 · 몰딩 · 아래 징두리 판 · 걸레받이 */
+  background:linear-gradient(#ffffff26 0 2px,#0000 2px 32px,#ffffff1f 32px 34px,#00000038 34px 36px,#0000002a 36px 52px,var(--base) 52px),repeating-linear-gradient(90deg,#ffffff0d 0 10px,#0000 10px 20px) 0 0/100% 32px no-repeat,repeating-linear-gradient(90deg,#0000 0 30px,#00000026 30px 32px) 0 36px/100% 16px no-repeat,var(--face)}
 .room.top::after{z-index:0;left:-8px;right:-8px;top:calc(100% + 8px);height:16px;box-shadow:0 4px 0 #00000030}  /* 복도 쪽으로 보이는 아랫벽 앞면 */
-.door{z-index:1;box-shadow:inset 3px 0 0 #00000038,inset -3px 0 0 #00000038}.room.top .door{bottom:-24px;height:24px}.room.bot .door{height:48px}
+.door{z-index:1;box-shadow:inset 3px 0 0 #00000038,inset -3px 0 0 #00000038}.room.top .door{bottom:-24px;height:24px}.room.bot .door{height:68px}
 .who:is(.walk,.wait) .spr::before,#boss .spr::before{content:"";position:absolute;z-index:-1;left:11px;right:11px;bottom:-3px;height:8px;border-radius:50%;background:#00000052}
 .ldoor{position:absolute;left:-8px;width:8px;background:var(--hallf)}
-.dp{position:absolute;z-index:9;left:calc(50% + 46px);display:flex;align-items:center;gap:6px;max-width:calc(100% - 60px);padding:3px 8px 2px;background:#f3ede1;border:3px solid #6b5a43;color:#141413;
-  font-size:calc(11px/var(--z));white-space:nowrap;cursor:pointer;box-shadow:2px 2px 0 #00000055}
-.room.top .dp{top:calc(100% + 6px)}.room.bot .dp{bottom:calc(100% + 6px)}
-.dp .sq{flex:none;width:9px;height:9px;background:var(--pc)}.dp .nm{overflow:hidden;text-overflow:ellipsis}.dp .cn{display:flex;gap:5px;color:#57534e}.dp .cn span{display:inline-flex;align-items:center;gap:2px}.dp .cn i{width:6px;height:6px;background:var(--s)}
+.dp{position:absolute;z-index:9;right:16px;top:12px;display:flex;align-items:center;gap:7px;max-width:calc(100% - 140px);padding:4px 10px 3px 8px;background:#1f1d25;border:3px solid #0f0e13;color:#f4f4f5;
+  font-size:calc(11px/var(--z));white-space:nowrap;cursor:pointer;border-bottom-width:6px;border-bottom-color:#08070a;box-shadow:inset 0 2px 0 #3b3846,inset 4px 0 0 var(--pc),0 5px 0 #00000059}
+
+.dp .sq{display:none}.dp .nm{overflow:hidden;text-overflow:ellipsis}.dp .cn{display:flex;gap:5px;color:#a1a1aa}.dp .cn span{display:inline-flex;align-items:center;gap:2px}.dp .cn i{width:6px;height:6px;background:var(--s)}
 .dp .lamp2{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3a46}.dp.call .lamp2{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:scr2 1.2s steps(2) infinite}
-.dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.06)}
+.dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.25)}
 #boss{position:absolute;z-index:8;pointer-events:none}#boss svg{display:block}#boss.l .spr{transform:scaleX(-1)}
 /* Space: 사장 회초리 (심심할 때). 막대가 휙 → 가까운 직원이 움찔하며 한마디 */
-#boss .stick{display:none;position:absolute;z-index:-1;left:38px;top:2px;width:4px;height:36px;background:linear-gradient(#c08d63,#7a4a24);border:1px solid #3a2414;transform-origin:50% 100%}
-#boss.whip .stick{display:block;animation:whip .3s steps(4) forwards}#boss.whip.l .stick{left:6px;animation-name:whipL}
+#boss .stick{display:none;position:absolute;z-index:2;left:37px;top:-16px;width:6px;height:54px;background:linear-gradient(90deg,#ffe0a8 0 2px,#d9984f 2px);border:2px solid #3a2414;border-radius:3px 3px 1px 1px;transform-origin:50% 100%}
+#boss::after{content:"";display:none;position:absolute;z-index:1;left:-13px;top:-17px;width:110px;height:110px;box-sizing:border-box;border-radius:50%;border:7px solid #0000;border-top-color:#fff6e8d9;border-right-color:#fff6e866;pointer-events:none}  /* 휙 궤적 */
+#boss.whip::after{display:block;animation:swoosh .32s steps(4) forwards}#boss.whip.l::after{left:-46px;transform:scaleX(-1)}@keyframes swoosh{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.pow{position:absolute;z-index:24;left:50%;top:14px;translate:-50% 0;pointer-events:none;font:400 calc(14px/var(--z)) "Galmuri11 Bold","Galmuri11",monospace;color:#fde047;text-shadow:2px 0 #141413,-2px 0 #141413,0 2px #141413,0 -2px #141413,2px 2px #141413;animation:pop .5s steps(5) forwards}
+.who.hit svg{animation:flash .4s steps(2)}@keyframes flash{0%,40%{filter:brightness(2.4) saturate(.2)}}
+#boss.whip .stick{display:block;animation:whip .2s steps(4) forwards}#boss.whip.l .stick{left:6px;animation-name:whipL}
 @keyframes whip{from{transform:rotate(-75deg)}to{transform:rotate(85deg)}}@keyframes whipL{from{transform:rotate(75deg)}to{transform:rotate(-85deg)}}
 .yell,.ouch{position:absolute;z-index:23;white-space:nowrap;pointer-events:none;font:400 calc(11px/var(--z)) "Galmuri11 Bold","Galmuri11",monospace;padding:2px 7px 1px;border:2px solid #141413;box-shadow:2px 2px 0 #00000080;animation:pop .7s steps(6) forwards}
 .yell{left:50%;bottom:calc(100% + 24px);background:#fff6e8;color:#141413;translate:-50% 0}
@@ -155,22 +160,30 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .board i{position:absolute;height:3px;background:#7a8ab8;left:8px}
 .sign{background:#f3ede1;border:4px solid #6b5a43;height:28px;padding:0 10px;display:flex;align-items:center;gap:6px;font-family:var(--px);font-size:12px;color:#141413;white-space:nowrap}
 .sign svg{width:18px;height:18px}h1 svg{width:24px;height:24px;vertical-align:-3px;margin-right:8px}
-/* 팀 자리: 4인 1조 십자 파티션 책상(포드). 위 두 자리는 앞을 보고, 아래 두 자리는 등을 보이고 앉음. 큰 팀은 포드 여러 개 */
-.ws{position:relative;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:64px 26px;max-width:calc(3*296px + 52px)}
-.pod{position:relative;display:grid;grid-template-columns:148px 148px;grid-template-rows:116px 172px;row-gap:10px}
-.pod::before{content:"";position:absolute;z-index:4;left:-4px;right:-4px;top:116px;height:10px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 0 2px 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 가로 파티션(아래로 앞면) */
-.pod::after{content:"";position:absolute;z-index:4;left:144px;width:8px;top:54px;height:150px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 2px 0 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 세로 파티션 */
-.seat{position:relative;width:148px;height:100%}
-.desk{position:absolute;z-index:2;top:22px;left:3px;right:3px;height:40px;background:#a8764f;border:3px solid #4a2f1e;border-bottom-width:9px;box-shadow:inset 0 3px 0 #c08d63,0 6px 0 #00000036}
-.seat.hi .desk{top:56px}.seat.hi .mon{top:62px}.seat.hi .mon::after{bottom:auto;top:-9px}.seat.hi .kb{top:50px}.seat.hi .chair{top:4px}.seat.hi .mug{top:96px}
-.seat .n{position:absolute;z-index:6;left:2px;right:2px;top:110px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;
-  font-size:calc(12px/var(--z));color:#fff6e8;font-family:"Galmuri11 Bold","Galmuri11",monospace;text-shadow:0 1px 0 #00000080}
-.seat.hi .n{top:-20px}
-#office.far .seat .n{display:none}
-#office .who.hi .tip,#office .who.lo .tip{left:50%;right:auto;transform:translateX(-50%);max-width:min(140px,calc(104px/var(--z)))}  /* 포드: 말풍선은 제자리 위·아래, 옆자리와 안 겹치게 */
-#office .who.hi .tip{bottom:calc(100% + 24px)}#office .who.lo .tip{bottom:auto;top:calc(100% + 42px)}
-.who.run.hi:not(.walk) .spr{animation:typ .5s steps(2) infinite}@keyframes typ{50%{transform:translateY(1px)}}
-.mon{position:absolute;z-index:3;top:0;left:50%;width:46px;margin-left:-23px;height:32px;background:#1c1b22;border:3px solid #0e0d12}
+/* 팀 자리: 4인 1조 십자 파티션 책상(포드). 네 명 모두 모니터를 보고 앉음(등이 보임) → 화면이 다 보임. 부르면 일어나 뒤돌아 손 듦. 큰 팀은 포드 여러 개 */
+.ws{position:relative;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:64px 26px;max-width:calc(3*320px + 52px)}
+.pod{position:relative;display:grid;grid-template-columns:160px 160px;grid-template-rows:132px 132px;row-gap:76px}
+.pod::before{content:"";position:absolute;z-index:4;left:-4px;right:-4px;top:182px;height:10px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 0 2px 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 가로 파티션(아래로 앞면) */
+.pod::after{content:"";position:absolute;z-index:4;left:156px;width:8px;top:12px;height:314px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 2px 0 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 세로 파티션 */
+.seat{position:relative;width:160px;height:100%}
+.desk{position:absolute;z-index:2;top:22px;left:3px;right:3px;height:38px;background:#a8764f;border:3px solid #4a2f1e;border-bottom:14px solid #7a5234;box-shadow:inset 0 3px 0 #c08d63,inset 0 -3px 0 #8f6240,0 3px 0 #4a2f1e,0 9px 0 #00000036}  /* 윗면 + 앞판 */
+.seat .n{position:absolute;z-index:6;left:50%;translate:-50% 0;max-width:150px;box-sizing:border-box;top:124px;padding:1px 6px 0;background:#16141cd9;border-radius:3px;box-shadow:0 2px 0 #00000040;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;
+  font-size:calc(12px/max(var(--z),.75));color:#fff6e8;font-family:"Galmuri11 Bold","Galmuri11",monospace;text-shadow:0 1px 0 #00000080}
+#office.far .seat .n{display:none}.seat .n:empty{display:none}.seat.call .n{color:var(--amber);box-shadow:inset 0 -2px 0 var(--amber),0 2px 0 #00000040}  /* 이름표: 작은 명찰, 손 든 자리는 노란 줄 */
+#office .who.lo .tip{display:none}  /* 자리에 앉은 직원: 긴 말풍선 대신 머리 위 이모트, 문구는 올렸을 때 #htip 으로 */
+#office #htip{display:none;z-index:50;pointer-events:none;bottom:auto;transform:translate(-50%,-100%);max-width:calc(170px/max(var(--z),.75))}#office #htip.on{display:block}#htip small{display:block}
+#htip.wait,#htip.block{border-color:var(--s)}#htip.wait b,#htip.block b{color:var(--s)}
+#htip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid #0000;border-top-color:#3a3a46}#htip:is(.wait,.block)::after{border-top-color:var(--s)}
+.emo{position:absolute;z-index:21;left:calc(100% - 8px);bottom:calc(100% - 20px);display:none;pointer-events:none;
+  min-width:1.9em;height:1.55em;padding:0 .3em;box-sizing:border-box;background:#fff6e8;border:2px solid #16141c;color:#16141c;
+  font:400 calc(13px/max(var(--z),.75))/1.2 var(--px);text-align:center;box-shadow:0 3px 0 #00000059}
+.emo::after{content:"";position:absolute;left:1px;top:100%;border:3px solid #0000;border-top-color:#16141c}
+.who.lo .emo{display:block}.who:is(.walk,.held,.idle) .emo{display:none}
+.who.run .emo::before{content:"";font-size:.6em;letter-spacing:.1em;vertical-align:.2em;animation:dots 1.2s steps(1) infinite}@keyframes dots{0%{content:"•"}33%{content:"••"}66%{content:"•••"}}
+.who.lo .emo[data-t]:not([data-t=""])::before{content:attr(data-t);animation:none}
+.who:is(.wait,.block) .emo{background:var(--s);animation:emob 1s steps(2) infinite}@keyframes emob{50%{transform:translateY(-3px)}}
+.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
+.mon{position:absolute;z-index:5;top:0;left:50%;width:46px;margin-left:-23px;height:32px;background:#1c1b22;border:3px solid #0e0d12}
 .mon::before{content:"";position:absolute;inset:3px;background:#2c2b36}
 .mon::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:6px;margin-left:-5px;background:#0e0d12}
 .seat.on .mon{box-shadow:0 0 12px #5eead455}.seat:not(.empty) :is(.mon,.desk,.kb,.chair){cursor:pointer}.seat:not(.empty):hover .mon{border-color:#5eead4aa}
@@ -180,13 +193,14 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .seat.done .mon::before{background:#3b3a6e}
 .kb{position:absolute;z-index:3;top:42px;left:50%;width:30px;margin-left:-15px;height:6px;background:#d9d6df;border:2px solid #8d8a96}
 .mug{position:absolute;z-index:3;top:36px;left:calc(50% + 38px);width:9px;height:9px;background:#f4f4f5;border:2px solid #9a9aa8}
-.chair{position:absolute;z-index:1;top:74px;left:50%;width:34px;margin-left:-17px;height:30px;background:#3d3b4d;border:3px solid #26252f;border-radius:4px;box-shadow:inset 0 -5px 0 #2c2b38,0 4px 0 #0000002e}
-.seat.empty.lo .chair{top:66px}.seat.empty.hi .chair{top:0}
+.chair{position:absolute;z-index:6;top:84px;left:50%;width:34px;margin-left:-17px;height:18px;background:#4a4860;border:3px solid #22212b;border-radius:7px 7px 3px 3px;box-shadow:inset 0 3px 0 #6b6985,inset 0 -4px 0 #3a384c}  /* 등받이: 앉은 사람 허리 앞에 옴 */
+.chair::after{content:"";position:absolute;left:50%;top:calc(100% + 3px);width:4px;height:5px;margin-left:-2px;background:#22212b;box-shadow:-9px 5px 0 #22212b,9px 5px 0 #22212b,0 5px 0 #22212b,0 9px 0 -1px #00000040}
+.seat.empty .chair{top:66px}
 .scr{position:absolute;inset:3px;z-index:1;display:none;overflow:hidden}.scr svg{display:block;width:100%;height:100%}
 .seat.on .scr{display:block;animation:flick 3s steps(2) infinite}@keyframes flick{50%{opacity:.82}}
 .pj{display:inline-block;max-width:100%;box-sizing:border-box;background:var(--pc);color:#fff;font-size:11px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:6px;text-shadow:0 1px 0 #0000004d;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* 프로젝트 이름표: 프로젝트 색 배경 + 흰 글자 */
 #office .pj{font-size:calc(11px/var(--z))}
-#office .tip{font-size:calc(11px/var(--z));max-width:calc(142px/var(--z))}#office .tip small{font-size:calc(10px/var(--z))}#office .who.team .tip{max-width:calc(104px/var(--z))}
+#office .tip{font-size:calc(11px/max(var(--z),.75));max-width:calc(142px/var(--z))}#office .tip small{font-size:calc(10px/max(var(--z),.75))}#office .who.run:not(.sel) .tip small{display:none}  /* 일하는 중은 한 줄, 확인 필요는 두 줄 */#office .who.team .tip{max-width:calc(104px/var(--z))}
 #office .sign{font-size:calc(12px/var(--z))}#office .wclock{font-size:calc(12px/var(--z))}
 .pj:empty{display:none}
 #lounge{grid-column:-2;grid-row:2/5;position:relative;border-left:8px solid var(--wall2);background:var(--lounge);min-height:320px}
@@ -207,6 +221,11 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .sofa{position:absolute;width:186px;height:58px;pointer-events:none}
 .sofa .bk{position:absolute;z-index:1;left:0;right:0;top:0;height:28px;background:#9b3d52;border:3px solid #5c2130;box-shadow:inset 0 4px 0 #b65168}
 .sofa .st{position:absolute;z-index:6;left:0;right:0;top:26px;height:30px;background:#86324a;border:3px solid #5c2130;border-left-width:14px;border-right-width:14px;box-shadow:inset 0 4px 0 #a2455d,0 6px 0 #00000036}
+#hall{position:relative}#hall::before{content:"";position:absolute;left:24px;right:24px;top:50%;height:44px;margin-top:-14px;pointer-events:none;  /* 복도 긴 카펫 */
+  background:linear-gradient(#0000 5px,#ffffff1c 5px 7px,#0000 7px calc(100% - 7px),#ffffff1c 0 calc(100% - 5px),#0000 0),#7a2f3ab0;border:3px solid #4a1c24;box-shadow:0 4px 0 #00000030}
+.vend{position:relative;width:36px;height:54px;background:#c43b3b;border:3px solid #6e1e1e;border-bottom-width:8px;box-shadow:inset 0 3px 0 #e05555,0 5px 0 #00000040}  /* 자판기 */
+.vend::before{content:"";position:absolute;left:3px;right:11px;top:4px;height:30px;border:2px solid #2a2f3d;background:linear-gradient(#0000 0 6px,#2a2f3d 6px 8px) 0 0/100% 8px,repeating-linear-gradient(90deg,#f87171 0 4px,#facc15 4px 8px,#60a5fa 8px 12px),#dbeafe}
+.vend::after{content:"";position:absolute;right:3px;top:8px;width:4px;height:12px;background:#2a2f3d;box-shadow:-20px 30px 0 4px #1d1a22}
 .rug{position:absolute;z-index:0;width:150px;height:54px;background:#c9b27a;border:4px solid #9a8452;box-shadow:inset 0 0 0 4px #b59d63}
 
 /* 직원(픽셀 스프라이트) */
@@ -214,7 +233,10 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .who .spr{position:relative}.who svg{display:block}
 .who .f1{position:absolute;left:0;top:0;opacity:0;animation:fr var(--fs,.45s) steps(1) infinite}
 @keyframes fr{50%{opacity:1}}
-.who.walk .spr{--fs:.3s}
+.who.walk .spr{--fs:.3s}.who:not(.idle){cursor:grab}
+.who.held{z-index:40;transition:none;cursor:grabbing;filter:drop-shadow(0 16px 0 #00000045)}.who.held .tip,.who.held .zz{display:none}  /* 잡힌 직원: 파닥파닥 */
+.who.held .spr{--fs:.12s;animation:flap .26s steps(2) infinite}@keyframes flap{0%{transform:rotate(-12deg) translateY(-3px)}50%{transform:rotate(12deg) translateY(1px)}}
+.who.walk.l .spr{transform:scaleX(-1)}.who.front{z-index:9}  /* front: 사장보다 아래(앞)에 선 직원은 사장을 가림 */
 .who.wait:not(.walk) .spr{animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateY(-3px)}}
 .who.block:not(.walk) .spr{animation:jit .3s steps(2) infinite}@keyframes jit{50%{transform:translateX(2px)}}
 .who.sel::after{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;bottom:-6px;height:12px;border:2px dashed var(--mint);border-radius:50%}
@@ -265,6 +287,8 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 .bst{grid-template-columns:repeat(4,minmax(0,1fr))}.bst .th{justify-items:center}.bst .th svg{display:block}
 .sw2s{display:flex;flex-wrap:wrap;gap:7px}.sw2{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid #ffffff2e;cursor:pointer}.sw2.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .pp.ch{text-decoration:none}
+.cpick{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.cpick label{display:flex;align-items:center;gap:6px}.cpick input{width:28px;height:24px;padding:0;border:1px solid #ffffff2e;border-radius:6px;background:none;cursor:pointer}.cpick input::-webkit-color-swatch-wrapper{padding:2px}.cpick input::-webkit-color-swatch{border:0;border-radius:4px}
+.sw2.co{width:30px;background:linear-gradient(var(--a) 0 50%,var(--b) 50% 75%,var(--c) 75%)}
 #ed{padding:0;border:0;background:none;color:var(--fg);width:min(480px,calc(100vw - 24px));max-width:none;overflow:visible}
 #ed::backdrop{background:#0b0b0ab8;backdrop-filter:blur(3px)}
 #ed .ph small{font-family:var(--px);font-weight:400;font-size:10px;color:var(--mute)}
@@ -290,7 +314,7 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 .pps{display:flex;flex-wrap:wrap;gap:6px}
 .pp{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:#78716c;cursor:pointer;text-decoration:line-through}
 .pp.on{color:var(--fg);border-color:#5eead455;background:#5eead40d;text-decoration:none}
-#office[data-off~=plant] .k-plant,#office[data-off~=lamp] .k-lamp,#office[data-off~=cooler] .k-cooler,#office[data-off~=rug] .k-rug,#office[data-off~=shelf] .shelf,
+#office[data-off~=plant] .k-plant,#office[data-off~=vend] .k-vend,#office[data-off~=rug] #hall::before,#office[data-off~=lamp] .k-lamp,#office[data-off~=cooler] .k-cooler,#office[data-off~=rug] .k-rug,#office[data-off~=shelf] .shelf,
 #office[data-off~=coffee] .coffee,#office[data-off~=mug] .mug,#office[data-off~=win] .win,#office[data-off~=clock] .wclock{display:none}
 .mdl{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:0 6px;border-radius:4px;font:400 10.5px/17px var(--px);color:var(--mc);border:1px solid color-mix(in srgb,var(--mc) 45%,transparent);
   background:color-mix(in srgb,var(--mc) 8%,transparent);vertical-align:2px;white-space:nowrap;flex:none}.mdl i{font-style:normal;color:var(--mute)}
@@ -379,7 +403,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
       <div id="wall"><div class="win"></div><div class="win"></div><div class="sign"><span class="spark-logo"></span><span id="coSign">Claude Co.</span></div><div class="win"></div><span class="wclock" id="wclock"></span></div>
       <div id="lobby"><span class="tag">로비</span><div class="mat"></div></div>
       <div id="hall"></div>
-      <div id="work"></div>
+      <div id="work"></div><div id="htip" class="tip"><b></b><small></small></div>
       <div id="lounge"><span class="tag">휴게실</span><div class="shelf"></div><div class="coffee"></div><div class="ldoor"></div></div>
       <div id="boss"><span class="lbl" id="bossLbl">사장</span><i class="stick"></i><div class="spr"></div></div>
     </div></div>
@@ -414,10 +438,11 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
     <div class="fs">
       <label>이름<input type="text" id="boName" maxlength="12" placeholder="사장" autocomplete="off"><small>머리 위 이름표 · 비우면 사장</small></label>
       <div class="fl">옷<div class="ths bst" id="boSt"></div></div>
+      <div class="fl">색<div class="sw2s" id="boCo"></div><div class="cpick" id="boCp"></div><small>조합을 고르거나 상의 · 포인트 · 하의를 하나씩 골라요</small></div>
       <div class="fl">머리<div class="sw2s" id="boHr"></div></div>
       <div class="fl">피부<div class="sw2s" id="boSk"></div></div>
       <div class="fl">소품<div class="pps" id="boAc"></div></div>
-      <div class="fl">걷기<div class="pps" id="boMv"></div><small>벽 통과를 켜면 벽 · 책상을 지나다녀요</small></div>
+      <div class="fl">걷기<div class="pps" id="boMv"></div><small>벽 통과: 벽 · 책상을 지나다녀요 · 어디서든 WASD: 지도를 안 눌러도 사무실이 화면에 보이면 걸어요(글 쓰는 칸 제외)</small></div>
     </div></div>
   <div class="ef"><span class="grow"></span><button type="button" class="pen" onclick="boCancel()">취소</button><button class="ok" value="save">저장</button></div>
 </form></dialog>
@@ -491,7 +516,7 @@ const THEMES={
   tile:{label:"타일",hall:"repeating-conic-gradient(#8a8578 0 25%,#7d786c 0 50%) 0 0/28px 28px",floor:"repeating-conic-gradient(#5d6b6c 0 25%,#536061 0 50%) 0 0/36px 36px",lounge:"repeating-linear-gradient(90deg,#7a5a3c 0 22px,#6b4e33 22px 24px)",wall:"#30363a",wall2:"#454e53"},
   night:{label:"나이트",hall:"repeating-conic-gradient(#232038 0 25%,#1f1c33 0 50%) 0 0/28px 28px",floor:"repeating-linear-gradient(0deg,#2c2645 0 22px,#25203b 22px 24px)",lounge:"repeating-conic-gradient(#1f2547 0 25%,#1b2040 0 50%) 0 0/24px 24px",wall:"#16142a",wall2:"#2a2746"},
   green:{label:"그린",hall:"repeating-conic-gradient(#4f4a42 0 25%,#49443c 0 50%) 0 0/28px 28px",floor:"repeating-conic-gradient(#3f5d49 0 25%,#3a5643 0 50%) 0 0/12px 12px",lounge:"repeating-linear-gradient(0deg,#6e4c34 0 22px,#5d3f2b 22px 24px)",wall:"#25302a",wall2:"#36443b"}};
-const PROPS=[["plant","화분"],["lamp","스탠드"],["cooler","정수기"],["rug","카펫·테이블"],["shelf","책장"],["coffee","커피머신"],["mug","머그컵"],["win","창문"],["clock","벽시계"]];
+const PROPS=[["plant","화분"],["vend","자판기"],["lamp","스탠드"],["cooler","정수기"],["rug","카펫·테이블"],["shelf","책장"],["coffee","커피머신"],["mug","머그컵"],["win","창문"],["clock","벽시계"]];
 let company={},coTmp=null;
 const coName0=c=>c.name||"Claude Company";
 function applyCompany(c){
@@ -654,8 +679,8 @@ const projColor=f=>projects[f]||SHIRT[hsh(f||"?")%SHIRT.length];
 function pal(s){const n=hsh(s.id),c=colors[s.id]||{},T=projColor(s.folder);
   return {H:c.hair||HAIR[n%HAIR.length],S:SKIN[(n>>>9)%SKIN.length],E:"#16141c",T,t:shade(T),A:c.point||c.shirt||POINT[(n>>>4)%POINT.length],P:"#34384c",K:"#16141c"}}
 const plant=()=>svg(SPR.plant,{g:"#3f8f4f",G:"#5fbf6a",p:"#8a5a3b",P:"#b0764c"},3);
-const hiRow=s=>s.state!="idle"&&s.seat%4<2;  // 포드 위 두 자리 = 앞을 보고 앉음
-const pose=(s,walking)=>walking?["walkA","walkB"]:s.state=="run"?(hiRow(s)?["sit"]:["backA","backB"]):s.state=="block"?(hiRow(s)?["sit"]:["backA"]):s.state=="wait"?["hand"]:["sit"];
+const WALKF={down:["walkA","walkB"],up:["upA","upB"],left:["sideA","sideB"],right:["sideA","sideB"]};
+const pose=(s,dir)=>dir?WALKF[dir]:s.state=="run"?["backA","backB"]:s.state=="block"?["backA"]:s.state=="wait"?["hand"]:["sit"];
 
 // 직원 한 명의 작업 내용 (오른쪽 상세 = full, 아래 명부 = 요약)
 const RANK={run:0,block:1,wait:1,idle:2};
@@ -719,7 +744,7 @@ function render(d){
   const slots=Object.keys(team).map(Number),shape=slots.map(i=>i+":"+team[i]).join();
   if(work.dataset.shape!=shape){work.dataset.shape=shape;office.style.setProperty("--cols",Math.max(1,Math.ceil(slots.length/2)));
     work.innerHTML=slots.map((i,q)=>{const pods=Math.ceil(team[i]/4),top=q%2==0;
-      const h=Array.from({length:pods},(_,p)=>`<div class="pod">${[0,1,2,3].map(k=>{const b=`seat ${k<2?"hi":"lo"} ${k%2?"r":"l"}`;
+      const h=Array.from({length:pods},(_,p)=>`<div class="pod">${[0,1,2,3].map(k=>{const b=`seat lo ${k%2?"r":"l"}`;
         return `<div class="${b} empty" data-b="${b}" id="w${i}s${p*4+k}"><div class="desk"></div><div class="mon"><div class="scr"></div></div><div class="kb"></div><div class="chair"></div><div class="n"></div></div>`}).join("")}</div>`).join("");
       return `<div class="room ${top?"top":"bot"}" id="w${i}" style="grid-column:${2+Math.floor(q/2)};grid-row:${top?2:4}"><div class="ws">${h}</div><div class="door"></div><div class="dp"></div></div>`}).join("")}
   work.querySelectorAll(".seat").forEach(e=>{e.className=e.dataset.b+" empty";e.querySelector(".mug")?.remove()});
@@ -743,57 +768,87 @@ function render(d){
       if(hsh(s.id)%3==0)seat.insertAdjacentHTML("beforeend",`<div class="mug"></div>`);
     }
     let c=chars[s.id];
-    if(!c){c=chars[s.id]=document.createElement("div");c.innerHTML=`<div class="tip"><b></b><small></small></div><div class="zz">z Z</div><div class="spr"></div>`;
-      const id=s.id;c.onclick=()=>pick(id);c.ondblclick=()=>edit(id);
+    if(!c){c=chars[s.id]=document.createElement("div");c.innerHTML=`<div class="tip"><b></b><small></small></div><i class="emo"></i><div class="zz">z Z</div><div class="spr"></div>`;c.dataset.id=s.id;
+      const id=s.id;c.onclick=()=>{if(!dragged)pick(id)};c.ondblclick=()=>edit(id);
       office.appendChild(c)}
     const walking=c.classList.contains("walk");
-    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.state=="idle"?"":hiRow(s)?" hi":" lo");
+    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.id==heldId?" held":"")+(s.state=="idle"?"":" lo");
     c.querySelector(".tip b").textContent=s.ask?"? 골라 주세요":s.state=="wait"?"✓ 확인해 주세요":s.state=="block"?(s.label.startsWith("질문")?"? 답을 기다려요":"! 승인 대기 중?"):s.acked?"확인 받음 · 휴식":s.state=="idle"?"휴식 중":(s.actions[0]?verb(s.actions[0]):"생각 중…");
     c.querySelector(".tip small").textContent=s.stuck||(s.state=="idle"?`${title(s)} · ${pname(s.folder)}`:`${title(s)}${s.model?" · "+mname(s.model)+(s.effort?" "+s.effort:""):""}`);
-    setPose(c,s,walking);
+    c.querySelector(".emo").dataset.t=s.ask||s.state=="block"?"?":s.state=="wait"?"!":"";
+    setPose(c,s,walking||s.id==heldId);
   }
+  if(htip.dataset.id)showTip(chars[htip.dataset.id]);
   place();nav();near();if(!work.dataset.cam&&!document.body.classList.contains("list")){work.dataset.cam=1;setZ(Z,true)}  // 처음 한 번: 배율 적용 + 사장 쪽으로 카메라
   renderList(pf?d.filter(s=>s.folder==pf):d);
 }
 function setPose(c,s,walking){
-  const p=pal(s),fr=pose(s,walking),key=fr.join()+p.T+p.H+p.A;if(c.dataset.pose==key)return;c.dataset.pose=key;
+  const p=pal(s),fr=pose(s,walking&&(c.dataset.dir||"down")),key=fr.join()+p.T+p.H+p.A;if(c.dataset.pose==key)return;c.dataset.pose=key;
   c.querySelector(".spr").innerHTML=svg(SPR[fr[0]],p)+(fr[1]?`<div class="f1">${svg(SPR[fr[1]],p)}</div>`:"");
 }
 function walk(c,s){  // 걷기는 시간으로 끝냄 (transitionend는 탭이 가려져 있으면 안 올 수 있음)
-  c.classList.add("walk");setPose(c,s,true);clearTimeout(c.wt);
+  c.classList.add("walk");c.classList.toggle("l",c.dataset.dir=="left");setPose(c,s,true);clearTimeout(c.wt);
   c.wt=setTimeout(()=>{c.classList.remove("walk");rerender()},1900);
 }
 const at=e=>{let x=0,y=0;while(e&&e!=office){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]};  // 사무실 안 좌표
 // ── 사장(나): WASD · 방향키로 복도와 방을 걸어다님. 벽 · 책상 · 소파는 못 지나감. E로 가까운 직원에게 말 걸기 ──
 const BACKW=[...SPR.backA.slice(0,7),".StTTTTTTtS.",".STTTTTTTTS.",".StTTTTTTtS.",".S.TTTTTT.S."];
-const BOSSF={down:[SPR.walkA,SPR.walkB],up:[[...BACKW,"...PPPPPP...","...PP..PP...","..PP....PP..","..KK....KK.."],[...BACKW,"...PPPPPP...","....PPPP....","....PPPP....","....KKKK...."]]};
+SPR.upA=[...BACKW,"...PPPPPP...","...PP..PP...","..PP....PP..","..KK....KK.."];SPR.upB=[...BACKW,"...PPPPPP...","....PPPP....","....PPPP....","....KKKK...."];
+const HEADR=["....HHHH....","..HHHHHHH...",".HHHHHHHHH..",".HHHHHSSSS..",".HHHHSSSESS.","..HHSSSSSSS.","...HSSSSS..."];  // 옆모습(오른쪽 봄)
+SPR.sideA=[...HEADR,"...tTTTTA...","...TTTTTT...","..STTTTTT...","...tTTTTt...","...PPPPPP...","..PP...PP...",".PP.....PP..",".KK.....KKK."];
+SPR.sideB=[...HEADR,"...tTTTTA...","...TTTTTT...","...TTTTTTS..","...tTTTTt...","...PPPPPP...","....PPP.....","....PPP.....","....KKKK...."];
+const BOSSF={down:[SPR.walkA,SPR.walkB],up:[SPR.upA,SPR.upB],side:[SPR.sideA,SPR.sideB]};
 // 사장 꾸미기: 옷(몸 · 넥타이 · 바지 색) · 머리 · 피부 · 선글라스, 걷는 속도 · 벽 통과. 고르는 동안 사무실에 바로 보이고, 취소하면 원래대로
 const BSTY={suit:{label:"남색 정장",T:"#2a2f3d",t:"#1d212b",A:"#d97757",P:"#22252f"},black:{label:"검정 정장",T:"#1c1c21",t:"#111114",A:"#c0392b",P:"#151518"},
   gray:{label:"회색 정장",T:"#6b6f7a",t:"#565a64",A:"#1f2a44",P:"#4a4e58"},shirt:{label:"셔츠",T:"#eef0f3",t:"#c9ccd3",A:"#3b5bdb",P:"#8a7a5a"},
   hoodie:{label:"주황 후드",T:"#d97757",t:"#b25c40",A:"#d97757",P:"#2f3542"},knit:{label:"니트",T:"#c8b69a",t:"#a8977c",A:"#c8b69a",P:"#3d3b4d"},
   mint:{label:"민트 티",T:"#5eead4",t:"#3fbfa9",A:"#5eead4",P:"#2a2f3d"},purple:{label:"보라 셋업",T:"#6d4bb8",t:"#553a92",A:"#f5d90a",P:"#3b2a63"}};
 const BHAIR=["#1d1a17",...HAIR],SPEEDS={slow:["느리게",150],normal:["보통",240],fast:["빠르게",380]};
-const bossPal=c=>({H:c.hair||BHAIR[0],S:c.skin||SKIN[0],E:"#16141c",K:"#0e0d12",...(BSTY[c.style]||BSTY.suit)});
-const sunRows=r=>r.map((x,i)=>i==4?".HSEEEEEESH.":x);  // 선글라스: 눈 줄을 검정 띠로
-let BOSSP=bossPal({}),bossSun=false,ghost=true,speed=240,bossCfg={},bossJ="",boTmp=null;
-function applyBoss(c){BOSSP=bossPal(c);bossSun=!!c.sun;ghost=c.ghost!==false;speed=(SPEEDS[c.speed]||SPEEDS.normal)[1];bossLbl.textContent=c.name||"사장";bossFr="";drawBoss(false)}
+const bossPal=c=>{const b=BSTY[c.style]||BSTY.suit,T=c.top||b.T;  // 색: 조합(style) 위에 상의 · 포인트 · 하의를 하나씩 덮어씀
+  return {H:c.hair||BHAIR[0],S:c.skin||SKIN[0],E:"#16141c",K:"#0e0d12",W:"#f4f4f5",G:"#15161f",g:"#9ae6ff",k:"#d4a72c",f:"#2b2d3a",R:"#d63c3c",r:"#a52a2a",T,t:c.top?shade(T,.8):b.t,A:c.acc||b.A,P:c.bot||b.P}};
+// 옷 모양: 기본 그림(정장)의 몸(7~10줄) · 다리(11~14줄)를 바꿔 그림. d=down/up/side
+const OUTFIT={suit:"정장",tee:"티셔츠",tank:"런닝",track:"츄리닝",overall:"멜빵",robe:"목욕 가운",cape:"히어로 망토",swim:"수영복",santa:"산타"};
+function dress(rows,o,d){
+  const sub=(r,m)=>[...r].map(c=>m[c]??c).join(""),put=(r,cols,c)=>[...r].map((x,j)=>cols.includes(j)&&x=="."?c:x).join("");
+  return rows.map((r,i)=>{const B=i>=7&&i<=10,L=i>=11;
+    switch(o){
+      case "tee":return B?sub(r,{A:"T"}):r;
+      case "tank":return B?sub(r,{t:"S",A:"T"}):r;
+      case "track":return B?sub(r,{t:"A",A:"T"}):L?sub(r,{K:"W"}):r;
+      case "overall":return i==7?r:B?sub(r,{T:"A",t:"A"}):L?sub(r,{P:"A"}):r;
+      case "robe":return i==9?sub(r,{T:"A",t:"A",A:"A"}):B?sub(r,{A:"S"}):i==11?sub(r,{P:"T"}):L?sub(r,{P:"S",K:"A"}):r;
+      case "cape":return d=="up"?(B?sub(r,{T:"A",t:"A"}):i<=12&&L?sub(r,{P:"A"}):r):(B||i<=12)&&i>=7?put(r,d=="side"?[0,1,2]:[0,1,10,11],"A"):r;
+      case "swim":return i==10?".TTWWTTWWTT.":B?sub(r,{T:"S",t:"S",A:"S"}):i==11?sub(r,{P:"A"}):L?sub(r,{P:"S",K:"S"}):r;  // 튜브 끼고 맨발
+      case "santa":  // 빨간 모자(방울) · 흰 수염 · 검은 벨트
+        if(i==0)return "....RRRRRWW.";if(i==1)return "..RRRRRRRR..";if(i==2)return ".WWWWWWWWWW.";
+        if(d=="down"&&i==5)return "..WWSSSSWW..";if(d=="down"&&i==6)return "...WWWWWW...";if(d=="side"&&i==5)return "..HHSSSWWWW.";if(d=="side"&&i==6)return "...HWWWWW...";
+        return i==9?sub(r,{T:"K",t:"K",A:"k"}):B?sub(r,{T:"R",t:"r",A:"W"}):L?sub(r,{P:"R"}):r;
+      default:return r}})}
+
+const sunRows=(r,side)=>r.map((x,i)=>i==4?(side?".HHHHffGgGS.":".HGgGffGgGH."):i==5?(side?"..HHSSSGGSS.":"..GGSSSSGG.."):x);  // 보잉 선글라스: 아래가 둥근 렌즈 둘 · 반짝  // 선글라스: 눈 줄을 검정 띠로
+let BOSSP=bossPal({}),bossSun=false,ghost=true,speed=150,anywhere=true,outfit="suit",bossCfg={},bossJ="",boTmp=null;
+function applyBoss(c){BOSSP=bossPal(c);bossSun=!!c.sun;ghost=c.ghost!==false;speed=(SPEEDS[c.speed]||SPEEDS.slow)[1];anywhere=c.anywhere!==false;khint.innerHTML=anywhere?"<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리":"지도를 누르면 <b>WASD</b>로 걸어요";outfit=OUTFIT[c.outfit]?c.outfit:"suit";bossLbl.textContent=c.name||"사장";bossFr="";drawBoss(false)}
 function boDraw(){
-  const P=bossPal(boTmp),front=r=>boTmp.sun?sunRows(r):r,on=(a,b)=>a==b?" on":"";
+  const P=bossPal(boTmp),o=boTmp.outfit||"suit",front=(r,k=o)=>{r=dress(r,k,"down");return boTmp.sun?sunRows(r):r},on=(a,b)=>a==b?" on":"";
   boPv.innerHTML=svg(front(SPR.walkB),P,6)+`<b style="--pc:var(--acc)">${esc(boTmp.name||"사장")}</b>`;
-  boSt.innerHTML=Object.entries(BSTY).map(([k,st])=>`<button type="button" class="th${on(boTmp.style||"suit",k)}" data-k="${k}">${svg(front(SPR.walkB),{...P,...st},3)}${st.label}</button>`).join("");
+  boSt.innerHTML=Object.entries(OUTFIT).map(([k,l])=>`<button type="button" class="th${on(o,k)}" data-o="${k}">${svg(front(SPR.walkB,k),P,3)}${l}</button>`).join("");
+  boCo.innerHTML=Object.entries(BSTY).map(([k,st])=>`<button type="button" class="sw2 co${!boTmp.top&&!boTmp.acc&&!boTmp.bot&&(boTmp.style||"suit")==k?" on":""}" data-k="${k}" title="${st.label}" style="--a:${st.T};--b:${st.A};--c:${st.P}"></button>`).join("");
+  boCp.innerHTML=[["top","T","상의"],["acc","A","포인트"],["bot","P","하의"]].map(([k,c,l])=>`<label><input type="color" data-c="${k}" value="${P[c]}">${l}</label>`).join("");
   boHr.innerHTML=BHAIR.map(h=>`<button type="button" class="sw2${on(boTmp.hair||BHAIR[0],h)}" data-v="${h}" style="background:${h}" title="머리색"></button>`).join("");
   boSk.innerHTML=SKIN.map(h=>`<button type="button" class="sw2${on(boTmp.skin||SKIN[0],h)}" data-v="${h}" style="background:${h}" title="피부색"></button>`).join("");
   boAc.innerHTML=`<button type="button" class="pp${boTmp.sun?" on":""}" data-t="sun">선글라스</button>`;
-  boMv.innerHTML=Object.entries(SPEEDS).map(([k,[l]])=>`<button type="button" class="pp ch${on(boTmp.speed||"normal",k)}" data-s="${k}">${l}</button>`).join("")+
-    `<button type="button" class="pp${boTmp.ghost!==false?" on":""}" data-t="ghost">벽 통과</button>`;
+  boMv.innerHTML=Object.entries(SPEEDS).map(([k,[l]])=>`<button type="button" class="pp ch${on(boTmp.speed||"slow",k)}" data-s="${k}">${l}</button>`).join("")+
+    `<button type="button" class="pp${boTmp.ghost!==false?" on":""}" data-t="ghost">벽 통과</button><button type="button" class="pp${boTmp.anywhere!==false?" on":""}" data-t="anywhere">어디서든 WASD</button>`;
   applyBoss(boTmp);
 }
-function boOpen(){boTmp={name:"",style:"suit",hair:"",skin:"",sun:false,speed:"normal",ghost:true,...structuredClone(bossCfg)};boName.value=boTmp.name;boDraw();bo.showModal();boName.focus()}
+function boOpen(){boTmp={name:"",style:"suit",outfit:"suit",top:"",acc:"",bot:"",hair:"",skin:"",sun:false,speed:"slow",ghost:true,anywhere:true,...structuredClone(bossCfg)};boName.value=boTmp.name;boDraw();bo.showModal();boName.focus()}
 function boCancel(){bo.close();applyBoss(bossCfg)}
 async function boSave(){boTmp.name=boName.value.trim();bossCfg=boTmp;applyBoss(bossCfg);await change({op:"boss",...bossCfg})}
-bo.onclick=e=>{if(e.target==bo)return boCancel();const b=e.target.closest("button[data-k],button[data-v],button[data-s],button[data-t]");if(!b)return;
-  if(b.dataset.k)boTmp.style=b.dataset.k;else if(b.dataset.v)boTmp[b.parentElement==boHr?"hair":"skin"]=b.dataset.v;else if(b.dataset.s)boTmp.speed=b.dataset.s;
-  else boTmp[b.dataset.t]=b.dataset.t=="ghost"?boTmp.ghost===false:!boTmp[b.dataset.t];boDraw()};
+bo.onclick=e=>{if(e.target==bo)return boCancel();const b=e.target.closest("button[data-k],button[data-v],button[data-s],button[data-t],button[data-o]");if(!b)return;
+  if(b.dataset.o)boTmp.outfit=b.dataset.o;else if(b.dataset.k){boTmp.style=b.dataset.k;boTmp.top=boTmp.acc=boTmp.bot=""}else if(b.dataset.v)boTmp[b.parentElement==boHr?"hair":"skin"]=b.dataset.v;else if(b.dataset.s)boTmp.speed=b.dataset.s;
+  else boTmp[b.dataset.t]=b.dataset.t=="ghost"||b.dataset.t=="anywhere"?boTmp[b.dataset.t]===false:!boTmp[b.dataset.t];boDraw()};
+boCp.oninput=e=>{const k=e.target.dataset.c;if(!k)return;boTmp[k]=e.target.value;const P=bossPal(boTmp);applyBoss(boTmp);boPv.firstElementChild.outerHTML=svg((r=>boTmp.sun?sunRows(r):r)(dress(SPR.walkB,boTmp.outfit||"suit","down")),P,6)};  // 고르는 동안엔 미리보기만(목록 다시 그리면 색 고르는 창이 닫힘)
+boCp.onchange=()=>boDraw();
 boName.oninput=()=>{boTmp.name=boName.value.trim();boDraw()};
 bo.addEventListener("keydown",e=>{if(e.key=="Escape"){e.preventDefault();boCancel()}});
 let boss=JSON.parse(localStorage.boss||"null")||{x:0,y:0},bossDir="down",bossFr="",WALK=[],BLOCK=[],keys=new Set(),Z=+localStorage.z||.82,nearId="";
@@ -801,11 +856,11 @@ function nav(){  // 걸을 수 있는 곳(바닥) · 막힌 곳(책상 · 소파
   const R=e=>{const [x,y]=at(e);return [x,y,x+e.offsetWidth,y+e.offsetHeight]};
   const lb=R(lobby),lo=R(lounge);
   WALK=[[lb[0]+8,lb[1],lb[2],lb[3]],(r=>[r[0],r[1]+12,r[2],r[3]])(R(hall)),[lo[0]+8,lo[1],lo[2],lo[3]],
-    ...[...work.querySelectorAll(".room")].map(e=>{const r=R(e);return [r[0]+8,r[1]+40,r[2]-8,r[3]-8]}),  // 윗벽 앞면(40px)은 못 걸음
+    ...[...work.querySelectorAll(".room")].map(e=>{const r=R(e);return [r[0]+8,r[1]+60,r[2]-8,r[3]-8]}),  // 뒷벽(60px)은 못 걸음
 
     ...[...work.querySelectorAll(".door")].map(e=>{const r=R(e);return [r[0]+8,r[1]-14,r[2]-8,r[3]+14]}),
     (r=>[r[0]-14,r[1],r[2]+14,r[3]])(R(lounge.querySelector(".ldoor")))];
-  BLOCK=[...[...office.querySelectorAll(".pod")].map(e=>{const r=R(e);return [r[0]-4,r[1]+60,r[2]+4,r[1]+204]}),...sofas.map(e=>{const r=R(e);return [r[0],r[1]+10,r[2],r[3]]})];
+  BLOCK=[...[...office.querySelectorAll(".pod")].map(e=>{const r=R(e);return [r[0]-4,r[1]+10,r[2]+4,r[3]-24]}),...sofas.map(e=>{const r=R(e);return [r[0],r[1]+10,r[2],r[3]]})];
   if(!boss.x||!canGo(boss.x,boss.y))spawn();drawBoss();
 }
 const inR=(r,x,y)=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3];
@@ -814,9 +869,10 @@ const canGo=(x,y)=>ghost?x>11&&y>56&&x<office.offsetWidth-11&&y<office.offsetHei
 const okAt=(x,y)=>[[x-11,y],[x+11,y],[x-11,y-8],[x+11,y-8]].every(([a,b])=>WALK.some(r=>inR(r,a,b))&&!BLOCK.some(r=>inR(r,a,b)));
 function spawn(){boss={x:lobby.offsetLeft+lobby.offsetWidth/2+6,y:hall.offsetTop+hall.offsetHeight/2+30}}
 function drawBoss(moving){
-  const fr=BOSSF[bossDir=="up"?"up":"down"][moving?Math.floor(performance.now()/150)%2:1],key=bossDir+fr.length+(moving?Math.floor(performance.now()/150)%2:1);
-  if(key!=bossFr){bossFr=key;document.querySelector("#boss .spr").innerHTML=svg(bossSun&&bossDir!="up"?sunRows(fr):fr,BOSSP)}
+  const dd=bossDir=="up"||bossDir=="down"?bossDir:"side",fr=dress(BOSSF[dd][moving?Math.floor(performance.now()/150)%2:1],outfit,dd),key=bossDir+fr.length+(moving?Math.floor(performance.now()/150)%2:1);
+  if(key!=bossFr){bossFr=key;document.querySelector("#boss .spr").innerHTML=svg(bossSun&&bossDir!="up"?sunRows(fr,bossDir!="down"):fr,BOSSP)}
   const b=document.getElementById("boss");b.style.left=boss.x-24+"px";b.style.top=boss.y-60+"px";b.classList.toggle("l",bossDir=="left");
+  for(const c of office.querySelectorAll(".who")){const x=parseFloat(c.style.left)+24,y=parseFloat(c.style.top)+60;c.classList.toggle("front",Math.abs(x-boss.x)<44&&y>boss.y)}  // 2.5D: 사장보다 앞(아래)에 선 직원이 사장을 가림
 }
 function roomAt(x,y){for(const e of work.querySelectorAll(".room")){const [a,b]=at(e);if(inR([a,b,a+e.offsetWidth,b+e.offsetHeight],x,y))return e.dataset.f||""}return ""}
 function goRoom(f){  // 레일·명패: 그 방 문 안쪽(또는 로비)으로 순간이동
@@ -853,34 +909,63 @@ function step(t){
   requestAnimationFrame(step);
 }
 const KEYMAP={w:"up",arrowup:"up",s:"down",arrowdown:"down",a:"left",arrowleft:"left",d:"right",arrowright:"right"};
-camv.addEventListener("keydown",e=>{
-  if(e.target!=camv||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),dir=KEYMAP[k]||KEYMAP[e.code?.replace(/^Key/,"").toLowerCase()];
+function keyDown(e,out){  // out: 지도 밖에서 누름(어디서든 WASD) → 방향키 · 확대 키는 페이지에 양보
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),dir=KEYMAP[k]||KEYMAP[e.code?.replace(/^Key/,"").toLowerCase()];
+  if(out&&(k.startsWith("arrow")||!(dir||k=="e"||e.code=="KeyE"||k==" "||e.code=="Space")))return;
   if(dir){e.preventDefault();if(!running){running=true;requestAnimationFrame(step)}keys.add(dir);released.delete(dir)}
   else if(k=="e"||e.code=="KeyE"||k=="enter"){e.preventDefault();if(nearId)pick(nearId)}
   else if(k==" "||e.code=="Space"){e.preventDefault();if(!e.repeat)whip()}
   else if(k=="+"||k=="="){e.preventDefault();zoomBy(1)}else if(k=="-"||k=="_"){e.preventDefault();zoomBy(-1)}else if(k=="0"){e.preventDefault();zoomFit()}
-});
+}
+camv.addEventListener("keydown",e=>{if(e.target==camv)keyDown(e,false)});
+document.addEventListener("keydown",e=>{  // 어디서든 WASD: 글 쓰는 칸 · 열린 창이 없고 사무실이 화면에 보일 때만
+  if(!anywhere||e.target==camv||e.target.closest?.("input,textarea,select,[contenteditable]")||document.querySelector("dialog[open]")||document.body.classList.contains("list"))return;
+  const r=camv.getBoundingClientRect();if(r.bottom>40&&r.top<innerHeight-40)keyDown(e,true)});
+document.addEventListener("keyup",e=>{if(e.target!=camv){const dir=KEYMAP[e.key.toLowerCase()]||KEYMAP[e.code?.replace(/^Key/,"").toLowerCase()];if(dir)released.add(dir)}});
 camv.addEventListener("keyup",e=>{const dir=KEYMAP[e.key.toLowerCase()]||KEYMAP[e.code?.replace(/^Key/,"").toLowerCase()];if(dir)released.add(dir)});
 let hintT=0;const hint=h=>{khint.innerHTML=h;khint.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>khint.style.opacity=0,4000)};  // 잠깐 보였다 사라짐 (말풍선 안 가리게)
-camv.addEventListener("blur",()=>{keys.clear();hint("지도를 누르면 <b>WASD</b>로 걸어요")});
+camv.addEventListener("blur",()=>{if(!anywhere){keys.clear();hint("지도를 누르면 <b>WASD</b>로 걸어요")}});
 camv.addEventListener("focus",()=>hint("<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리 · <b>+ −</b> 확대"));
-camv.addEventListener("mouseenter",()=>{if(document.activeElement!=camv)hint("지도를 누르면 <b>WASD</b>로 걸어요")});
+camv.addEventListener("mouseenter",()=>{if(document.activeElement!=camv)hint(anywhere?"<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리":"지도를 누르면 <b>WASD</b>로 걸어요")});
 camv.addEventListener("mousedown",()=>setTimeout(()=>camv.focus({preventScroll:true})));
 camv.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoomBy(e.deltaY<0?1:-1)}},{passive:false});  // Ctrl + 휠: 확대 · 축소
 work.addEventListener("click",e=>{const dp=e.target.closest(".dp");if(dp)return setPf(dp.dataset.f);
   const id=e.target.closest(".seat:not(.empty)")?.querySelector(".n")?.dataset.id;if(id)pick(id)});  // 직원 자리(모니터 · 책상 · 의자)를 눌러도 그 직원
 const OUCH={run:["넵!! 일하는 중!","아야! 열일 중이에요","으악 하고 있어요!"],block:["허락만 해 주세요…","아얏! 승인 대기 중"],wait:["결재 좀 해 주세요!","아얏! 확인 부탁드려요"],idle:["헉 깼어요!","쉬는 중인데요…","으앗!"]};
-const pop=(el,cls,text)=>{const b=document.createElement("b");b.className=cls;b.textContent=text;el.appendChild(b);setTimeout(()=>b.remove(),700)};
-let whipT=0;
+const pop=(el,cls,text)=>{const b=document.createElement("b");b.className=cls;b.textContent=text;el.appendChild(b);setTimeout(()=>b.remove(),700);return b};
+let whipT=0,combo=0,heldId="",dragged=false;
+// 앉은 직원 문구: 올렸을 때만, 사무실 맨 위 층에 하나 띄움(의자 · 옆자리에 안 가려지게)
+function showTip(c){
+  if(!c||!c.classList.contains("lo")||c.matches(".walk,.held")){htip.className="tip";delete htip.dataset.id;return}
+  htip.dataset.id=c.dataset.id;htip.className="tip on "+(c.classList.contains("wait")?"wait":c.classList.contains("block")?"block":"");
+  htip.querySelector("b").textContent=c.querySelector(".tip b").textContent;htip.querySelector("small").textContent=c.querySelector(".tip small").textContent;
+  htip.style.left=c.offsetLeft+c.offsetWidth/2+"px";htip.style.top=c.offsetTop-26+"px"}
+office.addEventListener("pointerover",e=>{if(!heldId)showTip(e.target.closest(".who"))});
+office.addEventListener("pointerleave",()=>showTip());
+// 직원을 마우스로 잡아 같은 방 다른 자리에 놓기. 잡혀 있는 동안 파닥파닥, 놓은 자리에 누가 있으면 서로 바꿈
+office.addEventListener("pointerdown",e=>{
+  const c=e.target.closest(".who"),s=c&&last.find(x=>chars[x.id]==c);if(!s||e.button||s.state=="idle")return;
+  const ox=e.clientX,oy=e.clientY,pt=ev=>{const r=office.getBoundingClientRect();return [(ev.clientX-r.left)/Z,(ev.clientY-r.top)/Z]};let on=false;
+  const move=ev=>{
+    if(!on){if(Math.hypot(ev.clientX-ox,ev.clientY-oy)<6)return;on=true;heldId=s.id;c.dataset.dir="down";c.classList.add("held");setPose(c,s,true)}
+    const [x,y]=pt(ev);c.style.left=x-24+"px";c.style.top=y-18+"px"};
+  const up=ev=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);if(!on)return;
+    dragged=true;setTimeout(()=>dragged=false);heldId="";c.classList.remove("held");
+    const [x,y]=pt(ev),t=[...office.querySelectorAll(`.seat[id^="w${s.slot}s"]`)].find(e=>{const [a,b]=at(e);return x>=a&&x<a+e.offsetWidth&&y>=b&&y<b+e.offsetHeight}),n=t?+t.id.split("s").pop():s.seat;
+    if(n!=s.seat){for(const o of raw.sessions)if(o.folder==s.folder&&o.seat==n)o.seat=s.seat;raw.sessions.find(o=>o.id==s.id).seat=n;change({op:"seat",id:s.id,seat:n})}
+    c.dataset.spot="drop";rerender()};  // 놓은 곳에서 자리까지 걸어감
+  addEventListener("pointermove",move);addEventListener("pointerup",up)});
 function whip(){  // 호치~! 가까운 직원이 있으면 그쪽을 보고 휘두름
-  if(performance.now()-whipT<350)return;whipT=performance.now();
+  const now=performance.now();if(now-whipT<80)return;combo=now-whipT<450?combo+1:0;whipT=now;  // 연타 가능
   const c=chars[nearId],me=document.getElementById("boss");
   if(c){const cx=parseFloat(c.style.left)+24;if(Math.abs(cx-boss.x)>8){bossDir=cx<boss.x?"left":"right";drawBoss(false)}}
-  me.classList.remove("whip");void me.offsetWidth;me.classList.add("whip");setTimeout(()=>me.classList.remove("whip"),320);
-  pop(me,"yell","호치~!");
+  me.classList.remove("whip");void me.offsetWidth;me.classList.add("whip");clearTimeout(me._t);me._t=setTimeout(()=>me.classList.remove("whip"),320);
+  if(!combo)pop(me,"yell","호치~!");
   if(c)setTimeout(()=>{const s=last.find(x=>x.id==nearId)||{},say=OUCH[s.state]||OUCH.run;
-    c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");setTimeout(()=>c.classList.remove("hit"),400);
-    pop(c,"ouch",say[Math.floor(Math.random()*say.length)])},170);
+    c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove("hit"),400);
+    c.querySelectorAll(".pow").forEach(x=>x.remove());  // 연타해도 글자는 하나, 칠 때마다 살짝 다른 자리
+    const p=pop(c,"pow","퍽!");p.style.margin=`${Math.random()*10-5}px 0 0 ${Math.random()*12-6}px`;
+    c.querySelectorAll(".ouch").forEach(x=>x.remove());pop(c,"ouch",say[Math.floor(Math.random()*say.length)])},120);
 }
 function place(){
   // 휴게실 소파: 4명씩
@@ -892,12 +977,14 @@ function place(){
   sofas.forEach((e,k)=>{e.style.left=lx+20+"px";e.style.top=lb-82-k*96+"px"});
   let i=0;const snap=[];
   for(const s of shown){
+    if(s.id==heldId)continue;
     const c=chars[s.id],seat=document.getElementById(`w${s.slot}s${s.seat}`),[sx,sy]=at(seat),cx=sx+seat.offsetWidth/2;let x,y,spot;
     if(s.state=="idle"){const k=Math.floor(i/4),j=i%4;x=lx+21+j*42;y=lb-82-k*96-26;spot="i"+i++}
-    else if(s.state=="wait"){const hi=s.seat%4<2;x=cx-24;y=hi?sy-6:sy+48;spot="w"+s.slot+"."+s.seat}   // 의자에서 일어나 뒤돌아 손 들고 보고
-    else{x=cx-24;y=s.seat%4<2?sy-2:sy+54;spot="d"+s.slot+"."+s.seat}                         // 모니터 보고 앉아서 타자
+    else if(s.state=="wait"){x=cx-24;y=sy+48;spot="w"+s.slot+"."+s.seat}   // 의자에서 일어나 뒤돌아 손 들고 보고
+    else{x=cx-24;y=sy+54;spot="d"+s.slot+"."+s.seat}                         // 모니터 보고 앉아서 타자
     // 자리(책상·소파)가 바뀔 때만 걸어감. 화면 폭·패널 크기 변화로 좌표만 바뀌면 바로 제자리로
     const moved=c.dataset.spot&&c.dataset.spot!=spot;c.dataset.spot=spot;
+    if(moved){const dx=x-parseFloat(c.style.left),dy=y-parseFloat(c.style.top);c.dataset.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):dy<0?"up":"down"}  // 많이 가는 쪽을 봄
     if(moved)walk(c,s);else if(!c.classList.contains("walk")){c.style.transition="none";snap.push(c)}
     c.style.left=x+"px";c.style.top=y+"px";
   }
@@ -910,6 +997,12 @@ function decorate(){  // 고정 소품
   add(plant(),{left:hall.offsetLeft+hall.offsetWidth-44+"px",top:hall.offsetTop+6+"px"});
   add(plant(),{left:(lounge.offsetLeft+lounge.offsetWidth-44)+"px",top:(lounge.offsetTop+lounge.offsetHeight-44)+"px"});
   const ld=lounge.querySelector(".ldoor");ld.style.top=hall.offsetTop-lounge.offsetTop+26+"px";ld.style.height=hall.offsetHeight-52+"px";  // 휴게실 문은 복도 쪽 벽
+  add(`<div class="vend"></div>`,{left:hall.offsetLeft+hall.offsetWidth-96+"px",top:hall.offsetTop+14+"px",zIndex:3},"vend");
+  work.querySelectorAll(".room").forEach(rm=>{  // 방마다: 뒷벽 창문(간판 안 가리게) · 문 옆 화분
+    const [x,y]=at(rm),dp=rm.querySelector(".dp"),lim=x+(dp?dp.offsetLeft:rm.offsetWidth)-14;
+    for(let k=0,wx=x+122;k<2&&wx+66<lim;k++,wx+=86)add(`<div class="win"></div>`,{left:wx+"px",top:y+18+"px",zIndex:1},"win");
+    const [dx,dy]=at(rm.querySelector(".door"));add(plant(),{left:dx+86+"px",top:(rm.classList.contains("top")?dy+30:dy-48)+"px",zIndex:3});
+  });
   const L=lounge.offsetLeft,T=lounge.offsetTop,W=lounge.offsetWidth,H=lounge.offsetHeight;
   add(`<div class="lamp"></div>`,{left:L+W-46+"px",top:T+H-150+"px"},"lamp");
   add(`<div class="cooler"></div>`,{left:L+W-38+"px",top:T+120+"px"},"cooler");
