@@ -103,3 +103,7 @@ A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
 ## 끄기 · 지우기
 
 켜진 창을 닫으면 꺼져요(터미널은 Ctrl+C). 이 폴더를 지우면 끝이에요. 다른 곳에 아무것도 설치하지 않아요.
+
+## 라이선스
+
+[MIT](LICENSE): 자유롭게 쓰고 고치고 나눠도 돼요. 저작권 표시만 남겨 주세요.
