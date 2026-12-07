@@ -116,6 +116,14 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:76px 18px 24px;background:var(--floor);border:8px solid var(--wall2)}
 .room.bot{padding:86px 18px 18px}.room{box-shadow:inset 0 0 0 2px #ffffff12,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
 .door{position:absolute;left:50%;width:76px;margin-left:-38px;height:8px;background:var(--hallf)}.room.top .door{bottom:-8px}.room.bot .door{top:-8px}
+/* 입체(3/4 시점): 벽은 앞면이 보이고, 가구 · 사람은 바닥에 그림자 */
+.room{--face:color-mix(in srgb,var(--wall2),#fff 20%);--base:color-mix(in srgb,var(--wall2),#000 30%)}
+.room::before,.room.top::after{content:"";position:absolute;pointer-events:none;
+  background:linear-gradient(#ffffff24 0 2px,#0000 2px calc(100% - 7px),var(--base) 0),repeating-linear-gradient(90deg,#ffffff0b 0 12px,#0000 12px 24px),var(--face)}
+.room::before{z-index:0;left:0;right:0;top:0;height:40px;box-shadow:0 5px 0 #00000038}  /* 방 안쪽 윗벽 */
+.room.top::after{z-index:0;left:-8px;right:-8px;top:calc(100% + 8px);height:16px;box-shadow:0 4px 0 #00000030}  /* 복도 쪽으로 보이는 아랫벽 앞면 */
+.door{z-index:1;box-shadow:inset 3px 0 0 #00000038,inset -3px 0 0 #00000038}.room.top .door{bottom:-24px;height:24px}.room.bot .door{height:48px}
+.who:is(.walk,.wait) .spr::before,#boss .spr::before{content:"";position:absolute;z-index:-1;left:11px;right:11px;bottom:-3px;height:8px;border-radius:50%;background:#00000052}
 .ldoor{position:absolute;left:-8px;width:8px;background:var(--hallf)}
 .dp{position:absolute;z-index:9;left:calc(50% + 46px);display:flex;align-items:center;gap:6px;max-width:calc(100% - 60px);padding:3px 8px 2px;background:#f3ede1;border:3px solid #6b5a43;color:#141413;
   font-size:calc(11px/var(--z));white-space:nowrap;cursor:pointer;box-shadow:2px 2px 0 #00000055}
@@ -150,10 +158,10 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 /* 팀 자리: 4인 1조 십자 파티션 책상(포드). 위 두 자리는 앞을 보고, 아래 두 자리는 등을 보이고 앉음. 큰 팀은 포드 여러 개 */
 .ws{position:relative;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:64px 26px;max-width:calc(3*296px + 52px)}
 .pod{position:relative;display:grid;grid-template-columns:148px 148px;grid-template-rows:116px 172px;row-gap:10px}
-.pod::before{content:"";position:absolute;z-index:4;left:-4px;right:-4px;top:116px;height:10px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 0 2px 0 #dfe4ee}  /* 가로 파티션 */
-.pod::after{content:"";position:absolute;z-index:4;left:144px;width:8px;top:54px;height:150px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 2px 0 0 #dfe4ee}  /* 세로 파티션 */
+.pod::before{content:"";position:absolute;z-index:4;left:-4px;right:-4px;top:116px;height:10px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 0 2px 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 가로 파티션(아래로 앞면) */
+.pod::after{content:"";position:absolute;z-index:4;left:144px;width:8px;top:54px;height:150px;background:#b9c0cf;border:2px solid #69718a;box-shadow:inset 2px 0 0 #dfe4ee,0 8px 0 #8a92a6,0 12px 0 #0000002e}  /* 세로 파티션 */
 .seat{position:relative;width:148px;height:100%}
-.desk{position:absolute;z-index:2;top:22px;left:3px;right:3px;height:40px;background:#a8764f;border:3px solid #4a2f1e;border-bottom-width:9px;box-shadow:inset 0 3px 0 #c08d63}
+.desk{position:absolute;z-index:2;top:22px;left:3px;right:3px;height:40px;background:#a8764f;border:3px solid #4a2f1e;border-bottom-width:9px;box-shadow:inset 0 3px 0 #c08d63,0 6px 0 #00000036}
 .seat.hi .desk{top:56px}.seat.hi .mon{top:62px}.seat.hi .mon::after{bottom:auto;top:-9px}.seat.hi .kb{top:50px}.seat.hi .chair{top:4px}.seat.hi .mug{top:96px}
 .seat .n{position:absolute;z-index:6;left:2px;right:2px;top:110px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;
   font-size:calc(12px/var(--z));color:#fff6e8;font-family:"Galmuri11 Bold","Galmuri11",monospace;text-shadow:0 1px 0 #00000080}
@@ -172,7 +180,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .seat.done .mon::before{background:#3b3a6e}
 .kb{position:absolute;z-index:3;top:42px;left:50%;width:30px;margin-left:-15px;height:6px;background:#d9d6df;border:2px solid #8d8a96}
 .mug{position:absolute;z-index:3;top:36px;left:calc(50% + 38px);width:9px;height:9px;background:#f4f4f5;border:2px solid #9a9aa8}
-.chair{position:absolute;z-index:1;top:74px;left:50%;width:34px;margin-left:-17px;height:30px;background:#3d3b4d;border:3px solid #26252f;border-radius:4px}
+.chair{position:absolute;z-index:1;top:74px;left:50%;width:34px;margin-left:-17px;height:30px;background:#3d3b4d;border:3px solid #26252f;border-radius:4px;box-shadow:inset 0 -5px 0 #2c2b38,0 4px 0 #0000002e}
 .seat.empty.lo .chair{top:66px}.seat.empty.hi .chair{top:0}
 .scr{position:absolute;inset:3px;z-index:1;display:none;overflow:hidden}.scr svg{display:block;width:100%;height:100%}
 .seat.on .scr{display:block;animation:flick 3s steps(2) infinite}@keyframes flick{50%{opacity:.82}}
@@ -183,10 +191,10 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .pj:empty{display:none}
 #lounge{grid-column:-2;grid-row:2/5;position:relative;border-left:8px solid var(--wall2);background:var(--lounge);min-height:320px}
 .shelf{position:absolute;top:8px;right:12px;width:70px;height:46px;background:#5a3d29;border:3px solid #3b2618;
-  box-shadow:inset 0 -3px 0 #3b2618}
+  box-shadow:inset 0 -3px 0 #3b2618,0 6px 0 #00000036}
 .shelf::before{content:"";position:absolute;left:4px;right:4px;top:4px;height:15px;background:repeating-linear-gradient(90deg,#d65a5a 0 6px,#e2c25a 6px 11px,#5a8ad6 11px 17px,#6fbf73 17px 22px,#3b2618 22px 24px)}
 .shelf::after{content:"";position:absolute;left:4px;right:4px;top:23px;height:15px;background:repeating-linear-gradient(90deg,#9a6be0 0 5px,#e2c25a 5px 11px,#3b2618 11px 13px,#d68a5a 13px 19px,#5ac2c9 19px 24px)}
-.coffee{position:absolute;top:66px;right:16px;width:26px;height:34px;background:#55525f;border:3px solid #2b2933}
+.coffee{position:absolute;top:66px;right:16px;width:26px;height:34px;background:#55525f;border:3px solid #2b2933;box-shadow:0 5px 0 #00000036}
 .coffee::before{content:"";position:absolute;left:5px;top:5px;width:10px;height:6px;background:#e25d5d;box-shadow:0 0 6px #e25d5d}
 .coffee::after{content:"";position:absolute;left:6px;bottom:3px;width:8px;height:8px;background:#f4f4f5}
 .deco{position:absolute;z-index:4;pointer-events:none}
@@ -195,10 +203,10 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .lamp::after{content:"";position:absolute;left:11px;top:19px;width:4px;height:48px;background:#2b2933;box-shadow:-6px 48px 0 0 #2b2933,6px 48px 0 0 #2b2933,0 48px 0 0 #2b2933}
 .cooler{position:relative;width:24px;height:44px;background:#d4d4d8;border:3px solid #71717a;border-top:0}.cooler::before{content:"";position:absolute;left:1px;top:-16px;width:16px;height:16px;background:#7cc7ff;border:3px solid #3b82c4;opacity:.9}
 .cooler::after{content:"";position:absolute;left:4px;top:8px;width:6px;height:4px;background:#3b82c4}
-.ctable{width:58px;height:16px;background:#6b4a31;border:3px solid #3e2a1c;box-shadow:inset 0 3px 0 #85603f}
+.ctable{width:58px;height:16px;background:#6b4a31;border:3px solid #3e2a1c;box-shadow:inset 0 3px 0 #85603f,0 5px 0 #00000036}
 .sofa{position:absolute;width:186px;height:58px;pointer-events:none}
 .sofa .bk{position:absolute;z-index:1;left:0;right:0;top:0;height:28px;background:#9b3d52;border:3px solid #5c2130;box-shadow:inset 0 4px 0 #b65168}
-.sofa .st{position:absolute;z-index:6;left:0;right:0;top:26px;height:30px;background:#86324a;border:3px solid #5c2130;border-left-width:14px;border-right-width:14px;box-shadow:inset 0 4px 0 #a2455d}
+.sofa .st{position:absolute;z-index:6;left:0;right:0;top:26px;height:30px;background:#86324a;border:3px solid #5c2130;border-left-width:14px;border-right-width:14px;box-shadow:inset 0 4px 0 #a2455d,0 6px 0 #00000036}
 .rug{position:absolute;z-index:0;width:150px;height:54px;background:#c9b27a;border:4px solid #9a8452;box-shadow:inset 0 0 0 4px #b59d63}
 
 /* 직원(픽셀 스프라이트) */
@@ -792,8 +800,9 @@ let boss=JSON.parse(localStorage.boss||"null")||{x:0,y:0},bossDir="down",bossFr=
 function nav(){  // 걸을 수 있는 곳(바닥) · 막힌 곳(책상 · 소파) 사각형
   const R=e=>{const [x,y]=at(e);return [x,y,x+e.offsetWidth,y+e.offsetHeight]};
   const lb=R(lobby),lo=R(lounge);
-  WALK=[[lb[0]+8,lb[1],lb[2],lb[3]],R(hall),[lo[0]+8,lo[1],lo[2],lo[3]],
-    ...[...work.querySelectorAll(".room")].map(e=>{const r=R(e);return [r[0]+8,r[1]+8,r[2]-8,r[3]-8]}),
+  WALK=[[lb[0]+8,lb[1],lb[2],lb[3]],(r=>[r[0],r[1]+12,r[2],r[3]])(R(hall)),[lo[0]+8,lo[1],lo[2],lo[3]],
+    ...[...work.querySelectorAll(".room")].map(e=>{const r=R(e);return [r[0]+8,r[1]+40,r[2]-8,r[3]-8]}),  // 윗벽 앞면(40px)은 못 걸음
+
     ...[...work.querySelectorAll(".door")].map(e=>{const r=R(e);return [r[0]+8,r[1]-14,r[2]-8,r[3]+14]}),
     (r=>[r[0]-14,r[1],r[2]+14,r[3]])(R(lounge.querySelector(".ldoor")))];
   BLOCK=[...[...office.querySelectorAll(".pod")].map(e=>{const r=R(e);return [r[0]-4,r[1]+60,r[2]+4,r[1]+204]}),...sofas.map(e=>{const r=R(e);return [r[0],r[1]+10,r[2],r[3]]})];
