@@ -99,6 +99,8 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 #main{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,36vw,760px);gap:16px;align-items:stretch}
 #side{display:flex;flex-direction:column;gap:16px;position:relative;min-height:520px}
 #side>#detail{position:absolute;inset:0;overflow:auto}  /* 사무실 높이에 맞추고 넘치면 안에서 스크롤 → 아래 패널이 밀리지 않음 */
+@media(min-width:1151px){#side>#detail{display:flex;flex-direction:column;overflow:hidden}#detail>.c.full{flex:1;min-height:0;display:flex;flex-direction:column}
+  #detail .full>*{flex:none}#detail .full>:is(.said,ul){flex:0 1 auto;min-height:3.5em;max-height:none;overflow:auto}#detail .full>.said{flex-shrink:4}}  /* 패널 전체 대신 마지막 답변 · 최근 작업 두 칸만 안에서 스크롤 */
 
 /* ── 02 사무실: 위에서 내려다본 픽셀 오피스 ── */
 /* 사무실 그림 전체를 --z 배율로 축소(사람·책상·소파·간격 모두). 글자는 1/--z 로 키워서 화면에선 원래 크기 그대로 */
@@ -113,8 +115,8 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 #lobby .mat{position:absolute;left:0;top:50%;margin-top:-40px;width:26px;height:80px;background:#7a3b3b;border:3px solid #4a2222;border-left:0}
 #hall{grid-column:2/-2;grid-row:3;background:var(--hallf);box-shadow:inset 0 6px 0 #0000001f}
 #work{display:contents}
-.room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:84px 18px 24px;background:var(--floor);border:8px solid var(--wall2)}
-.room.bot{padding:92px 18px 18px}.room{box-shadow:inset 0 0 0 2px #ffffff12,inset 10px 0 0 #00000014,inset -10px 0 0 #00000014,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
+.room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:84px 18px 46px;background:var(--floor);border:8px solid var(--wall2)}
+.room.bot{padding:92px 18px 40px}.room{box-shadow:inset 0 0 0 2px #ffffff12,inset 10px 0 0 #00000014,inset -10px 0 0 #00000014,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
 .door{position:absolute;left:24px;width:76px;height:8px;background:var(--hallf)}.room.top .door{bottom:-8px}.room.bot .door{top:-8px}
 /* 입체(3/4 시점): 벽은 앞면이 보이고, 가구 · 사람은 바닥에 그림자 */
 .room{--face:color-mix(in srgb,var(--wall2),#fff 20%);--base:color-mix(in srgb,var(--wall2),#000 30%)}
@@ -131,6 +133,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 
 .dp .sq{display:none}.dp .nm{overflow:hidden;text-overflow:ellipsis}.dp .cn{display:flex;gap:5px;color:#a1a1aa}.dp .cn span{display:inline-flex;align-items:center;gap:2px}.dp .cn i{width:6px;height:6px;background:var(--s)}
 .dp .lamp2{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3a46}.dp.call .lamp2{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:scr2 1.2s steps(2) infinite}
+.room.top .dp{max-width:calc(100% - 32px)}.room.bot .dp{max-width:calc(100% - 120px)}.dp .cn span.z{display:none}  /* 명판: 문 없는 벽은 넓게 쓰고, 0인 칸은 빼서 이름이 덜 잘리게 */
 .dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.25)}
 #boss{position:absolute;z-index:8;pointer-events:none}#boss svg{display:block}#boss.l .spr{transform:scaleX(-1)}
 /* Space: 사장 회초리 (심심할 때). 막대가 휙 → 가까운 직원이 움찔하며 한마디 */
@@ -169,7 +172,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .desk{position:absolute;z-index:2;top:22px;left:3px;right:3px;height:38px;background:#a8764f;border:3px solid #4a2f1e;border-bottom:14px solid #7a5234;box-shadow:inset 0 3px 0 #c08d63,inset 0 -3px 0 #8f6240,0 3px 0 #4a2f1e,0 9px 0 #00000036}  /* 윗면 + 앞판 */
 .seat .n{position:absolute;z-index:6;left:50%;translate:-50% 0;max-width:150px;box-sizing:border-box;top:124px;padding:1px 6px 0;background:#16141cd9;border-radius:3px;box-shadow:0 2px 0 #00000040;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35;
   font-size:calc(12px/max(var(--z),.75));color:#fff6e8;font-family:"Galmuri11 Bold","Galmuri11",monospace;text-shadow:0 1px 0 #00000080}
-#office.far .seat .n{display:none}.seat .n:empty{display:none}.seat.call .n{color:var(--amber);box-shadow:inset 0 -2px 0 var(--amber),0 2px 0 #00000040}  /* 이름표: 작은 명찰, 손 든 자리는 노란 줄 */
+#office.far .seat .n{display:none}.seat .n:empty{display:none}.seat .n small{display:block;overflow:hidden;text-overflow:ellipsis;font:400 calc(10px/max(var(--z),.75))/1.3 var(--px);opacity:.6;padding-bottom:1px}  /* 이름 밑에 지금 하는 일 한 줄, 흐리게 */.seat.on .n{--s:var(--mint)}.seat.done .n{--s:var(--acc)}.seat.call .n{--s:var(--amber)}.seat:is(.on,.done,.call) .n{background:color-mix(in srgb,var(--s) 16%,#16141ce0);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--s) 45%,#0000),0 2px 0 #00000040}  /* 이름표: 작은 명찰, 상태 색(일 · 확인 · 승인)이 살짝 비침 */
 #office .who.lo .tip{display:none}  /* 자리에 앉은 직원: 긴 말풍선 대신 머리 위 이모트, 문구는 올렸을 때 #htip 으로 */
 #office #htip{display:none;z-index:50;pointer-events:none;bottom:auto;transform:translate(-50%,-100%);max-width:calc(170px/max(var(--z),.75))}#office #htip.on{display:block}#htip small{display:block}
 #htip.wait,#htip.block{border-color:var(--s)}#htip.wait b,#htip.block b{color:var(--s)}
@@ -182,7 +185,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .who.run .emo::before{content:"";font-size:.6em;letter-spacing:.1em;vertical-align:.2em;animation:dots 1.2s steps(1) infinite}@keyframes dots{0%{content:"•"}33%{content:"••"}66%{content:"•••"}}
 .who.lo .emo[data-t]:not([data-t=""])::before{content:attr(data-t);animation:none}
 .who:is(.wait,.block) .emo{background:var(--s);animation:emob 1s steps(2) infinite}@keyframes emob{50%{transform:translateY(-3px)}}
-.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
+.who.ask{--s:var(--amber)}.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
 .mon{position:absolute;z-index:5;top:0;left:50%;width:46px;margin-left:-23px;height:32px;background:#1c1b22;border:3px solid #0e0d12}
 .mon::before{content:"";position:absolute;inset:3px;background:#2c2b36}
 .mon::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:6px;margin-left:-5px;background:#0e0d12}
@@ -730,7 +733,7 @@ function render(d){
     const btn=s.state=="wait"||s.state=="block"?`<button class="ok" onclick="event.stopPropagation();ok('${s.id}')">확인</button>`:"";
     return `<div class="rr ${s.state}${s.id==sel?" on":""}" onclick="pick('${s.id}')"><span class="c-pj"><span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span></span>
       <span class="c-nm" title="${esc(title(s))} · ${esc(s.app)}">${appImg(s)}<span class="t">${esc(title(s))}</span>${mtag(s)}</span><span class="c-st">${s.stuck?`<span class="stkm" title="${esc(s.stuck)}">!</span>`:"<i></i>"}${esc(s.label.split(" · ")[0])}</span>
-      <span class="c-one" title="${esc(plain(s.said))}">${esc(s.ask?"? "+s.ask.q:s.state=="run"&&s.actions[0]?verb(s.actions[0]):plain(s.said))}</span>
+      <span class="c-one" title="${esc(plain(s.said))}">${esc(asking(s)?"? "+s.ask.q:s.state=="run"&&s.actions[0]?verb(s.actions[0]):plain(s.said))}</span>
       <span class="c-sp"><span class="spark">${spark(s.b)}</span><small>${s.hour}건</small></span><span class="c-tok">${fmt(s.usage.reduce((a,b)=>a+b,0))}</span><span class="c-ago">${ago(s.age)}</span><span class="c-btn">${btn}</span></div>`}).join("")
     :`<div class="empty">출근한 직원이 없어요</div>`;
 
@@ -760,10 +763,10 @@ function render(d){
   for(const s of d){
     const ws=document.getElementById("w"+s.slot),seat=document.getElementById(`w${s.slot}s${s.seat}`);
     if(s.state!="idle"){  // 휴게실 간 직원 자리는 비움
-      seat.className=seat.dataset.b+(s.state=="run"?" on":s.state=="block"?" call":" done");
+      seat.className=seat.dataset.b+(s.state=="run"?" on":s.state=="block"||asking(s)?" call":" done");  // 골라 주세요 = 승인 대기처럼 내 답이 필요한 일
       const k=kind(s);if(seat.dataset.k!=k){seat.dataset.k=k;seat.querySelector(".scr").innerHTML=k?svg(SCREEN[k].r,SCREEN[k].p,2):""}
       const n=seat.querySelector(".n");
-      n.innerHTML=appImg(s)+esc(title(s));n.dataset.id=s.id;n.title=`${title(s)} · ${s.app}
+      n.innerHTML=appImg(s)+esc(title(s))+`<small>${esc(doing(s))}</small>`;n.dataset.id=s.id;n.title=`${title(s)} · ${s.app}
 더블클릭: 정보 수정`;
       if(hsh(s.id)%3==0)seat.insertAdjacentHTML("beforeend",`<div class="mug"></div>`);
     }
@@ -772,16 +775,18 @@ function render(d){
       const id=s.id;c.onclick=()=>{if(!dragged)pick(id)};c.ondblclick=()=>edit(id);
       office.appendChild(c)}
     const walking=c.classList.contains("walk");
-    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.id==heldId?" held":"")+(s.state=="idle"?"":" lo");
-    c.querySelector(".tip b").textContent=s.ask?"? 골라 주세요":s.state=="wait"?"✓ 확인해 주세요":s.state=="block"?(s.label.startsWith("질문")?"? 답을 기다려요":"! 승인 대기 중?"):s.acked?"확인 받음 · 휴식":s.state=="idle"?"휴식 중":(s.actions[0]?verb(s.actions[0]):"생각 중…");
+    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.id==heldId?" held":"")+(s.state=="idle"?"":" lo")+(asking(s)?" ask":"");
+    c.querySelector(".tip b").textContent=doing(s);
     c.querySelector(".tip small").textContent=s.stuck||(s.state=="idle"?`${title(s)} · ${pname(s.folder)}`:`${title(s)}${s.model?" · "+mname(s.model)+(s.effort?" "+s.effort:""):""}`);
-    c.querySelector(".emo").dataset.t=s.ask||s.state=="block"?"?":s.state=="wait"?"!":"";
+    c.querySelector(".emo").dataset.t=asking(s)||s.state=="block"?"?":s.state=="wait"?"!":"";
     setPose(c,s,walking||s.id==heldId);
   }
   if(htip.dataset.id)showTip(chars[htip.dataset.id]);
   place();nav();near();if(!work.dataset.cam&&!document.body.classList.contains("list")){work.dataset.cam=1;setZ(Z,true)}  // 처음 한 번: 배율 적용 + 사장 쪽으로 카메라
   renderList(pf?d.filter(s=>s.folder==pf):d);
 }
+const asking=s=>s.ask&&s.state!="run";  // 선택지를 낸 뒤에도 아직 말하는 중이면 "일하는 중"으로 (색 · 문구 · 이모트를 상태와 맞춤)
+const doing=s=>asking(s)?"? 골라 주세요":s.state=="wait"?"✓ 확인해 주세요":s.state=="block"?(s.label.startsWith("질문")?"? 답을 기다려요":"! 승인 대기 중?"):s.acked?"확인 받음 · 휴식":s.state=="idle"?"휴식 중":(s.actions[0]?verb(s.actions[0]):"생각 중…");  // 지금 하는 일 한 줄
 function setPose(c,s,walking){
   const p=pal(s),fr=pose(s,walking&&(c.dataset.dir||"down")),key=fr.join()+p.T+p.H+p.A;if(c.dataset.pose==key)return;c.dataset.pose=key;
   c.querySelector(".spr").innerHTML=svg(SPR[fr[0]],p)+(fr[1]?`<div class="f1">${svg(SPR[fr[1]],p)}</div>`:"");
@@ -937,7 +942,7 @@ let whipT=0,combo=0,heldId="",dragged=false;
 // 앉은 직원 문구: 올렸을 때만, 사무실 맨 위 층에 하나 띄움(의자 · 옆자리에 안 가려지게)
 function showTip(c){
   if(!c||!c.classList.contains("lo")||c.matches(".walk,.held")){htip.className="tip";delete htip.dataset.id;return}
-  htip.dataset.id=c.dataset.id;htip.className="tip on "+(c.classList.contains("wait")?"wait":c.classList.contains("block")?"block":"");
+  htip.dataset.id=c.dataset.id;htip.className="tip on "+(c.classList.contains("ask")?"block":c.classList.contains("wait")?"wait":c.classList.contains("block")?"block":"");
   htip.querySelector("b").textContent=c.querySelector(".tip b").textContent;htip.querySelector("small").textContent=c.querySelector(".tip small").textContent;
   htip.style.left=c.offsetLeft+c.offsetWidth/2+"px";htip.style.top=c.offsetTop-26+"px"}
 office.addEventListener("pointerover",e=>{if(!heldId)showTip(e.target.closest(".who"))});

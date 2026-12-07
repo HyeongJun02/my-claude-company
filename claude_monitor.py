@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.2.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.3.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
@@ -219,8 +219,9 @@ def _read_tail(p, st, size):
                 if b.get("type") == "tool_use":
                     inp = b.get("input") if isinstance(b.get("input"), dict) else {}
                     s["ask"] = asked(b.get("name", ""), inp, s["ask"])
-                    if b.get("name", "").split("__")[-1] in DELEGATE or inp.get("run_in_background"):
-                        s["bg"] = True  # 이번 턴에 다른 세션·백그라운드에 일을 맡김
+                    nm = b.get("name", "").split("__")[-1]
+                    if nm in DELEGATE or (inp.get("run_in_background") and nm not in ("Bash", "PowerShell")):
+                        s["bg"] = True  # 이번 턴에 다른 세션·하위 에이전트에 일을 맡김 (백그라운드 명령은 아래 bgt로 따로 판단)
                     s["actions"].append({"tool": b.get("name", ""), "what": summarize(b.get("input"))[:200], "ts": e.get("timestamp")})
                     s["stamps"].append(e.get("timestamp"))
                 elif b.get("type") == "text" and b.get("text", "").strip():
@@ -331,6 +332,7 @@ def sessions(hours):
         s["folder"], s["root"] = project(p, main["cwds"], s["cwd"])
         s["parent"] = main["parent"] if main["parent"] != s["id"] else ""  # 이어 쓴(요약 후 계속) 세션은 자기 자신을 가리킴
         s["age"], s["mtime"] = now - st.st_mtime, st.st_mtime
+        s["bg"] = s["bg"] and not s["ask"]  # 선택지를 내고 끝냈으면 맡긴 일이 아니라 사장 답을 기다리는 중
         s["state"], s["label"] = status(s["last"], s["age"], s["tools"], s["perm"], s["bg"])
         s["compacts"] = main["compacts"]
         fails = sum(s.pop("res"))
