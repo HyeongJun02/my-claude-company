@@ -24,7 +24,7 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.035e
 #date{display:block;margin-top:3px;font-family:var(--px);font-size:11px;color:var(--mute);letter-spacing:.02em}.grow{flex:1}
 .vr{width:1px;align-self:stretch;background:var(--line);margin:2px 0}
 .acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acts button,.seg button{white-space:nowrap}.acts .vr{margin-right:12px}
-@media(max-width:1500px){#limits{order:2;flex-basis:100%;justify-content:space-between}.acts .vr{display:none}}  /* 좁으면: 1줄 제목·시계·버튼, 2줄 한도 */
+@media(max-width:1500px){header #limits{order:2;flex-basis:100%;flex-wrap:nowrap;align-items:start}.lim{flex:1 1 0;min-width:0;grid-template-columns:auto minmax(40px,1fr) auto}.acts .vr{display:none}}  /* 좁으면: 1줄 제목·시계·버튼, 2줄 한도 */
 /* 시계: 한도 막대와 같은 픽셀 계기판 느낌, 가운데 : 가 1초마다 깜빡임 */
 #clock{display:flex;align-items:baseline;font-family:var(--px);font-size:22px;line-height:1;color:var(--mint);text-shadow:0 0 8px #5eead470;background:#0d0d0c;border:2px solid #3a3a46;padding:6px 10px 5px;box-shadow:inset 0 0 12px #5eead414}
 #clock i{font-style:normal;width:.5em;text-align:center}#clock u{text-decoration:none;display:inline-block;width:.62em;text-align:center}#clock i.off{opacity:.12}
@@ -351,7 +351,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 @media(max-width:1150px){#main,#low{grid-template-columns:minmax(0,1fr)}#side{min-height:0}#side>#detail{position:static}}  /* 1fr은 긴 글자만큼 넓어질 수 있어서 minmax(0,…) */
 @media(max-width:640px){  /* 폰: 상단 고정 풀고, 휴게실은 사무실 아래로 */
   header{position:relative;padding:14px 12px}#inboxPop{right:12px}.vr{display:none}#clock{display:none}.vbar .hint{display:none}
-  #limits{flex-direction:column;align-items:stretch;gap:10px}.lim{grid-template-columns:48px minmax(0,1fr) 42px}.lim>span{font-size:12px}  /* 폰: 한도는 막대 길이·위치를 맞춰 한 줄씩 */
+  header #limits{flex-direction:column;align-items:stretch;gap:10px}.lim{flex:none;grid-template-columns:48px minmax(0,1fr) 42px}.lim>span{font-size:12px}  /* 폰: 한도는 막대 길이·위치를 맞춰 한 줄씩 */
   #feed>div{grid-template-columns:62px minmax(0,1fr);row-gap:0}#feed span{grid-column:2}
   .wrap{padding:12px 12px 0}#low{padding:12px 12px 24px}
   #camui .kh{display:none}
