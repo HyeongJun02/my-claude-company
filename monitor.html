@@ -350,7 +350,8 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 #uaxis{display:flex;justify-content:space-between;padding:6px 16px 14px;font-family:var(--px);font-size:11px;color:var(--mute)}
 @media(max-width:1150px){#main,#low{grid-template-columns:minmax(0,1fr)}#side{min-height:0}#side>#detail{position:static}}  /* 1fr은 긴 글자만큼 넓어질 수 있어서 minmax(0,…) */
 @media(max-width:640px){  /* 폰: 상단 고정 풀고, 휴게실은 사무실 아래로 */
-  header{position:relative;padding:14px 12px}#inboxPop{right:12px}.vr{display:none}#clock{font-size:18px}.vbar .hint{display:none}
+  header{position:relative;padding:14px 12px}#inboxPop{right:12px}.vr{display:none}#clock{display:none}.vbar .hint{display:none}
+  #limits{flex-direction:column;align-items:stretch;gap:10px}.lim{grid-template-columns:48px minmax(0,1fr) 42px}.lim>span{font-size:12px}  /* 폰: 한도는 막대 길이·위치를 맞춰 한 줄씩 */
   #feed>div{grid-template-columns:62px minmax(0,1fr);row-gap:0}#feed span{grid-column:2}
   .wrap{padding:12px 12px 0}#low{padding:12px 12px 24px}
   #camui .kh{display:none}
