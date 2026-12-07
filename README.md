@@ -5,8 +5,8 @@
 
 A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
 
-[![최신 버전](https://img.shields.io/github/v/release/HyeongJun02/my-claude-company?style=for-the-badge&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=5eead4&labelColor=1b1b1f)](https://github.com/HyeongJun02/my-claude-company/releases/latest)
-[![다운로드](https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-zip-5eead4?style=for-the-badge&labelColor=1b1b1f)](https://github.com/HyeongJun02/my-claude-company/releases/latest/download/Claude-Company.zip)
+[![최신 버전](https://img.shields.io/github/v/tag/HyeongJun02/my-claude-company?style=for-the-badge&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=5eead4&labelColor=1b1b1f)](CHANGELOG.md)
+[![다운로드](https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-zip-5eead4?style=for-the-badge&labelColor=1b1b1f)](https://github.com/HyeongJun02/my-claude-company/archive/refs/heads/main.zip)
 
 ![Claude Company 전체 화면](docs/screenshot.png)
 
@@ -20,7 +20,7 @@ A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
 
 **필요한 것**: Python 3.8 이상, Claude Code를 쓰고 있는 컴퓨터
 
-1. 위 **다운로드** 버튼(또는 [Releases](https://github.com/HyeongJun02/my-claude-company/releases/latest))으로 `Claude-Company.zip`을 받아 원하는 곳에 풀어요.
+1. 위 **다운로드** 버튼을 누르면 zip이 바로 받아져요. 원하는 곳에 풀면 `my-claude-company-main` 폴더가 생겨요.
    (`git clone`으로 받아도 똑같아요.)
 2. 운영체제에 맞는 파일을 실행해요.
 
