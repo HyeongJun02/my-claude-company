@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.3.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.4.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
@@ -487,7 +487,8 @@ def limits():
         fresh_login = CRED.stat().st_mtime > _limits[2]  # 그 사이 Claude Code가 로그인 토큰을 갱신함
     except OSError:
         fresh_login = False
-    if time.time() < _limits[0] and not (fresh_login and "error" in (_limits[1] or {})):
+    failed = "error" in (_limits[1] or {}) or (_limits[1] or {}).get("stale")
+    if time.time() < _limits[0] and not (fresh_login and failed):  # 막혀 있다가 로그인 토큰이 새로 생기면 바로 다시 조회
         return _left(_limits[1])
     wait = 0
     try:
@@ -518,9 +519,10 @@ def limits():
     if "error" in out:
         backoff = max(300, wait)
         if _limits[1] and "error" not in _limits[1]:
-            out = dict(_limits[1], stale=True)  # 잠깐 실패면 마지막 값을 계속 보여줌
+            out = dict(_limits[1], stale=True, err=out["error"], why=out.get("why", ""))  # 실패하면 마지막 값을 계속 보여주되, 왜 막혔는지도 같이
         _limits[:] = [now + backoff, out, now]
     else:
+        out["ok_at"] = now  # 마지막으로 제대로 받은 시각 → 화면에 "몇 시간 전 값"
         _limits[:] = [now + 180, out, now]  # 3분마다 (한도 %는 천천히 변함)
     tmp = LIMCACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(_limits, ensure_ascii=False), encoding="utf-8")

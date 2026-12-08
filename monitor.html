@@ -56,6 +56,7 @@ body.list .camw{display:none}body:not(.list) #simple{display:none}body.list .vba
 .ri .cn i{width:6px;height:6px;background:var(--s)}.ri .cn{gap:4px}.ri .cn>span{min-width:17px}
 .cn .z{color:#4a4640!important}.cn .z i{background:none!important;border:1px dashed #5a5650;box-sizing:border-box}.ri .cn .run{color:var(--mint)}.ri .cn .wait{color:var(--acc)}
 .ri.all{margin-bottom:6px}.ri.all::after{content:"";position:absolute;left:8px;right:8px;bottom:-4px;border-bottom:1px solid var(--line)}
+.ri .qd{flex:none;display:grid;place-items:center;width:15px;height:15px;margin-left:-2px;border-radius:3px;background:var(--amber);color:#16141c;font:700 10px/1 var(--px);animation:scr2 1.2s steps(2) infinite}  /* 질문 중 */
 .ri.new{color:var(--fg)}.ri .nd{flex:none;width:7px;height:7px;border-radius:50%;margin-left:-4px;background:var(--acc);box-shadow:0 0 7px var(--acc)}
 .ri.fresh{animation:fresh 1.8s ease-out}@keyframes fresh{0%,30%{background:#d977573d}100%{background:transparent}}
 @media(max-width:760px){.obody{flex-direction:column}#rail{width:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;border-right:0;border-bottom:1px solid var(--line);padding:8px}
@@ -134,7 +135,7 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .dp .sq{display:none}.dp .nm{overflow:hidden;text-overflow:ellipsis}.dp .cn{display:flex;gap:5px;color:#a1a1aa}.dp .cn span{display:inline-flex;align-items:center;gap:2px}.dp .cn i{width:6px;height:6px;background:var(--s)}
 .dp .lamp2{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3a46}.dp.call .lamp2{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:scr2 1.2s steps(2) infinite}
 .room.top .dp{max-width:calc(100% - 32px)}.room.bot .dp{max-width:calc(100% - 120px)}.dp .cn span.z{display:none}  /* 명판: 문 없는 벽은 넓게 쓰고, 0인 칸은 빼서 이름이 덜 잘리게 */
-.dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.25)}
+.dp.q .lamp2{background:var(--amber);box-shadow:0 0 8px var(--amber)}.dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.25)}
 #boss{position:absolute;z-index:8;pointer-events:none}#boss svg{display:block}#boss.l .spr{transform:scaleX(-1)}
 /* Space: 사장 회초리 (심심할 때). 막대가 휙 → 가까운 직원이 움찔하며 한마디 */
 #boss .stick{display:none;position:absolute;z-index:2;left:37px;top:-16px;width:6px;height:54px;background:linear-gradient(90deg,#ffe0a8 0 2px,#d9984f 2px);border:2px solid #3a2414;border-radius:3px 3px 1px 1px;transform-origin:50% 100%}
@@ -184,12 +185,17 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .who.lo .emo{display:block}.who:is(.walk,.held,.idle) .emo{display:none}
 .who.run .emo::before{content:"";font-size:.6em;letter-spacing:.1em;vertical-align:.2em;animation:dots 1.2s steps(1) infinite}@keyframes dots{0%{content:"•"}33%{content:"••"}66%{content:"•••"}}
 .who.lo .emo[data-t]:not([data-t=""])::before{content:attr(data-t);animation:none}
+.who.run .emo:not([data-k=work]){background:#16141c;border-color:var(--mint);color:var(--mint)}.who.run .emo:not([data-k=work])::after{border-top-color:var(--mint)}  /* 기다림 = 어두운 말풍선 · 민트 점 */
+.who.run .emo[data-k=work]::before{content:"";display:inline-block;width:.6em;height:.85em;margin-top:.1em;font-size:inherit;background:linear-gradient(135deg,#bfe6ff 0 22%,#3a9cff 22%);
+  clip-path:polygon(50% 0,72% 35%,100% 62%,92% 88%,70% 100%,30% 100%,8% 88%,0 62%,28% 35%);animation:drip .7s steps(2) infinite}@keyframes drip{50%{transform:translateY(.12em)}}  /* 일하는 중: 땀 뻘뻘 */
 .who:is(.wait,.block) .emo{background:var(--s);animation:emob 1s steps(2) infinite}@keyframes emob{50%{transform:translateY(-3px)}}
-.who.ask{--s:var(--amber)}.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
+.who.asking,.rr.asking{--s:var(--amber)}.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
 .mon{position:absolute;z-index:5;top:0;left:50%;width:46px;margin-left:-23px;height:32px;background:#1c1b22;border:3px solid #0e0d12}
 .mon::before{content:"";position:absolute;inset:3px;background:#2c2b36}
 .mon::after{content:"";position:absolute;left:50%;bottom:-9px;width:10px;height:6px;margin-left:-5px;background:#0e0d12}
 .seat.on .mon{box-shadow:0 0 12px #5eead455}.seat:not(.empty) :is(.mon,.desk,.kb,.chair){cursor:pointer}.seat:not(.empty):hover .mon{border-color:#5eead4aa}
+.seat.wt .mon{box-shadow:none}.seat.wt .scr{opacity:.4;animation:none}.seat.wt .mon::before{animation:none;box-shadow:none;opacity:.5}  /* 맡긴 일 기다림: 화면은 켜 둔 채 손 놓음 */
+.seat.wt .n{background:#16141ce0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mint) 30%,#0000),0 2px 0 #00000040}.seat.wt .n small{color:var(--mint)}
 .seat.on .mon::before{background:var(--mint);box-shadow:0 0 14px var(--mint);animation:scr 2.4s steps(2) infinite}
 @keyframes scr{50%{background:#7cf1de}}
 .seat.call .mon::before{background:var(--amber);box-shadow:0 0 14px var(--amber);animation:scr2 .8s steps(2) infinite}@keyframes scr2{50%{opacity:.4}}
@@ -381,7 +387,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 #uchart i{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
 #uchart i u{display:block;width:100%;min-height:0;background:var(--acc);opacity:.75;border-radius:4px 4px 0 0}
 #uchart i:hover u,#uchart i.on u{opacity:1}#uchart i.today u{background:var(--acc2);opacity:1}
-.stale{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}
+.stale{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}.stale.old{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,#0000)}
 #uaxis{display:flex;justify-content:space-between;padding:6px 16px 14px;font-family:var(--px);font-size:11px;color:var(--mute)}
 @media(max-width:1150px){#main,#low{grid-template-columns:minmax(0,1fr)}#side{min-height:0}#side>#detail{position:static}}  /* 1fr은 긴 글자만큼 넓어질 수 있어서 minmax(0,…) */
 @media(max-width:640px){  /* 폰: 상단 고정 풀고, 휴게실은 사무실 아래로 */
@@ -612,7 +618,7 @@ function drawRail(d){
   const fs=[...new Set([...d].sort((a,b)=>a.slot-b.slot).map(s=>s.folder))];
   const now=Date.now();
   const row=(f,label,m,c)=>{const nw=f&&f!=pf&&m.some(isNew);if(nw&&!freshAt[f])freshAt[f]=now;if(!nw)delete freshAt[f];
-    return `<button class="ri${f==pf?" on":""}${f?"":" all"}${nw?" new":""}${nw&&now-freshAt[f]<1800?" fresh":""}" data-f="${esc(f)}"${c?` style="--pc:${c}"`:""} title="${esc(label)}">${c?`<i class="sq"></i>`:""}<span class="nm">${esc(label)}</span>${nw?`<b class="nd" title="새 소식"></b>`:""}${cnt(m)}</button>`};
+    return `<button class="ri${f==pf?" on":""}${f?"":" all"}${nw?" new":""}${nw&&now-freshAt[f]<1800?" fresh":""}" data-f="${esc(f)}"${c?` style="--pc:${c}"`:""} title="${esc(label)}">${c?`<i class="sq"></i>`:""}<span class="nm">${esc(label)}</span>${nw?`<b class="nd" title="새 소식"></b>`:""}${(q=>q?`<b class="qd" title="질문 중 ${q}명: 골라 주세요">?</b>`:"")(m.filter(asking).length)}${cnt(m)}</button>`};
   const html=row("","전체",d)+fs.map(f=>row(f,pname(f),d.filter(s=>s.folder==f),projColor(f))).join("");
   if(html!=railH){railH=html;rail.innerHTML=html}  // 내용이 같으면 그대로 둬서 반짝임이 3초마다 다시 시작하지 않게
 }
@@ -640,6 +646,8 @@ const SPR={
   hand:["....HHHH...S","..HHHHHHHH.S",".HHHHHHHHHHS",".HHSSSSSSHHS",".HSSESSESSHS","..SSSSSSSS.T","...SSSSSS.tT","..tTTAATTTT.",".STTTAATTT..",".StTTAATTt..",".S.TTTTTT...","...PPPPPP...","...PP..PP...","...PP..PP...","...KK..KK..."],
   backA:["....HHHH....","..HHHHHHHH..",".HHHHHHHHHH.",".HHHHHHHHHH.",".HHHHHHHHHH.","..HHHHHHHH..","...SSSSSS...","..tAAAAAAt..",".STTTTTTTTS.",".StTTTTTTtS.",".S.TTTTTT.S.","...tttttt..."],
   backB:["....HHHH....","..HHHHHHHH..",".HHHHHHHHHH.",".HHHHHHHHHH.",".HHHHHHHHHH.","..HHHHHHHH..","...SSSSSS...",".StAAAAAAtS.",".STTTTTTTTS.","..TTTTTTTT..","...TTTTTT...","...tttttt..."],
+  rest:["....HHHH....","..HHHHHHHH..","SHHHHHHHHHHS","SHHHHHHHHHHS","THHHHHHHHHHT","T.HHHHHHHH.T","T..SSSSSS..T",".TtAAAAAAtT.",
+    "..TTTTTTTT..","..tTTTTTTt..","...TTTTTT...","...tttttt..."],  // 뒷머리에 깍지 끼고 기다리는 뒷모습
   sit:[...HEAD,...BODY,"..PPPPPPPP..","..PP....PP.."],
   plant:["...gg.g...","..gGgggg..",".gGGgGGgg.","gGgGGgGGgg",".gggGGggg.","..gGggGg..","...gggg...","...pppp...","..pPPPPp..","..pPPPPp..","..pPPPPp..","...pppp..."],
 };
@@ -683,7 +691,7 @@ function pal(s){const n=hsh(s.id),c=colors[s.id]||{},T=projColor(s.folder);
   return {H:c.hair||HAIR[n%HAIR.length],S:SKIN[(n>>>9)%SKIN.length],E:"#16141c",T,t:shade(T),A:c.point||c.shirt||POINT[(n>>>4)%POINT.length],P:"#34384c",K:"#16141c"}}
 const plant=()=>svg(SPR.plant,{g:"#3f8f4f",G:"#5fbf6a",p:"#8a5a3b",P:"#b0764c"},3);
 const WALKF={down:["walkA","walkB"],up:["upA","upB"],left:["sideA","sideB"],right:["sideA","sideB"]};
-const pose=(s,dir)=>dir?WALKF[dir]:s.state=="run"?["backA","backB"]:s.state=="block"?["backA"]:s.state=="wait"?["hand"]:["sit"];
+const pose=(s,dir)=>dir?WALKF[dir]:s.state=="run"?(s.bg?["rest"]:["backA","backB"]):s.state=="block"?["backA"]:s.state=="wait"?["hand"]:["sit"];
 
 // 직원 한 명의 작업 내용 (오른쪽 상세 = full, 아래 명부 = 요약)
 const RANK={run:0,block:1,wait:1,idle:2};
@@ -731,8 +739,8 @@ function render(d){
     ||`<div class="empty">확인한 결재가 여기에 쌓여요</div>`;
   g.innerHTML=d.length?`<div class="rr head"><span>프로젝트</span><span>직원</span><span>상태</span><span>지금</span><span>최근 1시간</span><span class="c-tok">오늘 토큰</span><span class="c-ago">마지막</span><span></span></div>`+[...d].sort((a,b)=>(RANK[a.state]-RANK[b.state])||a.age-b.age).map(s=>{  // 일하는 직원 위, 오래 쉰 직원 아래
     const btn=s.state=="wait"||s.state=="block"?`<button class="ok" onclick="event.stopPropagation();ok('${s.id}')">확인</button>`:"";
-    return `<div class="rr ${s.state}${s.id==sel?" on":""}" onclick="pick('${s.id}')"><span class="c-pj"><span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span></span>
-      <span class="c-nm" title="${esc(title(s))} · ${esc(s.app)}">${appImg(s)}<span class="t">${esc(title(s))}</span>${mtag(s)}</span><span class="c-st">${s.stuck?`<span class="stkm" title="${esc(s.stuck)}">!</span>`:"<i></i>"}${esc(s.label.split(" · ")[0])}</span>
+    return `<div class="rr ${s.state}${asking(s)?" asking":""}${s.id==sel?" on":""}" onclick="pick('${s.id}')"><span class="c-pj"><span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span></span>
+      <span class="c-nm" title="${esc(title(s))} · ${esc(s.app)}">${appImg(s)}<span class="t">${esc(title(s))}</span>${mtag(s)}</span><span class="c-st">${s.stuck?`<span class="stkm" title="${esc(s.stuck)}">!</span>`:"<i></i>"}${asking(s)?"질문 중":esc(s.label.split(" · ")[0])}</span>
       <span class="c-one" title="${esc(plain(s.said))}">${esc(asking(s)?"? "+s.ask.q:s.state=="run"&&s.actions[0]?verb(s.actions[0]):plain(s.said))}</span>
       <span class="c-sp"><span class="spark">${spark(s.b)}</span><small>${s.hour}건</small></span><span class="c-tok">${fmt(s.usage.reduce((a,b)=>a+b,0))}</span><span class="c-ago">${ago(s.age)}</span><span class="c-btn">${btn}</span></div>`}).join("")
     :`<div class="empty">출근한 직원이 없어요</div>`;
@@ -755,7 +763,7 @@ function render(d){
   for(const i of slots){  // 문 옆 명패: 프로젝트 이름 · 일/확인/휴식 수 · 확인할 일 있으면 주황 불
     const m=d.filter(s=>s.slot==i),f=m[0].folder,room=document.getElementById("w"+i),dp=room.querySelector(".dp");room.dataset.f=f;
     const call=m.some(s=>s.state=="wait"||s.state=="block"),nw=f!=pf&&m.some(isNew);
-    dp.className="dp"+(call?" call":"")+(nw?" new":"");dp.dataset.f=f;dp.style.setProperty("--pc",projColor(f));dp.title=`${pname(f)} · 누르면 이 방으로 · 더블클릭: 정보 수정`;
+    dp.className="dp"+(call?" call":"")+(m.some(asking)?" q":"")+(nw?" new":"");dp.dataset.f=f;dp.style.setProperty("--pc",projColor(f));dp.title=`${pname(f)} · 누르면 이 방으로 · 더블클릭: 정보 수정`;
     const h=`<i class="sq"></i><span class="nm">${esc(pname(f))}</span>${cnt(m)}<i class="lamp2"></i>`;if(dp.dataset.h!=h){dp.dataset.h=h;dp.innerHTML=h}
   }
   const ids=new Set(d.map(s=>s.id));
@@ -763,7 +771,7 @@ function render(d){
   for(const s of d){
     const ws=document.getElementById("w"+s.slot),seat=document.getElementById(`w${s.slot}s${s.seat}`);
     if(s.state!="idle"){  // 휴게실 간 직원 자리는 비움
-      seat.className=seat.dataset.b+(s.state=="run"?" on":s.state=="block"||asking(s)?" call":" done");  // 골라 주세요 = 승인 대기처럼 내 답이 필요한 일
+      seat.className=seat.dataset.b+(s.state=="run"?" on"+(s.bg?" wt":""):s.state=="block"||asking(s)?" call":" done");  // 골라 주세요 = 승인 대기처럼 내 답이 필요한 일
       const k=kind(s);if(seat.dataset.k!=k){seat.dataset.k=k;seat.querySelector(".scr").innerHTML=k?svg(SCREEN[k].r,SCREEN[k].p,2):""}
       const n=seat.querySelector(".n");
       n.innerHTML=appImg(s)+esc(title(s))+`<small>${esc(doing(s))}</small>`;n.dataset.id=s.id;n.title=`${title(s)} · ${s.app}
@@ -775,10 +783,11 @@ function render(d){
       const id=s.id;c.onclick=()=>{if(!dragged)pick(id)};c.ondblclick=()=>edit(id);
       office.appendChild(c)}
     const walking=c.classList.contains("walk");
-    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.id==heldId?" held":"")+(s.state=="idle"?"":" lo")+(asking(s)?" ask":"");
+    c.className="who "+s.state+(s.id==sel?" sel":"")+(walking?" walk":"")+(team[s.slot]>1?" team":"")+(s.stuck?" stuck":"")+(s.id==heldId?" held":"")+(s.state=="idle"?"":" lo")+(asking(s)?" asking":"");
     c.querySelector(".tip b").textContent=doing(s);
     c.querySelector(".tip small").textContent=s.stuck||(s.state=="idle"?`${title(s)} · ${pname(s.folder)}`:`${title(s)}${s.model?" · "+mname(s.model)+(s.effort?" "+s.effort:""):""}`);
-    c.querySelector(".emo").dataset.t=asking(s)||s.state=="block"?"?":s.state=="wait"?"!":"";
+    const emo=c.querySelector(".emo");emo.dataset.t=asking(s)||s.state=="block"?"?":s.state=="wait"?"!":"";
+    emo.dataset.k=s.state=="run"&&!s.bg?"work":"";  // 일하는 중(생각 · 도구 모두) = 땀방울, 다른 세션 · 하위 작업 결과 기다림 = • • •
     setPose(c,s,walking||s.id==heldId);
   }
   if(htip.dataset.id)showTip(chars[htip.dataset.id]);
@@ -942,7 +951,7 @@ let whipT=0,combo=0,heldId="",dragged=false;
 // 앉은 직원 문구: 올렸을 때만, 사무실 맨 위 층에 하나 띄움(의자 · 옆자리에 안 가려지게)
 function showTip(c){
   if(!c||!c.classList.contains("lo")||c.matches(".walk,.held")){htip.className="tip";delete htip.dataset.id;return}
-  htip.dataset.id=c.dataset.id;htip.className="tip on "+(c.classList.contains("ask")?"block":c.classList.contains("wait")?"wait":c.classList.contains("block")?"block":"");
+  htip.dataset.id=c.dataset.id;htip.className="tip on "+(c.classList.contains("asking")?"block":c.classList.contains("wait")?"wait":c.classList.contains("block")?"block":"");
   htip.querySelector("b").textContent=c.querySelector(".tip b").textContent;htip.querySelector("small").textContent=c.querySelector(".tip small").textContent;
   htip.style.left=c.offsetLeft+c.offsetWidth/2+"px";htip.style.top=c.offsetTop-26+"px"}
 office.addEventListener("pointerover",e=>{if(!heldId)showTip(e.target.closest(".who"))});
@@ -1103,12 +1112,18 @@ function pace(v,w){
   return `<em class="bad">이 속도면 ${t.toDateString()==new Date().toDateString()?hm:`${t.getMonth()+1}/${t.getDate()} ${hm}`}에 바닥나요</em>`;
 }
 let L=null;
+function staleTag(){  // 조회가 막혀 마지막 값을 보여주는 중: 얼마나 묵은 값인지, 왜 막혔는지
+  const m=L.ok_at?Math.round((Date.now()/1000-L.ok_at)/60):null,age=m==null?"이전 값":m<60?`${Math.max(1,m)}분 전 값`:m<1440?`${Math.round(m/60)}시간 전 값`:`${Math.round(m/1440)}일 전 값`;
+  const login=String(L.err||"").startsWith("로그인");  // 토큰 만료: 터미널에서 claude를 한 번 쓰면 풀림
+  return `<span class="stale${m==null||m>=60||login?" old":""}" title="${esc((L.err||"사용량 조회 실패")+(L.why?" · "+L.why:"")+" · 5분마다 다시 조회해요")}">${login?"로그인 만료 · ":""}${age}</span>`}
 function drawLim(){
   if(!L)return;
   if(L.error){limits.innerHTML=`<span title="${esc(L.why||L.error)}">한도 정보 없음 · ${esc(L.error)}</span>`;return}
   limits.innerHTML=[["5시간",L.five_hour,300],["주간",L.seven_day,10080],...(L.scoped||[]).map(x=>[x.name,x,10080])].filter(x=>x[1]).map(([n,v,w])=>{
+    if(v.resets_at&&Date.parse(v.resets_at)<Date.now())  // 마지막 값 이후 이미 초기화됨 → 옛날 %는 틀린 값이라 안 보여줌
+      return `<div class="lim" style="--lc:var(--mint)"><span>${n}</span><div class="bar"><i style="width:0"></i></div><b>—</b><small>초기화됨 · 새 값 기다리는 중</small></div>`;
     const u=Math.round(v.utilization??0),lc=u<50?"var(--mint)":u<80?"var(--amber)":"#ef4444";
-    return `<div class="lim" style="--lc:${lc}"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u)}%"></i></div><b>${u}%</b><small>${v.resets_at?resetText(v.resets_at):""}</small>${pace(v,w)}</div>`}).join("")+(L.stale?`<span class="stale" title="사용량 조회가 잠깐 막혀서(429) 마지막 값을 보여주는 중. 5분 뒤 다시 조회해요">잠시 전 값</span>`:"");
+    return `<div class="lim" style="--lc:${lc}"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u)}%"></i></div><b>${u}%</b><small>${v.resets_at?resetText(v.resets_at):""}</small>${pace(v,w)}</div>`}).join("")+(L.stale?staleTag():"");
 }
 async function lim(){try{L=await (await fetch("/api/limits")).json()}catch(e){}drawLim()}
 // 06 사용 기록: 날짜별 토큰(daily.json). 막대 하나 = 하루, 위에 올리면 그날 내역
