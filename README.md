@@ -1,9 +1,11 @@
 # Claude Company
 
+한국어 | [English](README.en.md)
+
 내 컴퓨터에서 돌아가는 **Claude Code 세션들을 픽셀 사무실로** 보여주는 대시보드예요.
 나는 사장, 세션 하나하나는 직원이에요. 일하는 직원은 책상에 앉아 있고, 확인이 필요하면 손을 들고, 확인해 주면 휴게실로 가요.
 
-A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
+A pixel-art office dashboard for your local Claude Code sessions. Korean · English UI.
 
 [![최신 버전](https://img.shields.io/github/v/tag/HyeongJun02/my-claude-company?style=for-the-badge&label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=5eead4&labelColor=1b1b1f)](CHANGELOG.md)
 [![다운로드](https://img.shields.io/badge/%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-zip-5eead4?style=for-the-badge&labelColor=1b1b1f)](https://github.com/HyeongJun02/my-claude-company/archive/refs/heads/main.zip)
@@ -13,6 +15,7 @@ A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
 - 데스크톱 앱 · VS Code · 터미널에서 연 세션을 **모두** 한 화면에
 - 설치할 라이브러리 없음: Python 표준 라이브러리 + HTML 파일 하나
 - 내 컴퓨터 안(127.0.0.1)에서만 열림
+- 한국어 · 영어 화면: 헤더의 **EN / KO** 버튼으로 바꿔요(처음엔 브라우저 언어를 따라가요)
 
 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)
 
@@ -66,7 +69,7 @@ A pixel-art office dashboard for your local Claude Code sessions. (UI in Korean)
 
 | 영역 | 내용 |
 |---|---|
-| **헤더** | 5시간 · 주간 · 모델별 사용 한도와 "이 속도면 언제 바닥나는지", 결재함, 알림 |
+| **헤더** | 5시간 · 주간 · 모델별 사용 한도와 "이 속도면 언제 바닥나는지", 결재함, 알림, 언어 |
 | **01 실시간 업무 보고** | 모든 세션이 방금 한 일 |
 | **02 사무실** | 위 그림 |
 | **03 작업 내용** | 마지막 답변 · 최근 작업 · 오늘 토큰 · 모델과 노력 단계 · 대화 용량(자동 요약까지 얼마나 찼는지) |

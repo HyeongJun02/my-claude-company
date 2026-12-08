@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Company</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Company</title><script>const LANG=localStorage.lang||(/^ko/.test(navigator.language)?"ko":"en");document.documentElement.lang=LANG</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
@@ -30,9 +30,9 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.035e
 #clock i{font-style:normal;width:.5em;text-align:center}#clock u{text-decoration:none;display:inline-block;width:.62em;text-align:center}#clock i.off{opacity:.12}
 #clock small{font-size:11px;color:#5eead48c;margin-left:6px;text-shadow:none}
 /* 헤더 버튼: 높이·모양 통일 */
-#inboxBtn,#bell,#h{height:34px;display:inline-flex;align-items:center}
+#inboxBtn,#bell,#lang,#h{height:34px;display:inline-flex;align-items:center}
 #h{appearance:none;padding:0 30px 0 14px;cursor:pointer;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a8a29e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
-#h:hover,#inboxBtn:hover,#bell:hover{border-color:#4a4640}
+#h:hover,#inboxBtn:hover,#bell:hover,#lang:hover{border-color:#4a4640}
 #limits{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:12px;color:var(--mute)}
 .lim{display:grid;grid-template-columns:auto 130px auto;grid-template-rows:auto auto;column-gap:8px;align-items:center}
 .lim>span{font-weight:600;color:var(--fg);white-space:nowrap}
@@ -75,7 +75,8 @@ body.list .camw{display:none}body:not(.list) #simple{display:none}body.list .vba
 #inboxBtn b{margin-left:6px;font-weight:700}#inboxBtn.has{color:var(--fg);border-color:#d9775788}#inboxBtn.has b{color:#141413;background:var(--acc);padding:0 7px;border-radius:999px}
 #inboxPop{position:absolute;right:28px;top:calc(100% + 6px);width:min(440px,calc(100vw - 24px));max-height:70vh;overflow:auto;z-index:200}
 #main{scroll-margin-top:150px}
-#bell{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer}
+#lang::before{content:"EN"}html[lang=en] #lang::before{content:"KO"}html[lang=en] .en{display:none}
+#bell,#lang{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer}
 #bell.on{color:var(--mint);border-color:#5eead466}
 #saveErr{color:#ef4444;font-size:12px}
 select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
@@ -406,7 +407,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 }
 </style></head><body>
 <header><div class="brand"><span class="spark-logo"></span><div><h1 id="coH1">Claude <em>Company</em></h1><span id="date"></span></div></div><div class="grow"></div><span id="saveErr"></span><div id="limits"></div><div class="acts"><div class="vr"></div><span id="clock"></span>
-<button id="inboxBtn" onclick="toggleInbox()">결재함<b id="inboxN">0</b></button><button id="bell" onclick="bellToggle()"></button><select id="h"><option value="1">최근 1시간</option><option value="6">6시간</option><option value="24" selected>24시간</option><option value="168">7일</option></select></div>
+<button id="inboxBtn" onclick="toggleInbox()">결재함<b id="inboxN">0</b></button><button id="bell" onclick="bellToggle()"></button><button id="lang" onclick="setLang()" title="Language"></button><select id="h"><option value="1">최근 1시간</option><option value="6">6시간</option><option value="24" selected>24시간</option><option value="168">7일</option></select></div>
 <div id="inboxPop" class="panel" hidden><div class="ph"><span>결재함<span class="en">Inbox</span></span><small><button class="pen" id="okAllBtn" onclick="okAll()" hidden>모두 확인</button></small></div><div id="inbox"></div></div></header>
 
 <div class="wrap"><section class="panel"><div class="ph"><span><span class="no">01</span>실시간 업무 보고<span class="en">Live feed</span></span><small>누르면 그 직원 보기</small></div><div id="feed"></div></section></div>
@@ -1107,9 +1108,9 @@ function alarm(calls){
   if(!fresh.length||!bellOn())return;
   beep();
   if(window.Notification&&Notification.permission=="granted")for(const s of fresh){
-    const n=new Notification(s.ask?"골라 주세요":s.state=="block"?"승인이 필요해요":"확인해 주세요",{tag:s.id,
+    const n=new Notification(T(s.ask?"골라 주세요":s.state=="block"?"승인이 필요해요":"확인해 주세요"),{tag:s.id,
       body:`${title(s)} · ${pname(s.folder)}
-${s.state=="block"?(s.actions[0]?verb(s.actions[0]):""):(plain(s.said)||"작업을 마쳤습니다")}`.slice(0,180)});
+${s.state=="block"?(s.actions[0]?verb(s.actions[0]):""):(plain(s.said)||T("작업을 마쳤습니다"))}`.slice(0,180)});
     n.onclick=()=>{focus();pick(s.id);n.close()}}
 }
 async function copyResume(id,b){const s=last.find(x=>x.id==id);if(!s)return;
@@ -1127,7 +1128,7 @@ async function tick(){
     if(saveErr.textContent.startsWith("서버"))saveErr.textContent="";
     if(first){first=false;if(localStorage.names)return migrate().then(tick)}
     rerender();decorate();
-  }catch(e){saveErr.textContent="서버가 꺼져 있어요 · 1. 서버 켜기.bat 을 실행해 주세요"}
+  }catch(e){saveErr.textContent="서버가 꺼져 있어요 · 서버를 다시 켜 주세요"}
 }
 work.onclick=e=>{const n=e.target.closest(".n[data-id]");if(n)pick(n.dataset.id)};
 work.ondblclick=e=>{const n=e.target.closest(".n[data-id]"),f=e.target.closest(".dp[data-f]");if(n)edit(n.dataset.id);else if(f)editProject(f.dataset.f)};
@@ -1156,7 +1157,7 @@ tick();setInterval(tick,3000);
 function clk(){const t=new Date(),hr=t.getHours(),s=t.toTimeString();wclock.textContent=s.slice(0,5);
   const dg=x=>[...x].map(c=>`<u>${c}</u>`).join("");  // 숫자마다 같은 폭 칸 → 1이 와도 시계 폭이 안 흔들림
   clock.innerHTML=`${dg(s.slice(0,2))}<i${t.getSeconds()%2?' class="off"':""}>:</i>${dg(s.slice(3,5))}<small>${dg(s.slice(6,8))}</small>`;  // 가운데 : 깜빡
-  date.innerHTML=liveSum+" · "+t.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"});
+  date.innerHTML=liveSum+" · "+t.toLocaleDateString(LANG=="en"?"en-US":"ko-KR",{month:"long",day:"numeric",weekday:"short"});
   document.documentElement.style.setProperty("--sky",hr>=7&&hr<17?"linear-gradient(#8fd3ff,#cfeeff)":hr>=17&&hr<19?"linear-gradient(#ff9e6b,#ffd27a)":"linear-gradient(#141a3a,#2a3266)")}
 clk();setInterval(clk,1000);
 
@@ -1217,4 +1218,84 @@ function drawUsage(){
 async function usage(){try{U=await (await fetch("/api/daily",{cache:"no-store"})).json()}catch(e){}drawUsage()}
 usage();setInterval(usage,300000);
 lim();setInterval(lim,60000);setInterval(drawLim,30000);
-</script></body></html>
+</script><script>/* 영어 화면: 화면은 늘 한국어로 그리고, LANG이 en이면 그려진 글자를 이 사전으로 바꿔 끼움 (새로 그려질 때마다 MutationObserver로) */
+const EN={
+"결재함":"Inbox","최근 1시간":"Last 1h","6시간":"6h","24시간":"24h","7일":"7d","30일":"30d","90일":"90d","모두 확인":"Ack all",
+"실시간 업무 보고":"Live feed","누르면 그 직원 보기":"Click to view the employee","사무실":"Office","회사 이름":"Company name","인테리어":"Interior","소품":"Props",
+"회사 설정":"Company","직원을 누르면 작업 내용":"Click an employee for details","더블클릭은 정보 수정":"double-click to edit","그림":"Map","목록":"List","프로젝트":"Projects",
+"사무실 지도: 누르고 WASD로 걷기":"Office map: click, then walk with WASD","로비":"Lobby","휴게실":"Lounge","사장":"Boss","지도를 누르면":"Click the map, then","로 걸어요":" to walk",
+"축소 (−)":"Zoom out (−)","확대 (+)":"Zoom in (+)","층 전체 보기 (0)":"Whole floor (0)","전체":"All","사장 이름":"Boss name","옷":"Outfit","걷기":"Walking","사장 설정":"Boss",
+"결재 내역":"Review log","최근 30건":"Last 30","사용 기록":"Usage","직원 명부":"Roster","쉬는 직원을 화면에서 빼요. 그 세션을 다시 쓰면 저절로 돌아와요":"Takes idle employees off the screen. They come back when you use the session again",
+"쉬는 직원 모두 퇴근":"Send all idle home","업무 일지":"Work log","오늘":"Today","어제":"Yesterday","ESC 닫기":"ESC to close","헤더 제목과 사무실 간판에 나와요":"Shown in the header and on the office sign",
+"비우면 Claude Company":"blank = Claude Company","눌러서 켜고 꺼요":"Click to toggle","취소":"Cancel","저장":"Save","이름":"Name","머리 위 이름표":"Name tag above the head","비우면 사장":"blank = Boss",
+"색":"Color","벽 통과: 벽 · 책상을 지나다녀요 · 어디서든 WASD: 지도를 안 눌러도 사무실이 화면에 보이면 걸어요(글 쓰는 칸 제외)":"Walk through walls: pass through walls and desks · WASD anywhere: walk whenever the office is on screen, no need to click the map (except while typing)","조합을 고르거나 상의 · 포인트 · 하의를 하나씩 골라요":"Pick a preset, or choose top, accent and bottom one by one","머리":"Hair","피부":"Skin",
+"직원 설정":"Employee","비우면 원래 세션 이름":"blank = original session name","프로젝트 이름":"Project name","유니폼":"Uniform","포인트":"Accent",
+"유니폼은 같은 프로젝트 직원 모두에게 적용":"The uniform applies to everyone in the project","기본 색으로":"Default colors","사장실":"Boss's office","이름 없는 세션":"Untitled session",
+"데스크톱 앱":"Desktop app","터미널":"Terminal","저장 실패":"Save failed","서버 창을 다시 켜 주세요":"restart the server window",
+"원목":"Wood","카펫":"Carpet","타일":"Tile","나이트":"Night","그린":"Green","화분":"Plant","자판기":"Vending machine","스탠드":"Lamp","정수기":"Water cooler","카펫·테이블":"Rug & table",
+"책장":"Bookshelf","커피머신":"Coffee machine","머그컵":"Mug","창문":"Window","벽시계":"Wall clock","모델":"Model","노력 단계(effort)":"effort",
+"대화가 꽉 차면 Claude가 앞부분을 요약해요. 그때 세부 내용을 잊을 수 있어요":"When the conversation fills up, Claude summarizes the earlier part and may forget details",
+"대화 용량":"Context","아직 일지가 없어요":"No log yet","데스크톱 앱 세션이 일을 마치면 요약이 여기에 쌓여요":"summaries pile up here as desktop app sessions finish their work",
+"비우면 폴더 이름":"blank = folder name","승인 요청 확인":"Approval request","작업 완료":"Done","일하는 중":"Working","확인 필요":"Needs review","쉬는 중":"Idle","새 소식":"New",
+"명령 실행":"Running a command","파일 수정":"Editing a file","파일 작성":"Writing a file","파일 읽기":"Reading a file","검색":"Searching","파일 찾기":"Finding files","웹 검색":"Web search",
+"웹 읽기":"Reading the web","하위 작업 위임":"Delegating a subtask","계획 정리":"Planning","마무리":"Wrapping up","도구 준비":"Loading tools","메시지 전달":"Sending a message","화면 조작":"Using the screen",
+"확인":"Ack","되돌리기":"Undo","화면에서 빼요. 이 세션을 다시 쓰면 저절로 돌아와요":"Takes it off the screen. It comes back when you use the session again","퇴근시키기":"Send home",
+"직원 설정: 이름 · 프로젝트 · 색":"Employee settings: name · project · color","설정":"Settings","PowerShell에 붙여 넣으면 이 대화를 터미널에서 이어서 열어요":"Paste into PowerShell to resume this conversation in a terminal",
+"이어서 열기 명령 복사":"Copy resume command","오늘 토큰":"Tokens today","이번 5시간":"This 5h","1시간":"1h","최근 5시간":"Last 5h","누가 많이 썼나":"who used the most","5시간 한도":"5h limit","씀":"used","한도":"limit",
+"이 동안 쓴 직원 없음":"No one used any in this window","아직 보고가 없어요":"No reports yet","작업 내용":"Details","사무실에서 직원을 누르면":"Click an employee in the office",
+"여기에 무슨 일을 하는지 보여요":"to see here what they're doing","모두 쉬는 중":"Everyone idle","작업을 마쳤습니다":"Finished the task","결재할 일이 없어요":"Nothing to review",
+"확인한 결재가 여기에 쌓여요":"Acknowledged items pile up here","직원":"Employee","상태":"State","지금":"Now","마지막":"Last","질문 중":"Asking","출근한 직원이 없어요":"No one is at work",
+"누르면 이 방으로":"click to go to this room","끌어서 다른 방에 놓으면 자리 바꿈":"drag onto another room to swap","더블클릭: 정보 수정":"double-click: edit","고정 풀기":"Unpin",
+"방 고정: 직원이 다 퇴근해도 이 자리에 빈 방으로 남겨 둠":"Pin room: keep it here as an empty room even after everyone goes home",
+"? 골라 주세요":"? Pick one","✓ 확인해 주세요":"✓ Please review","질문":"Question","? 답을 기다려요":"? Waiting for your answer","! 승인 대기 중?":"! Awaiting approval?","확인 받음":"Acknowledged",
+"휴식":"resting","휴식 중":"Resting","생각 중…":"Thinking…","생각 중":"Thinking","남색 정장":"Navy suit","검정 정장":"Black suit","회색 정장":"Gray suit","셔츠":"Shirt","주황 후드":"Orange hoodie",
+"니트":"Knit","민트 티":"Mint tee","보라 셋업":"Purple set","느리게":"Slow","보통":"Normal","빠르게":"Fast","정장":"Suit","티셔츠":"T-shirt","런닝":"Tank top","츄리닝":"Tracksuit",
+"멜빵":"Overalls","목욕 가운":"Bathrobe","히어로 망토":"Hero cape","수영복":"Swimsuit","산타":"Santa","말 걸기":"talk","회초리":"Swat","상의":"Top","하의":"Bottom","머리색":"Hair",
+"피부색":"Skin","선글라스":"Sunglasses","벽 통과":"Walk through walls","어디서든 WASD":"WASD anywhere","휠":"Wheel","확대":"zoom","끌기":"Drag","화면 이동":"pan",
+"넵!! 일하는 중!":"Yes boss!! On it!","아야! 열일 중이에요":"Ow! I'm working hard","으악 하고 있어요!":"Argh, I'm on it!","허락만 해 주세요…":"Just approve it, please…",
+"아얏! 승인 대기 중":"Ouch! Waiting for approval","결재 좀 해 주세요!":"Please sign off!","아얏! 확인 부탁드려요":"Ouch! Please take a look","헉 깼어요!":"Huh! I'm awake!",
+"쉬는 중인데요…":"I'm on a break…","으앗!":"Yikes!","여기로 옮기기":"Move here","호치~!":"Whoosh~!","퍽!":"Thwack!","알림 켜짐":"Alerts on","알림 꺼짐":"Alerts off",
+"브라우저가 알림을 막아서 소리만 나요":"The browser blocks notifications, so sound only","결재할 일이 생기면 소리와 알림으로 알려줘요":"Plays a sound and notifies you when something needs review",
+"눌러서 알림 켜기":"Click to turn on alerts","골라 주세요":"Pick one","승인이 필요해요":"Needs approval","확인해 주세요":"Please review","복사됨":"Copied",
+"서버가 예전 버전이에요":"The server is outdated","서버 창을 닫고 다시 켜 주세요":"close the server window and start it again","서버":"Server","서버가 꺼져 있어요":"The server is off",
+"서버를 다시 켜 주세요":"start the server again","코딩":"Coding","웹":"Web","읽기":"Reading","글쓰기":"Writing","영상":"Video","게임":"Games","대화":"Chat",
+"작업을 마쳤어요":"Finished","남는 한도는 초기화되면 사라져요":"unused limit is lost at reset","직원 더 굴려도 돼요":"room to run more employees","여유 있음":"plenty left",
+"이전 값":"previous value","로그인":"Login","사용량 조회 실패":"Usage lookup failed","5분마다 다시 조회해요":"retries every 5 min","로그인 만료":"Login expired","5시간":"5h","주간":"Weekly",
+"초기화됨":"Reset","새 값 기다리는 중":"waiting for a new value","사용 안 함":"unused","토큰":"tokens","입력":"input",
+"맡긴 일 기다리는 중":"Waiting on delegated work","질문·계획 승인 대기":"Waiting for an answer or plan approval","답변 완료":"Answered","입력 대기":"waiting for input",
+"승인 대기 중일 수 있음":"May be awaiting approval","긴 작업 중":"Long task running","작업 중":"Working","도구가 계속 실패해요":"Tools keep failing","확인 완료":"Acknowledged",
+"로그인 정보 없음":"No login info","Claude Code를 한 번 실행하면 갱신돼요":"run Claude Code once to refresh","조회가 잠깐 막힘":"Lookup briefly blocked","조회 실패":"Lookup failed",
+"커밋":"Commit","PR 만들기":"Create PR","머지":"Merge","CI 고치기":"Fix CI","리뷰 반영":"Address review","충돌 해결":"Resolve conflicts","확인하기":"Verify","보관":"Archive","새 세션":"New session",
+};
+const DAY="일월화수목금토",DAYEN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ENRX=[  // 숫자가 들어간 문구: 한 칸(" · " 사이)씩 차례로 적용
+[/^(\d+)월 (\d+)일 \(([일월화수목금토])\)$/,(_,m,d,w)=>`${DAYEN[DAY.indexOf(w)]}, ${MON[m-1]} ${d}`],
+[/\(([일월화수목금토])\)/g,(_,w)=>` ${DAYEN[DAY.indexOf(w)]}`],
+[/^질문 중 (\d+)명: 골라 주세요$/,"$1 asking: pick one"],[/^최근 1시간 (\d+)건$/,"last hour: $1"],[/^활동 (\d+)건$/,"$1 events"],[/^결재 (\d+)건$/,"$1 to review"],
+[/^퇴근한 (\d+)명 다시 부르기$/,"Call back $1 sent home"],[/^(\d+)명 근무 중$/,"$1 working"],[/^(\d+)명 근무$/,"$1 working"],[/^그 밖에 (\d+)명$/,"$1 others"],[/^(\d+)명$/,"$1"],[/^(\d+)건$/,"$1"],
+[/^최근 1시간 사용량\(5분 칸, 모든 직원 같은 눈금\)$/,"Last hour usage (5-min bins, same scale for everyone)"],
+[/^사용량 (.+)%$/,"$1% of usage"],[/^쓴 양의 (.+)%$/,"$1% of usage"],[/^5시간 한도의 약 (.+)%$/,"~$1% of the 5h limit"],[/^한도 (.+)%$/,"limit $1%"],
+[/^(.+)부터 지금까지$/,"Since $1"],[/^입력 (.+)$/,"input $1"],[/^캐시 쓰기 (.+)$/,"cache write $1"],[/^캐시 읽기 (.+)$/,"cache read $1"],[/^출력 (.+)$/,"output $1"],
+[/^(.+) 토큰$/,"$1 tokens"],[/^(.+) 토큰 \(출력 (.+)$/,"$1 tokens (output $2"],[/^캐시 읽기 (.+)\)$/,"cache read $1)"],
+[/^약 (.+)에서 자동 요약$/,"auto-summary at ~$1"],[/^지금까지 (\d+)번 요약됨$/,"summarized $1× so far"],[/^(.+) 폴더 직원 모두$/,"everyone in $1"],
+[/^최근 6번 중 (\d+)번$/,"$1 of the last 6"],[/^(\d+)분째 소식이 없어요$/,"no news for $1m"],[/^(.+)째 기다리는 중$/,"waiting $1"],[/^(\d+)분 뒤 다시$/,"retry in $1m"],
+[/^이 속도면 초기화 때 (.+)%$/,"at this pace, $1% by reset"],[/^이 속도면 (.+)에 바닥나요$/,"at this pace, runs out at $1"],[/^(.+) 초기화$/,"resets $1"],
+[/^한도 정보 없음$/,"No limit info"],[/^최근 (\d+)일$/,"Last $1 days"],[/^전체 (\d+)일$/,"All $1 days"],[/^쓴 날 (\d+)일$/,"$1 active days"],[/^쓴 날 평균 (.+)$/,"avg $1 per active day"],
+[/ 외 (\d+)개/," +$1 more"],[/^(\d+)분 전 값$/,"value from $1m ago"],[/^(\d+)시간 전 값$/,"value from $1h ago"],[/^(\d+)일 전 값$/,"value from $1d ago"],
+[/(\d+)초 전/g,"$1s ago"],[/(\d+)분 전/g,"$1m ago"],[/(\d+)시간 전/g,"$1h ago"],[/(\d+)일 전/g,"$1d ago"],
+[/^([\d일시간분 ]+?)\s*후$/,"in $1"],[/(\d+)일(?![가-힣])/g,"$1d"],[/(\d+)시간/g,"$1h"],[/(\d+)분/g,"$1m"],[/(\d+)초/g,"$1s"],
+];
+const HAN=/[가-힣]/,trPart=p=>EN[p]??EN[p.replace(/ \d+$/,"")]?.concat(p.match(/ \d+$/)?.[0])??(p.length>40?p:ENRX.reduce((a,[r,t])=>HAN.test(a)?a.replace(r,t):a,p));  // 긴 글은 직원이 쓴 내용이라 숫자 규칙을 안 씀
+function tr(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];if(!HAN.test(c))return s;
+  return m[1]+(EN[c]??c.split(/(\s*·\s*|\n)/).map((p,i)=>i%2?p:trPart(p)).join(""))+m[3]}
+const T=s=>LANG=="en"?tr(s):s,TRA=["title","placeholder","aria-label"];
+function trNode(n){if(n.nodeType==3){if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode?.nodeName)&&HAN.test(n.data)){const t=tr(n.data);if(t!=n.data)n.data=t}}
+  else if(n.nodeType==1)for(const a of TRA){const v=n.getAttribute(a);if(v&&HAN.test(v)){const t=tr(v);if(t!=v)n.setAttribute(a,t)}}}
+function trTree(r){trNode(r);if(r.nodeType!=1)return;const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())trNode(n)}
+if(LANG=="en"){trTree(document.body);new MutationObserver(ms=>{for(const m of ms)m.type=="childList"?m.addedNodes.forEach(trTree):trNode(m.target)})
+  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA})}
+function setLang(){localStorage.lang=LANG=="en"?"ko":"en";location.reload()}
+// 번역 빠진 글자 찾기(개발용): 콘솔에서 trMissing()
+const trMissing=()=>{const o=new Set,w=document.createTreeWalker(document.body,5);let n;while(n=w.nextNode()){if(n.nodeType==3){if(HAN.test(n.data)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))o.add(n.data.trim())}else for(const a of TRA){const v=n.getAttribute(a);if(v&&HAN.test(v))o.add("@"+a+": "+v)}}return[...o]};
+</script>
+</body></html>
