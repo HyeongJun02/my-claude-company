@@ -107,15 +107,15 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 /* 사무실 그림 전체를 --z 배율로 축소(사람·책상·소파·간격 모두). 글자는 1/--z 로 키워서 화면에선 원래 크기 그대로 */
 /* 카메라(창) 안에 층 전체 평면도: 위층 방 · 복도 · 아래층 방, 왼쪽 로비, 오른쪽 휴게실. --z 로 확대 · 축소 */
 .camw{position:relative}
-#camv{isolation:isolate;display:flex;height:clamp(380px,64vh,660px);overflow:hidden;background:#0d0d0c;outline:0}#camv:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
-#office{--z:.82;zoom:var(--z);margin:auto;flex:none;position:relative;background:var(--wall2);display:grid;grid-template-columns:180px repeat(var(--cols,1),auto) 236px;grid-template-rows:48px auto 136px auto;image-rendering:pixelated;
+#camv{isolation:isolate;cursor:grab;touch-action:none;display:flex;height:clamp(380px,64vh,660px);overflow:hidden;background:#0d0d0c;outline:0}#camv.pan{cursor:grabbing}#camv.pan *{cursor:grabbing!important}#camv:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+#office{--z:.82;zoom:var(--z);margin:auto;flex:none;position:relative;background:var(--wall2);display:grid;grid-template-columns:180px auto 236px;grid-template-rows:48px auto 136px auto;image-rendering:pixelated;
   font-family:var(--px);user-select:none}
 #office.far .tip{display:none}  /* 멀리서 볼 땐 말풍선 · 자리 이름표 숨김 (문 명패만) */
 #lobby{grid-column:1;grid-row:2/5;position:relative;background:var(--hallf);border-left:8px solid var(--wall2)}
 #lobby .tag,#lounge .tag{position:absolute;top:10px;left:12px;font-size:calc(11px/var(--z));color:#c8cdf0;opacity:.8}
 #lobby .mat{position:absolute;left:0;top:50%;margin-top:-40px;width:26px;height:80px;background:#7a3b3b;border:3px solid #4a2222;border-left:0}
 #hall{grid-column:2/-2;grid-row:3;background:var(--hallf);box-shadow:inset 0 6px 0 #0000001f}
-#work{display:contents}
+#work{display:contents}.rrow{grid-column:2/-2;display:flex}.rrow.top{grid-row:2}.rrow.bot{grid-row:4}.rrow>.room{flex:none}.rrow::after{content:"";flex:1;background:var(--hallf);box-shadow:inset 0 0 0 2px #00000030}.rdrop{flex:none;width:200px;min-height:220px;margin:6px;display:flex;align-items:center;justify-content:center;border:3px dashed #ffffff30;color:#ffffff60;font-size:calc(12px/var(--z))}.rdrop.drop{border-color:var(--mint);color:var(--mint);outline:none}  /* 복도 위 · 아래 줄은 따로: 방마다 자기 크기, 남는 폭은 빈 바닥 */
 .room{position:relative;min-width:250px;display:flex;justify-content:center;align-items:center;padding:84px 18px 46px;background:var(--floor);border:8px solid var(--wall2)}
 .room.bot{padding:92px 18px 40px}.room{box-shadow:inset 0 0 0 2px #ffffff12,inset 10px 0 0 #00000014,inset -10px 0 0 #00000014,0 0 0 2px #00000066}#lobby,#lounge{box-shadow:inset 2px 0 0 #ffffff12}
 .door{position:absolute;left:24px;width:76px;height:8px;background:var(--hallf)}.room.top .door{bottom:-8px}.room.bot .door{top:-8px}
@@ -135,6 +135,9 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .dp .sq{display:none}.dp .nm{overflow:hidden;text-overflow:ellipsis}.dp .cn{display:flex;gap:5px;color:#a1a1aa}.dp .cn span{display:inline-flex;align-items:center;gap:2px}.dp .cn i{width:6px;height:6px;background:var(--s)}
 .dp .lamp2{flex:none;width:8px;height:8px;border-radius:50%;background:#3a3a46}.dp.call .lamp2{background:var(--acc);box-shadow:0 0 8px var(--acc);animation:scr2 1.2s steps(2) infinite}
 .room.top .dp{max-width:calc(100% - 32px)}.room.bot .dp{max-width:calc(100% - 120px)}.dp .cn span.z{display:none}  /* 명판: 문 없는 벽은 넓게 쓰고, 0인 칸은 빼서 이름이 덜 잘리게 */
+.dp{cursor:grab;user-select:none;touch-action:none}.room.moving .dp{z-index:45;cursor:grabbing;filter:drop-shadow(0 10px 0 #00000045)}.room.drop{outline:3px dashed var(--mint);outline-offset:-16px}  /* 명판을 잡아 다른 방에 놓으면 방끼리 자리 바꿈 */
+.dp .pin{flex:none;position:relative;width:.9em;height:1.1em;margin:-.1em -.2em;cursor:pointer;display:none;--pn:#5a5866}.dp .pin::before{content:"";position:absolute;inset:.15em .2em;background:var(--pn);clip-path:polygon(15% 0,85% 0,85% 15%,72% 15%,72% 50%,100% 66%,100% 78%,58% 78%,58% 100%,42% 100%,42% 78%,0 78%,0 66%,28% 50%,28% 15%,15% 15%)}
+.dp:hover .pin,.dp .pin.on{display:block}.dp .pin.on{--pn:var(--mint)}.dp .pin:hover{--pn:#f4f4f5}  /* 방 고정 압정 (누르는 칸은 모양보다 넉넉히) */
 .dp.q .lamp2{background:var(--amber);box-shadow:0 0 8px var(--amber)}.dp.new{border-color:var(--acc)}.dp:hover{filter:brightness(1.25)}
 #boss{position:absolute;z-index:8;pointer-events:none}#boss svg{display:block}#boss.l .spr{transform:scaleX(-1)}
 /* Space: 사장 회초리 (심심할 때). 막대가 휙 → 가까운 직원이 움찔하며 한마디 */
@@ -185,9 +188,9 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .who.lo .emo{display:block}.who:is(.walk,.held,.idle) .emo{display:none}
 .who.run .emo::before{content:"";font-size:.6em;letter-spacing:.1em;vertical-align:.2em;animation:dots 1.2s steps(1) infinite}@keyframes dots{0%{content:"•"}33%{content:"••"}66%{content:"•••"}}
 .who.lo .emo[data-t]:not([data-t=""])::before{content:attr(data-t);animation:none}
-.who.run .emo:not([data-k=work]){background:#16141c;border-color:var(--mint);color:var(--mint)}.who.run .emo:not([data-k=work])::after{border-top-color:var(--mint)}  /* 기다림 = 어두운 말풍선 · 민트 점 */
-.who.run .emo[data-k=work]::before{content:"";display:inline-block;width:.6em;height:.85em;margin-top:.1em;font-size:inherit;background:linear-gradient(135deg,#bfe6ff 0 22%,#3a9cff 22%);
-  clip-path:polygon(50% 0,72% 35%,100% 62%,92% 88%,70% 100%,30% 100%,8% 88%,0 62%,28% 35%);animation:drip .7s steps(2) infinite}@keyframes drip{50%{transform:translateY(.12em)}}  /* 일하는 중: 땀 뻘뻘 */
+.who.run .emo[data-k=work]{background:#16141c;border-color:var(--mint);color:var(--mint)}.who.run .emo[data-k=work]::after{border-top-color:var(--mint)}
+.who.run .emo[data-k=work]::before{content:">_";font-size:.85em;letter-spacing:0;vertical-align:0;animation:cur 1s steps(1) infinite}@keyframes cur{50%{content:">\a0"}}  /* 코딩 중: 검정 터미널에 커서 깜빡 */
+.who.run .emo:not([data-k=work])::before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:.84em;height:1.08em;font-size:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 49 9' shape-rendering='crispEdges'%3E%3Cpath fill='%2316141c' d='M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM7 1h1v1h-1zM13 1h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM14 7h1v1h-1zM20 7h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM21 1h1v1h-1zM27 1h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM21 7h1v1h-1zM27 7h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM28 1h1v1h-1zM34 1h1v1h-1zM29 2h1v1h-1zM33 2h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM29 6h1v1h-1zM33 6h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM41 0h1v1h-1zM35 1h1v1h-1zM41 1h1v1h-1zM36 2h1v1h-1zM40 2h1v1h-1zM37 3h1v1h-1zM39 3h1v1h-1zM37 4h1v1h-1zM39 4h1v1h-1zM37 5h1v1h-1zM39 5h1v1h-1zM36 6h1v1h-1zM40 6h1v1h-1zM35 7h1v1h-1zM41 7h1v1h-1zM35 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM41 8h1v1h-1zM42 0h1v1h-1zM43 0h1v1h-1zM44 0h1v1h-1zM45 0h1v1h-1zM46 0h1v1h-1zM47 0h1v1h-1zM48 0h1v1h-1zM42 1h1v1h-1zM48 1h1v1h-1zM43 2h1v1h-1zM47 2h1v1h-1zM44 3h1v1h-1zM46 3h1v1h-1zM44 4h1v1h-1zM46 4h1v1h-1zM44 5h1v1h-1zM46 5h1v1h-1zM43 6h1v1h-1zM47 6h1v1h-1zM42 7h1v1h-1zM48 7h1v1h-1zM42 8h1v1h-1zM43 8h1v1h-1zM44 8h1v1h-1zM45 8h1v1h-1zM46 8h1v1h-1zM47 8h1v1h-1zM48 8h1v1h-1z'/%3E%3Cpath fill='%23d99a3e' d='M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM10 3h1v1h-1zM10 6h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM17 3h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM17 4h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM24 3h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM24 6h1v1h-1zM31 3h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM31 4h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM39 7h1v1h-1zM40 7h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM38 5h1v1h-1zM43 7h1v1h-1zM44 7h1v1h-1zM45 7h1v1h-1zM46 7h1v1h-1zM47 7h1v1h-1zM44 6h1v1h-1zM45 6h1v1h-1zM46 6h1v1h-1zM45 5h1v1h-1z'/%3E%3C/svg%3E") 0 0/5.88em 1.08em;image-rendering:pixelated;animation:hg 1.75s steps(7) infinite}@keyframes hg{to{background-position:-5.88em 0}}  /* 기다리는 중: 모래가 한 알씩 떨어지는 모래시계 */
 .who:is(.wait,.block) .emo{background:var(--s);animation:emob 1s steps(2) infinite}@keyframes emob{50%{transform:translateY(-3px)}}
 .who.asking,.rr.asking{--s:var(--amber)}.who.stuck .emo{display:none}  /* 문제 있음은 빨간 ! 하나만 */
 .mon{position:absolute;z-index:5;top:0;left:50%;width:46px;margin-left:-23px;height:32px;background:#1c1b22;border:3px solid #0e0d12}
@@ -382,6 +385,10 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 /* 03 꾸미기(색 설정)는 접어 둠 */
 h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 .lcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+#uhour{padding:12px 16px 10px;border-bottom:1px solid var(--line)}.uh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--fg);font-weight:600;margin-bottom:8px}.uh-h small b{color:var(--fg)}.uh-r b small{font-weight:400;color:var(--mute);font-size:11px}.uh-h small{margin-left:6px;font-weight:400;color:var(--mute);font-size:11.5px}
+.uh-s{display:flex;gap:2px;height:10px;margin-bottom:8px}.uh-s i{min-width:3px}.uh-more{font-size:12px;color:var(--mute);padding:3px 0}
+.uh-r{display:grid;grid-template-columns:minmax(0,1fr) 38% 5.4em;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--fg);font:inherit;font-size:12.5px;padding:3px 0;cursor:pointer;text-align:left}
+.uh-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uh-r .nm i{display:inline-block;width:8px;height:8px;margin-right:7px}.uh-r .bar{height:6px;background:#ffffff12}.uh-r .bar i{display:block;height:100%}.uh-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.uh-r:hover .nm{color:var(--mint)}.uh-s i,.uh-r i{box-shadow:inset 0 0 0 1px #ffffff30}.uh-s i,.uh-r,.uh-more{transition:opacity .12s}#uhour.hl .uh-s i:not(.on),#uhour.hl .uh-r:not(.on),#uhour.hl .uh-more:not(.on){opacity:.3}#uhour.hl .uh-s i.on{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}#uhour.hl .uh-r.on .nm{color:var(--mint)}  /* 05 최근 1시간 세션별 사용량 */
 #uread{padding:12px 16px 0;font-size:13px;color:var(--mute);min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uread b{color:var(--fg);font-weight:700}
 #uchart{display:flex;align-items:flex-end;gap:2px;height:140px;margin:10px 16px 0;border-bottom:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
 #uchart i{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
@@ -426,7 +433,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 <section id="low">
   <div class="lcol"><div class="panel"><div class="ph"><span><span class="no">04</span>결재 내역<span class="en">History</span></span><small>최근 30건</small></div><div id="hist"></div></div>
   <div class="panel" id="usage"><div class="ph"><span><span class="no">05</span>사용 기록<span class="en">Usage</span></span><small class="seg" id="useg"><button data-d="30" onclick="uDays(30)">30일</button><button data-d="90" onclick="uDays(90)">90일</button><button data-d="0" onclick="uDays(0)">전체</button></small></div>
-    <div id="uread"></div><div id="uchart"></div><div id="uaxis"></div></div></div>
+    <div id="uhour"></div><div id="uread"></div><div id="uchart"></div><div id="uaxis"></div></div></div>
   <div class="lcol">
   <div class="panel" id="roster"><div class="ph"><span><span class="no">06</span>직원 명부<span class="en">Team</span></span><small><button class="pen" id="callBtn" onclick="change({op:'unhide'})" hidden></button><button class="pen" id="homeBtn" onclick="goHome(last.filter(s=>s.state=='idle').map(s=>s.id))" title="쉬는 직원을 화면에서 빼요. 그 세션을 다시 쓰면 저절로 돌아와요" hidden>쉬는 직원 모두 퇴근</button></small></div><div id="g"></div></div>
   <div class="panel" id="logp"><div class="ph"><span><span class="no">07</span>업무 일지<span class="en">Work log</span></span><small class="seg" id="lseg"><button data-d="1" onclick="lDays(1)">오늘</button><button data-d="7" onclick="lDays(7)">7일</button><button data-d="30" onclick="lDays(30)">30일</button></small></div><div id="wlog"></div></div>
@@ -615,7 +622,7 @@ const cnt=m=>{const r=m.filter(s=>s.state=="run").length,w=m.filter(s=>s.state==
   // 일 · 확인 · 휴식 세 칸은 늘 같은 자리. 0은 흐린 점선
   return `<span class="cn">${[[r,"run","일하는 중"],[w,"wait","확인 필요"],[i,"idle","쉬는 중"]].map(([n,k,t])=>`<span class="${k}${n?"":" z"}" title="${t} ${n}"><i class="${k}"></i>${n}</span>`).join("")}</span>`};
 function drawRail(d){
-  const fs=[...new Set([...d].sort((a,b)=>a.slot-b.slot).map(s=>s.folder))];
+  const fs=[...new Set([...d.map(s=>[s.slot,s.folder]),...Object.entries(pins()).map(([f,i])=>[i,f])].sort((a,b)=>a[0]-b[0]).map(x=>x[1]))];
   const now=Date.now();
   const row=(f,label,m,c)=>{const nw=f&&f!=pf&&m.some(isNew);if(nw&&!freshAt[f])freshAt[f]=now;if(!nw)delete freshAt[f];
     return `<button class="ri${f==pf?" on":""}${f?"":" all"}${nw?" new":""}${nw&&now-freshAt[f]<1800?" fresh":""}" data-f="${esc(f)}"${c?` style="--pc:${c}"`:""} title="${esc(label)}">${c?`<i class="sq"></i>`:""}<span class="nm">${esc(label)}</span>${nw?`<b class="nd" title="새 소식"></b>`:""}${(q=>q?`<b class="qd" title="질문 중 ${q}명: 골라 주세요">?</b>`:"")(m.filter(asking).length)}${cnt(m)}</button>`};
@@ -635,7 +642,7 @@ const vname=a=>{const t=tool(a.tool);return VERB[t]||(/browser|navigate|computer
 const what=a=>/^(Read|Edit|Write)$/.test(tool(a.tool))?a.what.split(/[\\/]/).pop():a.what;
 const verb=a=>what(a)?vname(a)+" · "+what(a):vname(a);
 function bins(stamps){const b=Array(12).fill(0),now=Date.now();for(const ts of stamps){const m=(now-Date.parse(ts))/300000;if(m>=0&&m<12)b[11-Math.floor(m)]++}return b}
-const spark=b=>{const mx=Math.max(1,...b);return b.map(v=>`<i style="height:${v/mx*100}%"></i>`).join("")};
+const spark=(b,top)=>{const mx=Math.max(1,top||0,...b);return b.map(v=>`<i style="height:${v/mx*100}%"></i>`).join("")};
 
 /* ── 픽셀 스프라이트 (12px 격자) ── */
 const HEAD=["....HHHH....","..HHHHHHHH..",".HHHHHHHHHH.",".HHSSSSSSHH.",".HSSESSESSH.","..SSSSSSSS..","...SSSSSS..."];
@@ -686,6 +693,7 @@ const POINT=["#f5d90a","#ff5d5d","#5eead4","#c4b5fd","#fb923c","#f9a8d4","#93c5f
 const SKIN=["#f5d0a9","#e8b48a","#c98d5f","#8d5a3b"];
 const hsh=id=>[...id].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
 const shade=(hex,f=.75)=>"#"+[16,8,0].map(b=>Math.round(((parseInt(hex.slice(1),16)>>b)&255)*f).toString(16).padStart(2,"0")).join("");
+const pins=()=>raw?.pins||{},slotOf=f=>raw.sessions.find(o=>o.folder==f)?.slot??pins()[f];  // 고정한 방: 폴더 → 자리
 const projColor=f=>projects[f]||SHIRT[hsh(f||"?")%SHIRT.length];
 function pal(s){const n=hsh(s.id),c=colors[s.id]||{},T=projColor(s.folder);
   return {H:c.hair||HAIR[n%HAIR.length],S:SKIN[(n>>>9)%SKIN.length],E:"#16141c",T,t:shade(T),A:c.point||c.shirt||POINT[(n>>>4)%POINT.length],P:"#34384c",K:"#16141c"}}
@@ -704,16 +712,42 @@ function card(s,full){
   <div class="top"><div><span class="t">${esc(title(s))}</span>${appTag(s)}${mtag(s)}<button class="pen edit cfg" title="직원 설정: 이름 · 프로젝트 · 색" onclick="event.stopPropagation();edit('${s.id}')">설정</button>
     ${names[s.id]?`<div class="m">${esc(sessName(s))}</div>`:""}</div><div class="b">${s.label}${btn}${home}</div></div>
   <div class="m">${esc(s.cwd)}${s.branch&&s.branch!="HEAD"?" · "+esc(s.branch):""} · ${ago(s.age)}${full?` <button class="pen" title="PowerShell에 붙여 넣으면 이 대화를 터미널에서 이어서 열어요" onclick="copyResume('${s.id}',this)">이어서 열기 명령 복사</button>`:""}</div>
-  <div class="row"><div class="spark">${spark(s.b)}</div>최근 1시간 ${s.hour}건</div>
+  <div class="row"><div class="spark">${spark(s.b)}</div>최근 1시간 ${s.hour}건${HU?` · 사용량 ${share(s)}%`:""}</div>
   ${full?ctxRow(s):""}${s.stuck?`<div class="stk"><span class="stkm">!</span>${esc(s.stuck)}</div>`:""}
   <div class="row">오늘 토큰 · 입력 ${fmt(s.usage[0])} · 캐시 쓰기 ${fmt(s.usage[1])} · 캐시 읽기 ${fmt(s.usage[2])} · 출력 ${fmt(s.usage[3])}</div>
   ${askBox(s)}${s.said?`<div class="said">${md(s.said)}</div>`:""}
   <ul>${s.actions.slice(0,full?10:4).map(a=>`<li><b>${esc(vname(a))}</b><span title="${esc(a.what)}">${esc(what(a))}</span><i>${since(a.ts)}</i></li>`).join("")}</ul></div>`;
 }
 
+// 세션별 사용량: 요금 비율로 가중한 토큰(출력 ×5 · 캐시 읽기 ×0.1). 서버가 5분 칸 60개(최근 5시간)를 줌
+let HU=0,HB=1,uwin=localStorage.uwin||"5h";const share=s=>HU?Math.max(s.hu?1:0,Math.round(s.hu/HU*100)):0;  // 06 명부: 최근 1시간 비중
+function uWin(w){uwin=w;localStorage.uwin=w;drawHour(last)}
+function drawHour(d){  // 05: 이번 5시간 창(초기화 이후) 또는 최근 1시간, 누가 얼마나 + 5시간 한도 중 몇 %
+  const now=Date.now(),k5=Math.floor(now/3e5),f=L?.five_hour,rs=f?.resets_at&&Date.parse(f.resets_at),live=rs>now;
+  const start=uwin=="5h"?(live?rs-18e6:now-18e6):now-36e5,from=Math.max(0,59-(k5-Math.floor(start/3e5)));  // 시작 시각이 든 칸부터
+  d.forEach(s=>s.win=(s.use5||[]).slice(from).reduce((a,b)=>a+b,0));
+  const tot=d.reduce((a,s)=>a+s.win,0),top=d.filter(s=>s.win>0).sort((a,b)=>b.win-a.win);
+  const util=uwin=="5h"&&live?f.utilization??0:null,pct=s=>Math.max(1,Math.round(s.win/tot*100));
+  const lp=w=>{const x=util*w/tot;return x<1?"<1":Math.round(x)},lim=s=>lp(s.win);  // 한도 % 를 쓴 양 비율대로 나눔
+  const seg=`<small class="seg uh-w">${[["5h","이번 5시간"],["1h","1시간"]].map(([w,t])=>`<button class="${w==uwin?"on":""}" onclick="uWin('${w}')">${t}</button>`).join("")}</small>`;
+  const when=uwin=="1h"?"최근 1시간":live?`${new Date(start).toTimeString().slice(0,5)}부터 지금까지`:"최근 5시간";
+  const head=`<div class="uh-h"><span>${when} · 누가 많이 썼나${util!=null?` <small>5시간 한도 <b>${Math.round(util)}%</b> 씀</small>`:""}</span>${seg}</div>`;
+  if(!tot){uhour.innerHTML=head+`<div class="uh-more">이 동안 쓴 직원 없음</div>`;return}
+  const tip=s=>`${esc(title(s))} · 쓴 양의 ${pct(s)}%${util!=null?` · 5시간 한도의 약 ${lim(s)}%`:""}`;
+  const row=s=>`<button class="uh-r" data-id="${s.id}" onclick="pick('${s.id}')" title="${tip(s)}"><span class="nm"><i style="background:${s.color}"></i>${esc(title(s))}</span><span class="bar"><i style="width:${s.win/top[0].win*100}%;background:${s.color}"></i></span><b>${util!=null?`<small>한도</small> ${lim(s)}%`:pct(s)+"%"}</b></button>`;
+  const rest=top.slice(5);
+  uhour.innerHTML=head+`<div class="uh-s">${top.map(s=>`<i data-id="${s.id}" style="flex:${s.win};background:${s.color}" title="${tip(s)}"></i>`).join("")}</div>
+  ${top.slice(0,5).map(row).join("")}${rest.length?`<div class="uh-more" data-id="rest">그 밖에 ${rest.length}명 · ${util!=null?`한도 ${lp(rest.reduce((a,s)=>a+s.win,0))}%`:Math.round(rest.reduce((a,s)=>a+s.win,0)/tot*100)+"%"}</div>`:""}`;
+  uhMark();
+}
+// 막대 칸 · 줄에 마우스를 올리면 같은 직원의 칸과 줄을 함께 강조 (나머지는 흐리게)
+let uhOn="";const uhMark=()=>{uhour.classList.toggle("hl",!!uhOn);uhour.querySelectorAll("[data-id]").forEach(e=>e.classList.toggle("on",e.dataset.id==uhOn||uhOn=="rest"&&e.matches(".uh-s i")&&!uhour.querySelector(`.uh-r[data-id="${e.dataset.id}"]`)))};
+uhour.onmouseover=e=>{const id=e.target.closest("[data-id]")?.dataset.id||"";if(id!=uhOn){uhOn=id;uhMark()}};
+uhour.onmouseleave=()=>{uhOn="";uhMark()};
 function render(d){
   last=d;
-  d.forEach(s=>{s.b=bins(s.stamps);s.hour=s.b.reduce((a,b)=>a+b,0);const p=pal(s);s.color=p.T;s.point=p.A});
+  d.forEach(s=>{s.b=bins(s.stamps);s.hour=s.b.reduce((a,b)=>a+b,0);s.hour_use=(s.use5||[]).slice(-12);s.hu=s.hour_use.reduce((a,b)=>a+b,0);const p=pal(s);s.color=p.T;s.point=p.A});
+  HU=d.reduce((a,s)=>a+s.hu,0);HB=Math.max(1,...d.flatMap(s=>s.hour_use||[]));drawHour(d);
   const calls=d.filter(s=>s.state=="wait"||s.state=="block").sort((a,b)=>b.age-a.age);  // 오래 기다린 직원 먼저
   alarm(calls);
 
@@ -742,29 +776,30 @@ function render(d){
     return `<div class="rr ${s.state}${asking(s)?" asking":""}${s.id==sel?" on":""}" onclick="pick('${s.id}')"><span class="c-pj"><span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span></span>
       <span class="c-nm" title="${esc(title(s))} · ${esc(s.app)}">${appImg(s)}<span class="t">${esc(title(s))}</span>${mtag(s)}</span><span class="c-st">${s.stuck?`<span class="stkm" title="${esc(s.stuck)}">!</span>`:"<i></i>"}${asking(s)?"질문 중":esc(s.label.split(" · ")[0])}</span>
       <span class="c-one" title="${esc(plain(s.said))}">${esc(asking(s)?"? "+s.ask.q:s.state=="run"&&s.actions[0]?verb(s.actions[0]):plain(s.said))}</span>
-      <span class="c-sp"><span class="spark">${spark(s.b)}</span><small>${s.hour}건</small></span><span class="c-tok">${fmt(s.usage.reduce((a,b)=>a+b,0))}</span><span class="c-ago">${ago(s.age)}</span><span class="c-btn">${btn}</span></div>`}).join("")
+      <span class="c-sp" title="최근 1시간 사용량(5분 칸, 모든 직원 같은 눈금) · 활동 ${s.hour}건"><span class="spark">${spark(s.hour_use||[],HB)}</span><small>${s.hu?share(s)+"%":"—"}</small></span><span class="c-tok">${fmt(s.usage.reduce((a,b)=>a+b,0))}</span><span class="c-ago">${ago(s.age)}</span><span class="c-btn">${btn}</span></div>`}).join("")
     :`<div class="empty">출근한 직원이 없어요</div>`;
 
   // 02 사무실: 층 평면도 (프로젝트마다 방 하나, 사장이 있는 방 = 레일에서 고른 곳)
-  if(pf&&!d.some(s=>s.folder==pf)){pf="";localStorage.pf=""}
+  if(pf&&!d.some(s=>s.folder==pf)&&!(pf in pins())){pf="";localStorage.pf=""}
   if(pf){rseen.f[pf]=Date.now();saveSeen()}  // 보고 있는 프로젝트는 새 소식 아님
   drawRail(d);
   shown=d;
   // 방 = 프로젝트. 방 안 팀 책상은 한 줄에 4자리까지, 넘치면 여러 줄. 방은 복도 위 · 아래로 번갈아
-  const team=[];for(const s of d)team[s.slot]=Math.max(team[s.slot]||1,s.seat+1);
+  const team=[],pinAt={};for(const[f,i]of Object.entries(pins())){pinAt[i]=f;team[i]=1}for(const s of d)team[s.slot]=Math.max(team[s.slot]||1,s.seat+1);
   const slots=Object.keys(team).map(Number),shape=slots.map(i=>i+":"+team[i]).join();
-  if(work.dataset.shape!=shape){work.dataset.shape=shape;office.style.setProperty("--cols",Math.max(1,Math.ceil(slots.length/2)));
-    work.innerHTML=slots.map((i,q)=>{const pods=Math.ceil(team[i]/4),top=q%2==0;
+  if(work.dataset.shape!=shape){work.dataset.shape=shape;
+    const html=slots.map((i,q)=>{const pods=Math.ceil(team[i]/4),top=i%2==0;  // 짝수 자리 = 복도 위 줄, 홀수 = 아래 줄
       const h=Array.from({length:pods},(_,p)=>`<div class="pod">${[0,1,2,3].map(k=>{const b=`seat lo ${k%2?"r":"l"}`;
         return `<div class="${b} empty" data-b="${b}" id="w${i}s${p*4+k}"><div class="desk"></div><div class="mon"><div class="scr"></div></div><div class="kb"></div><div class="chair"></div><div class="n"></div></div>`}).join("")}</div>`).join("");
-      return `<div class="room ${top?"top":"bot"}" id="w${i}" style="grid-column:${2+Math.floor(q/2)};grid-row:${top?2:4}"><div class="ws">${h}</div><div class="door"></div><div class="dp"></div></div>`}).join("")}
+      return `<div class="room ${top?"top":"bot"}" id="w${i}"><div class="ws">${h}</div><div class="door"></div><div class="dp"></div></div>`});
+    work.innerHTML=`<div class="rrow top">${html.filter((_,q)=>slots[q]%2==0).join("")}</div><div class="rrow bot">${html.filter((_,q)=>slots[q]%2).join("")}</div>`}
   work.querySelectorAll(".seat").forEach(e=>{e.className=e.dataset.b+" empty";e.querySelector(".mug")?.remove()});
   work.querySelectorAll(".seat .n").forEach(e=>{e.textContent="";delete e.dataset.id;e.title=""});
   for(const i of slots){  // 문 옆 명패: 프로젝트 이름 · 일/확인/휴식 수 · 확인할 일 있으면 주황 불
-    const m=d.filter(s=>s.slot==i),f=m[0].folder,room=document.getElementById("w"+i),dp=room.querySelector(".dp");room.dataset.f=f;
+    const m=d.filter(s=>s.slot==i),f=m[0]?.folder??pinAt[i],pin=f in pins(),room=document.getElementById("w"+i),dp=room.querySelector(".dp");room.dataset.f=f;
     const call=m.some(s=>s.state=="wait"||s.state=="block"),nw=f!=pf&&m.some(isNew);
-    dp.className="dp"+(call?" call":"")+(m.some(asking)?" q":"")+(nw?" new":"");dp.dataset.f=f;dp.style.setProperty("--pc",projColor(f));dp.title=`${pname(f)} · 누르면 이 방으로 · 더블클릭: 정보 수정`;
-    const h=`<i class="sq"></i><span class="nm">${esc(pname(f))}</span>${cnt(m)}<i class="lamp2"></i>`;if(dp.dataset.h!=h){dp.dataset.h=h;dp.innerHTML=h}
+    dp.className="dp"+(call?" call":"")+(m.some(asking)?" q":"")+(nw?" new":"");dp.dataset.f=f;dp.style.setProperty("--pc",projColor(f));dp.title=`${pname(f)} · 누르면 이 방으로 · 끌어서 다른 방에 놓으면 자리 바꿈 · 더블클릭: 정보 수정`;
+    const h=`<i class="sq"></i><span class="nm">${esc(pname(f))}</span>${cnt(m)}<i class="pin${pin?" on":""}" title="${pin?"고정 풀기":"방 고정: 직원이 다 퇴근해도 이 자리에 빈 방으로 남겨 둠"}"></i><i class="lamp2"></i>`;if(dp.dataset.h!=h){dp.dataset.h=h;dp.innerHTML=h}
   }
   const ids=new Set(d.map(s=>s.id));
   for(const id in chars)if(!ids.has(id)){const c=chars[id];delete chars[id];c.classList.add("bye");setTimeout(()=>c.remove(),700)}
@@ -896,9 +931,11 @@ function goRoom(f){  // 레일·명패: 그 방 문 안쪽(또는 로비)으로 
 }
 function follow(){camv.scrollLeft=boss.x*Z-camv.clientWidth/2;camv.scrollTop=(boss.y-30)*Z-camv.clientHeight/2}
 const fitZ=()=>Math.min(camv.clientWidth/(office.getBoundingClientRect().width/Z),camv.clientHeight/(office.getBoundingClientRect().height/Z));
-function setZ(z,keep){  // 배율. 최소는 층 전체가 한 화면에 들어오는 크기
+function setZ(z,keep,at){  // 배율. 최소는 층 전체가 한 화면에 들어오는 크기. at: 휠 쓴 마우스 위치(그 자리를 기준으로 확대)
+  const r=camv.getBoundingClientRect(),[cx,cy]=at?[at[0]-r.left,at[1]-r.top]:[0,0],px=(camv.scrollLeft+cx)/Z,py=(camv.scrollTop+cy)/Z;
   const lo=Math.min(.82,fitZ()||.82);Z=Math.max(lo,Math.min(1.3,z));office.style.setProperty("--z",Z);office.classList.toggle("far",Z<.6);
-  if(!keep)localStorage.z=Z;requestAnimationFrame(follow);
+  if(!keep)localStorage.z=Z;
+  if(at){camv.scrollLeft=px*Z-cx;camv.scrollTop=py*Z-cy}else requestAnimationFrame(follow);
 }
 const zoomBy=k=>setZ(Z*(k>0?1.2:1/1.2));
 const zoomFit=()=>setZ(fitZ());
@@ -939,11 +976,20 @@ document.addEventListener("keyup",e=>{if(e.target!=camv){const dir=KEYMAP[e.key.
 camv.addEventListener("keyup",e=>{const dir=KEYMAP[e.key.toLowerCase()]||KEYMAP[e.code?.replace(/^Key/,"").toLowerCase()];if(dir)released.add(dir)});
 let hintT=0;const hint=h=>{khint.innerHTML=h;khint.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>khint.style.opacity=0,4000)};  // 잠깐 보였다 사라짐 (말풍선 안 가리게)
 camv.addEventListener("blur",()=>{if(!anywhere){keys.clear();hint("지도를 누르면 <b>WASD</b>로 걸어요")}});
-camv.addEventListener("focus",()=>hint("<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리 · <b>+ −</b> 확대"));
+camv.addEventListener("focus",()=>hint("<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리 · <b>휠</b> 확대 · <b>끌기</b> 화면 이동"));
 camv.addEventListener("mouseenter",()=>{if(document.activeElement!=camv)hint(anywhere?"<b>WASD</b> 걷기 · <b>E</b> 말 걸기 · <b>Space</b> 회초리":"지도를 누르면 <b>WASD</b>로 걸어요")});
 camv.addEventListener("mousedown",()=>setTimeout(()=>camv.focus({preventScroll:true})));
-camv.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoomBy(e.deltaY<0?1:-1)}},{passive:false});  // Ctrl + 휠: 확대 · 축소
-work.addEventListener("click",e=>{const dp=e.target.closest(".dp");if(dp)return setPf(dp.dataset.f);
+camv.addEventListener("wheel",e=>{e.preventDefault();setZ(Z*Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?40:1)))*.0016),false,[e.clientX,e.clientY])},{passive:false});  // 휠: 마우스 있는 곳 기준 확대 · 축소 (터치패드는 부드럽게)
+// 빈 바닥을 끌면 화면만 이동. 걷기 키를 누르면 카메라가 다시 사장을 따라감
+camv.addEventListener("pointerdown",e=>{
+  if(e.button||e.target.closest(".who,.dp,#camui,button,input"))return;
+  const ox=e.clientX,oy=e.clientY,sl=camv.scrollLeft,st=camv.scrollTop;let on=false;
+  const move=ev=>{if(!on){if(Math.hypot(ev.clientX-ox,ev.clientY-oy)<5)return;on=true;camv.classList.add("pan")}
+    camv.scrollLeft=sl-(ev.clientX-ox);camv.scrollTop=st-(ev.clientY-oy)};
+  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);if(!on)return;camv.classList.remove("pan");dragged=true;setTimeout(()=>dragged=false)};
+  addEventListener("pointermove",move);addEventListener("pointerup",up)});
+work.addEventListener("click",e=>{if(dragged)return;const pn=e.target.closest(".dp .pin");if(pn){const f=pn.closest(".dp").dataset.f;change({op:"pin",folder:f,value:!pn.classList.contains("on")});return}
+  const dp=e.target.closest(".dp");if(dp){if(!dragged)setPf(dp.dataset.f);return}
   const id=e.target.closest(".seat:not(.empty)")?.querySelector(".n")?.dataset.id;if(id)pick(id)});  // 직원 자리(모니터 · 책상 · 의자)를 눌러도 그 직원
 const OUCH={run:["넵!! 일하는 중!","아야! 열일 중이에요","으악 하고 있어요!"],block:["허락만 해 주세요…","아얏! 승인 대기 중"],wait:["결재 좀 해 주세요!","아얏! 확인 부탁드려요"],idle:["헉 깼어요!","쉬는 중인데요…","으앗!"]};
 const pop=(el,cls,text)=>{const b=document.createElement("b");b.className=cls;b.textContent=text;el.appendChild(b);setTimeout(()=>b.remove(),700);return b};
@@ -968,6 +1014,26 @@ office.addEventListener("pointerdown",e=>{
     const [x,y]=pt(ev),t=[...office.querySelectorAll(`.seat[id^="w${s.slot}s"]`)].find(e=>{const [a,b]=at(e);return x>=a&&x<a+e.offsetWidth&&y>=b&&y<b+e.offsetHeight}),n=t?+t.id.split("s").pop():s.seat;
     if(n!=s.seat){for(const o of raw.sessions)if(o.folder==s.folder&&o.seat==n)o.seat=s.seat;raw.sessions.find(o=>o.id==s.id).seat=n;change({op:"seat",id:s.id,seat:n})}
     c.dataset.spot="drop";rerender()};  // 놓은 곳에서 자리까지 걸어감
+  addEventListener("pointermove",move);addEventListener("pointerup",up)});
+// 방 명판을 잡아 다른 방에 놓으면 두 방이 자리를 맞바꿈 (직원들은 새 방으로 걸어서 이사)
+work.addEventListener("pointerdown",e=>{
+  const dp=e.target.closest(".dp"),room=dp?.closest(".room");if(!dp||e.button)return;
+  const ox=e.clientX,oy=e.clientY,f=room.dataset.f,sl=camv.scrollLeft,st=camv.scrollTop;let on=false,tgt=null;
+  const move=ev=>{
+    if(!on){if(Math.hypot(ev.clientX-ox,ev.clientY-oy)<6)return;on=true;room.classList.add("moving");
+      work.querySelectorAll(".rrow").forEach(r=>r.insertAdjacentHTML("beforeend",`<div class="rdrop" data-row="${r.classList.contains("top")?"top":"bot"}"><span>여기로 옮기기</span></div>`))}
+    const cr=camv.getBoundingClientRect(),E=48;camv.scrollLeft+=ev.clientX<cr.left+E?-24:ev.clientX>cr.right-E?24:0;camv.scrollTop+=ev.clientY<cr.top+E?-24:ev.clientY>cr.bottom-E?24:0;  // 가장자리로 끌면 지도가 따라 움직임
+    room.querySelector(".dp").style.translate=`${(ev.clientX-ox+camv.scrollLeft-sl)/Z}px ${(ev.clientY-oy+camv.scrollTop-st)/Z}px`;
+    const r=document.elementsFromPoint(ev.clientX,ev.clientY).map(x=>x.closest(".room,.rdrop")).find(r=>r&&(r.dataset.row||r.dataset.f&&r.dataset.f!=f))||null;
+    if(r!=tgt){tgt?.classList.remove("drop");tgt=r;r?.classList.add("drop")}};
+  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);if(!on)return;
+    dragged=true;setTimeout(()=>dragged=false);room.classList.remove("moving");room.querySelector(".dp").style.translate="";tgt?.classList.remove("drop");work.querySelectorAll(".rdrop").forEach(e=>e.remove());
+    if(tgt?.dataset.row){const p=tgt.dataset.row=="top"?0:1,S=Object.fromEntries([...raw.sessions.map(o=>[o.folder,o.slot]),...Object.entries(pins())]);
+      const n=Math.max(p-2,...Object.entries(S).filter(([k,v])=>k!=f&&v%2==p).map(x=>x[1]))+2;  // 서버와 같은 계산: 그 줄 맨 끝 자리
+      for(const o of raw.sessions)if(o.folder==f)o.slot=n;if(f in pins())pins()[f]=n;change({op:"place",folder:f,row:tgt.dataset.row});return rerender()}
+    if(!tgt)return;const b=tgt.dataset.f,sa=slotOf(f),sb=slotOf(b);if(sa==null||sb==null)return;
+    for(const o of raw.sessions)if(o.folder==f)o.slot=sb;else if(o.folder==b)o.slot=sa;const P=pins();if(f in P)P[f]=sb;if(b in P)P[b]=sa;
+    change({op:"room",a:f,b});rerender()};
   addEventListener("pointermove",move);addEventListener("pointerup",up)});
 function whip(){  // 호치~! 가까운 직원이 있으면 그쪽을 보고 휘두름
   const now=performance.now();if(now-whipT<80)return;combo=now-whipT<450?combo+1:0;whipT=now;  // 연타 가능
@@ -1125,7 +1191,7 @@ function drawLim(){
     const u=Math.round(v.utilization??0),lc=u<50?"var(--mint)":u<80?"var(--amber)":"#ef4444";
     return `<div class="lim" style="--lc:${lc}"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u)}%"></i></div><b>${u}%</b><small>${v.resets_at?resetText(v.resets_at):""}</small>${pace(v,w)}</div>`}).join("")+(L.stale?staleTag():"");
 }
-async function lim(){try{L=await (await fetch("/api/limits")).json()}catch(e){}drawLim()}
+async function lim(){try{L=await (await fetch("/api/limits")).json()}catch(e){}drawLim();drawHour(last)}
 // 06 사용 기록: 날짜별 토큰(daily.json). 막대 하나 = 하루, 위에 올리면 그날 내역
 let U={},udays=+(localStorage.udays||30);
 const kday=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;

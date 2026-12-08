@@ -11,13 +11,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.4.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.5.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
 TAIL_BYTES = 512 * 1024  # 현재 상태는 꼬리만 읽음(파일이 수백 MB). 제목·토큰은 아래 scan()이 전체를 이어 읽음
 APPS = {"claude-desktop": "데스크톱 앱", "claude-vscode": "VS Code", "cli": "터미널"}
 KEYS = ("description", "file_path", "command", "pattern", "url", "path", "query", "prompt")
+WEIGHT = (1, 1.25, 0.1, 5)  # 입력 · 캐시 쓰기 · 캐시 읽기 · 출력의 API 요금 비율. 한도도 대체로 이 비율로 닳음
 USAGE = re.compile(rb'"id":"(msg_[^"]+)".*?"usage":\{"input_tokens":(\d+),"cache_creation_input_tokens":(\d+),"cache_read_input_tokens":(\d+),"output_tokens":(\d+)')
 STAMP = re.compile(rb'"timestamp":"([^"]+)"')
 BGSTART = re.compile(rb'"Command running in background with ID: (\w+)')
@@ -37,7 +38,7 @@ def _load_prefs():
         d = json.loads(PREFS.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         d = {}
-    for k, v in (("names", {}), ("colors", {}), ("projects", {}), ("pnames", {}), ("slots", {}), ("ack", {}), ("hist", []), ("gone", {})):
+    for k, v in (("names", {}), ("colors", {}), ("projects", {}), ("pnames", {}), ("slots", {}), ("pins", []), ("ack", {}), ("hist", []), ("gone", {})):
         d.setdefault(k, v)
     return d
 
@@ -63,7 +64,7 @@ def _scan_file(f):
     st = _scan.get(f)
     if st is None or size < st["off"]:
         st = _scan[f] = {"off": 0, "days": {}, "seen": set(), "title": "", "ctitle": "", "cwds": Counter(), "perm": "", "bgt": {}, "parent": "",
-                                "model": "", "compacts": 0, "cpre": {}, "recaps": []}
+                                "model": "", "compacts": 0, "cpre": {}, "recaps": [], "m5": {}}
     if size == st["off"]:
         return st
     with open(f, "rb") as fh:
@@ -126,7 +127,10 @@ def _scan_file(f):
             st["seen"].add(m.group(1))
             if mm := MODEL.search(ln):
                 st["model"] = mm.group(1).decode()
-            day = datetime.fromisoformat(t.group(1).decode().replace("Z", "+00:00")).astimezone().date().isoformat()
+            when = datetime.fromisoformat(t.group(1).decode().replace("Z", "+00:00"))
+            if (k := int(when.timestamp() // 300)) > time.time() // 300 - 61:  # 최근 5시간만 5분 칸으로: 요금 비율로 가중한 사용량
+                st["m5"][k] = st["m5"].get(k, 0) + sum(int(m.group(i + 2)) * w for i, w in enumerate(WEIGHT))
+            day = when.astimezone().date().isoformat()
             d = st["days"].setdefault(day, [0, 0, 0, 0])
             for i in range(4):
                 d[i] += int(m.group(i + 2))
@@ -324,6 +328,11 @@ def sessions(hours):
         main = scan(p)
         parts = [main] + [scan(f) for f in p.parent.glob(p.stem + "/subagents/*.jsonl")]
         s["usage"] = [sum(x["days"].get(today, [0] * 4)[i] for x in parts) for i in range(4)]
+        k5 = int(now // 300)
+        for x in parts:  # 지난 칸은 버림
+            for k in [k for k in list(x["m5"]) if k <= k5 - 61]:  # list(): 다른 요청이 동시에 칸을 더해도 안전
+                x["m5"].pop(k, None)
+        s["use5"] = [round(sum(x["m5"].get(k, 0) for x in parts)) for k in range(k5 - 59, k5 + 1)]  # 최근 5시간, 5분 칸 60개 (마지막 칸 = 지금)
         s["title"] = main["ctitle"] or main["title"]
         s["perm"] = s["perm"] or main["perm"]
         # 백그라운드 작업이 아직 안 끝났고 + 마지막 답이 "끝나면 이어 갈게요"류일 때만 기다리는 중으로 봄
@@ -372,12 +381,16 @@ def sessions(hours):
         # 책상: 프로젝트마다 팀 책상 하나(slot), 그 안에서 직원마다 의자 하나(seat).
         # 한 번 정한 자리는 그 프로젝트/세션이 목록에서 빠질 때까지 유지
         slots, seats = prefs["slots"], prefs.setdefault("seats", {})
-        folders = {s["folder"] for s in out}
+        folders = {s["folder"] for s in out} | set(prefs["pins"])  # 고정한 방은 직원이 없어도 자리 유지
         for t, live in ((slots, folders), (seats, ids)):
             for k in [k for k in t if k not in live]:
                 del t[k]
                 changed = True
         free = lambda used: next(i for i in range(len(used) + 1) if i not in used)
+        for f in prefs["pins"]:
+            if f not in slots:
+                slots[f] = free(set(slots.values()))
+                changed = True
         for s in sorted(out, key=lambda s: -s["age"]):
             f = s["folder"]
             if f not in slots:
@@ -445,6 +458,24 @@ def change(op):
                 if k != i and list(v) == [cur[0], n]:
                     seats[k] = [cur[0], cur[1]]
             seats[i] = [cur[0], n]
+        elif op.get("op") == "room":  # 두 방의 자리(복도 위 · 아래 위치) 맞바꾸기
+            slots, a, b = prefs["slots"], str(op.get("a", "")), str(op.get("b", ""))
+            if a == b or a not in slots or b not in slots:
+                return False
+            slots[a], slots[b] = slots[b], slots[a]
+        elif op.get("op") == "place":  # 방을 복도 위(짝수 자리) · 아래(홀수 자리) 줄 맨 끝으로 옮기기
+            slots, f, p = prefs["slots"], str(op.get("folder", "")), {"top": 0, "bot": 1}.get(op.get("row"))
+            if f not in slots or p is None:
+                return False
+            slots[f] = max((v for k, v in slots.items() if k != f and v % 2 == p), default=p - 2) + 2
+        elif op.get("op") == "pin":  # 방 고정: 직원이 다 퇴근해도 빈 방으로 그 자리에 남겨 둠
+            f, pins = str(op.get("folder", "")), prefs["pins"]
+            if op.get("value") is True and f in prefs["slots"] and f not in pins:
+                pins.append(f)
+            elif op.get("value") is False and f in pins:
+                pins.remove(f)
+            else:
+                return False
         elif op.get("op") == "unhide":  # 퇴근한 직원 다시 부르기
             prefs["gone"].clear()
         elif op.get("op") == "unack":
@@ -605,7 +636,7 @@ class H(BaseHTTPRequestHandler):
                 hours = 24
             data = sessions(hours)
             with _lock:
-                body = {"v": version(), "ver": VERSION, "sessions": data, "names": prefs["names"], "colors": prefs["colors"], "projects": prefs["projects"], "pnames": prefs["pnames"], "hist": prefs["hist"], "company": prefs.get("company", {}), "boss": prefs.get("boss", {}), "gone": len(prefs["gone"])}
+                body = {"v": version(), "ver": VERSION, "sessions": data, "names": prefs["names"], "colors": prefs["colors"], "projects": prefs["projects"], "pnames": prefs["pnames"], "hist": prefs["hist"], "company": prefs.get("company", {}), "boss": prefs.get("boss", {}), "gone": len(prefs["gone"]), "pins": {f: prefs["slots"][f] for f in prefs["pins"] if f in prefs["slots"]}}
                 body = json.dumps(body, ensure_ascii=False).encode()
             self.send(body)
         else:
