@@ -386,7 +386,7 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 /* 03 꾸미기(색 설정)는 접어 둠 */
 h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 .lcol{display:flex;flex-direction:column;gap:16px;min-width:0}
-#uhour{padding:12px 16px 10px;border-bottom:1px solid var(--line)}.uh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--fg);font-weight:600;margin-bottom:8px}.uh-h small b{color:var(--fg)}.uh-r b small{font-weight:400;color:var(--mute);font-size:11px}.uh-h small{margin-left:6px;font-weight:400;color:var(--mute);font-size:11.5px}
+#uhour{padding:12px 16px 10px;border-bottom:1px solid var(--line)}.uh-h{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--fg);font-weight:600;margin-bottom:8px}.uh-h small{white-space:nowrap}.uh-h small b{color:var(--fg)}.uh-r b small{font-weight:400;color:var(--mute);font-size:11px}.uh-h small{margin-left:6px;font-weight:400;color:var(--mute);font-size:11.5px}
 .uh-s{display:flex;gap:2px;height:10px;margin-bottom:8px}.uh-s i{min-width:3px}.uh-more{font-size:12px;color:var(--mute);padding:3px 0}
 .uh-r{display:grid;grid-template-columns:minmax(0,1fr) 38% 5.4em;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--fg);font:inherit;font-size:12.5px;padding:3px 0;cursor:pointer;text-align:left}
 .uh-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uh-r .nm i{display:inline-block;width:8px;height:8px;margin-right:7px}.uh-r .bar{height:6px;background:#ffffff12}.uh-r .bar i{display:block;height:100%}.uh-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.uh-r:hover .nm{color:var(--mint)}.uh-s i,.uh-r i{box-shadow:inset 0 0 0 1px #ffffff30}.uh-s i,.uh-r,.uh-more{transition:opacity .12s}#uhour.hl .uh-s i:not(.on),#uhour.hl .uh-r:not(.on),#uhour.hl .uh-more:not(.on){opacity:.3}#uhour.hl .uh-s i.on{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}#uhour.hl .uh-r.on .nm{color:var(--mint)}  /* 05 최근 1시간 세션별 사용량 */
@@ -723,16 +723,20 @@ function card(s,full){
 // 세션별 사용량: 요금 비율로 가중한 토큰(출력 ×5 · 캐시 읽기 ×0.1). 서버가 5분 칸 60개(최근 5시간)를 줌
 let HU=0,HB=1,uwin=localStorage.uwin||"5h";const share=s=>HU?Math.max(s.hu?1:0,Math.round(s.hu/HU*100)):0;  // 06 명부: 최근 1시간 비중
 function uWin(w){uwin=w;localStorage.uwin=w;drawHour(last)}
-function drawHour(d){  // 05: 이번 5시간 창(초기화 이후) 또는 최근 1시간, 누가 얼마나 + 5시간 한도 중 몇 %
-  const now=Date.now(),k5=Math.floor(now/3e5),f=L?.five_hour,rs=f?.resets_at&&Date.parse(f.resets_at),live=rs>now;
-  const start=uwin=="5h"?(live?rs-18e6:now-18e6):now-36e5,from=Math.max(0,59-(k5-Math.floor(start/3e5)));  // 시작 시각이 든 칸부터
-  d.forEach(s=>s.win=(s.use5||[]).slice(from).reduce((a,b)=>a+b,0));
+function drawHour(d){  // 05: 이번 5시간 창(초기화 이후) · 지난 5시간 창 · 최근 1시간, 누가 얼마나 + 5시간 한도 중 몇 %
+  const now=Date.now(),k5=Math.floor(now/3e5),f=L?.five_hour,rs=f?.resets_at&&Date.parse(f.resets_at),live=rs>now,hm=t=>new Date(Math.round(t/6e4)*6e4).toTimeString().slice(0,5);  // 초기화 시각이 13:59:59.9처럼 오기도 함
+  const P=L?.prev5,pe=P?.resets_at?Date.parse(P.resets_at):live?rs-18e6:null,first=(k5-119)*3e5;  // 지난 창 끝: 서버가 기억한 초기화 시각, 없으면 이번 창 시작
+  const hasPrev=pe>first+18e6-1&&pe<=now;  // 서버가 주는 10시간 칸 안에 다 들어올 때만
+  if(uwin=="prev"&&!hasPrev)uwin="5h";
+  const [start,end]=uwin=="prev"?[pe-18e6,pe]:[uwin=="5h"?(live?rs-18e6:now-18e6):now-36e5,now+3e5];
+  const a=Math.floor(start/3e5),b=Math.floor(end/3e5);  // 시작 시각이 든 칸부터 끝 시각 앞 칸까지
+  d.forEach(s=>{const u=s.use5||[];s.win=u.reduce((t,v,i)=>{const k=k5-u.length+1+i;return k>=a&&k<b?t+v:t},0)});
   const tot=d.reduce((a,s)=>a+s.win,0),top=d.filter(s=>s.win>0).sort((a,b)=>b.win-a.win);
-  const util=uwin=="5h"&&live?f.utilization??0:null,pct=s=>Math.max(1,Math.round(s.win/tot*100));
+  const util=uwin=="prev"?P?.utilization??null:uwin=="5h"&&live?f.utilization??0:null,pct=s=>Math.max(1,Math.round(s.win/tot*100));
   const lp=w=>{const x=util*w/tot;return x<1?"<1":Math.round(x)},lim=s=>lp(s.win);  // 한도 % 를 쓴 양 비율대로 나눔
-  const seg=`<small class="seg uh-w">${[["5h","이번 5시간"],["1h","1시간"]].map(([w,t])=>`<button class="${w==uwin?"on":""}" onclick="uWin('${w}')">${t}</button>`).join("")}</small>`;
-  const when=uwin=="1h"?"최근 1시간":live?`${new Date(start).toTimeString().slice(0,5)}부터 지금까지`:"최근 5시간";
-  const head=`<div class="uh-h"><span>${when} · 누가 많이 썼나${util!=null?` <small>5시간 한도 <b>${Math.round(util)}%</b> 씀</small>`:""}</span>${seg}</div>`;
+  const seg=`<small class="seg uh-w">${[...hasPrev?[["prev","지난 5시간"]]:[],["5h","이번 5시간"],["1h","1시간"]].map(([w,t])=>`<button class="${w==uwin?"on":""}" onclick="uWin('${w}')">${t}</button>`).join("")}</small>`;
+  const when=uwin=="1h"?"최근 1시간":uwin=="prev"?`${hm(start)}~${hm(end)}`:live?`${hm(start)}부터 지금까지`:"최근 5시간";
+  const head=`<div class="uh-h">${seg}<span>${when} · 누가 많이 썼나${util!=null?` <small>5시간 한도 <b>${Math.round(util)}%</b> 씀</small>`:""}</span></div>`;  // 고르는 칸이 먼저, 그 창의 설명이 밑에 (좁아도 줄이 엉키지 않게)
   if(!tot){uhour.innerHTML=head+`<div class="uh-more">이 동안 쓴 직원 없음</div>`;return}
   const tip=s=>`${esc(title(s))} · 쓴 양의 ${pct(s)}%${util!=null?` · 5시간 한도의 약 ${lim(s)}%`:""}`;
   const row=s=>`<button class="uh-r" data-id="${s.id}" onclick="pick('${s.id}')" title="${tip(s)}"><span class="nm"><i style="background:${s.color}"></i>${esc(title(s))}</span><span class="bar"><i style="width:${s.win/top[0].win*100}%;background:${s.color}"></i></span><b>${util!=null?`<small>한도</small> ${lim(s)}%`:pct(s)+"%"}</b></button>`;
@@ -1241,7 +1245,7 @@ const EN={
 "웹 읽기":"Reading the web","하위 작업 위임":"Delegating a subtask","계획 정리":"Planning","마무리":"Wrapping up","도구 준비":"Loading tools","메시지 전달":"Sending a message","화면 조작":"Using the screen",
 "확인":"Ack","되돌리기":"Undo","화면에서 빼요. 이 세션을 다시 쓰면 저절로 돌아와요":"Takes it off the screen. It comes back when you use the session again","퇴근시키기":"Send home",
 "직원 설정: 이름 · 프로젝트 · 색":"Employee settings: name · project · color","설정":"Settings","PowerShell에 붙여 넣으면 이 대화를 터미널에서 이어서 열어요":"Paste into PowerShell to resume this conversation in a terminal",
-"이어서 열기 명령 복사":"Copy resume command","오늘 토큰":"Tokens today","이번 5시간":"This 5h","1시간":"1h","최근 5시간":"Last 5h","누가 많이 썼나":"who used the most","5시간 한도":"5h limit","씀":"used","한도":"limit",
+"이어서 열기 명령 복사":"Copy resume command","오늘 토큰":"Tokens today","이번 5시간":"This 5h","지난 5시간":"Prev 5h","1시간":"1h","최근 5시간":"Last 5h","누가 많이 썼나":"who used the most","5시간 한도":"5h limit","씀":"used","한도":"limit",
 "이 동안 쓴 직원 없음":"No one used any in this window","아직 보고가 없어요":"No reports yet","작업 내용":"Details","사무실에서 직원을 누르면":"Click an employee in the office",
 "여기에 무슨 일을 하는지 보여요":"to see here what they're doing","모두 쉬는 중":"Everyone idle","작업을 마쳤습니다":"Finished the task","결재할 일이 없어요":"Nothing to review",
 "확인한 결재가 여기에 쌓여요":"Acknowledged items pile up here","직원":"Employee","상태":"State","지금":"Now","마지막":"Last","질문 중":"Asking","출근한 직원이 없어요":"No one is at work",

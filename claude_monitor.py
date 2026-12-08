@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.6.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.7.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
@@ -128,7 +128,7 @@ def _scan_file(f):
             if mm := MODEL.search(ln):
                 st["model"] = mm.group(1).decode()
             when = datetime.fromisoformat(t.group(1).decode().replace("Z", "+00:00"))
-            if (k := int(when.timestamp() // 300)) > time.time() // 300 - 61:  # 최근 5시간만 5분 칸으로: 요금 비율로 가중한 사용량
+            if (k := int(when.timestamp() // 300)) > time.time() // 300 - 121:  # 최근 10시간만(이번 · 지난 5시간 창) 5분 칸으로: 요금 비율로 가중한 사용량
                 st["m5"][k] = st["m5"].get(k, 0) + sum(int(m.group(i + 2)) * w for i, w in enumerate(WEIGHT))
             day = when.astimezone().date().isoformat()
             d = st["days"].setdefault(day, [0, 0, 0, 0])
@@ -330,9 +330,9 @@ def sessions(hours):
         s["usage"] = [sum(x["days"].get(today, [0] * 4)[i] for x in parts) for i in range(4)]
         k5 = int(now // 300)
         for x in parts:  # 지난 칸은 버림
-            for k in [k for k in list(x["m5"]) if k <= k5 - 61]:  # list(): 다른 요청이 동시에 칸을 더해도 안전
+            for k in [k for k in list(x["m5"]) if k <= k5 - 121]:  # list(): 다른 요청이 동시에 칸을 더해도 안전
                 x["m5"].pop(k, None)
-        s["use5"] = [round(sum(x["m5"].get(k, 0) for x in parts)) for k in range(k5 - 59, k5 + 1)]  # 최근 5시간, 5분 칸 60개 (마지막 칸 = 지금)
+        s["use5"] = [round(sum(x["m5"].get(k, 0) for x in parts)) for k in range(k5 - 119, k5 + 1)]  # 최근 10시간, 5분 칸 120개 (마지막 칸 = 지금)
         s["title"] = main["ctitle"] or main["title"]
         s["perm"] = s["perm"] or main["perm"]
         # 백그라운드 작업이 아직 안 끝났고 + 마지막 답이 "끝나면 이어 갈게요"류일 때만 기다리는 중으로 봄
@@ -553,12 +553,26 @@ def limits():
             out = dict(_limits[1], stale=True, err=out["error"], why=out.get("why", ""))  # 실패하면 마지막 값을 계속 보여주되, 왜 막혔는지도 같이
         _limits[:] = [now + backoff, out, now]
     else:
+        out["prev5"] = _prev5(_limits[1] or {}, out)
         out["ok_at"] = now  # 마지막으로 제대로 받은 시각 → 화면에 "몇 시간 전 값"
         _limits[:] = [now + 180, out, now]  # 3분마다 (한도 %는 천천히 변함)
     tmp = LIMCACHE.with_suffix(".tmp")
     tmp.write_text(json.dumps(_limits, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, LIMCACHE)
     return _left(out)
+
+
+def _prev5(old, new):
+    """5시간 창이 바뀌면 끝난 창의 마지막 % 를 남겨 둠 → 화면의 '지난 5시간 한도 N%'. 초기화 전 마지막 조회 값이라 최대 3분 늦음."""
+    def at(x):
+        try:
+            return datetime.fromisoformat(str((x.get("five_hour") or {}).get("resets_at")).replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+    a, b = at(old), at(new)
+    if a and (b is None or abs(a - b) > 600):  # 초기화 시각이 바뀜 = 새 창
+        return {"utilization": old["five_hour"].get("utilization"), "resets_at": old["five_hour"]["resets_at"]}
+    return old.get("prev5")
 
 
 def _left(out):

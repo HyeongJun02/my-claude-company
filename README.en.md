@@ -72,7 +72,7 @@ Clicking an employee or their computer also opens the details. Drag an employee 
 | **02 Office** | The map above |
 | **03 Details** | Last answer · recent work · tokens today · model and effort · context (how close it is to auto-summary) |
 | **04 Review log** | What you've acknowledged |
-| **05 Usage** | Who used how much in this 5-hour window (since the reset) or the last hour, and what share of the 5-hour limit that is; daily token usage |
+| **05 Usage** | Who used how much in the previous or current 5-hour window (since the reset) or the last hour, and what share of the 5-hour limit that is; daily token usage |
 | **06 Roster** | A table of every session: state · last-hour usage · tokens today |
 | **07 Work log** | Summaries sessions left when they finished, by date and project |
 
