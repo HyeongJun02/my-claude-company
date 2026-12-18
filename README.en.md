@@ -68,8 +68,9 @@ Clicking an employee or their computer also opens the details. Drag an employee 
 Switch the office to **Sessions by project** (top right) to lay every session out side by side, one column each. It's made for running several sessions in one project: you can see at a glance who's done and who's stuck on a question.
 
 - The band on top of each column shows the state and how long it's been like that: 🔴 asking · awaiting approval, 🟠 done · needs review, 🟢 working, ⚪ idle (dimmed). Chips above count each state; click one to jump there
-- Drag a band to reorder the columns (saved). Pick a **point color** in the employee settings and the column gets a stripe in that color, so you can tell roles like prep · build · test apart
-- Each card: last reply (**Expand** opens it in a large window with a table of contents) · the numbers (**?** explains each one) · recent actions · **Memo** (jot down what to send next; expand · copy, saved in this browser only) · copy the resume command
+- Drag a band to reorder the columns (saved). Pick a **point color** in the employee settings and a square in that color appears before the title, so you can tell roles like prep · build · test apart
+- Cards don't scroll; only the last reply box does (its height follows the screen). Move between columns with a sideways wheel, Shift+wheel or the scrollbar
+- Each card: last reply (**Expand** opens it in a large window with a table of contents) · the numbers (**?** explains each one) · recent actions (the latest one; **See all** for the rest) · **Memo** (jot down what to send next; expand · copy, saved in this browser only) · copy the resume command
 
 ## Screen layout
 
