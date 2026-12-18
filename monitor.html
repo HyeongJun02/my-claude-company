@@ -1,38 +1,50 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Company</title><script>const LANG=localStorage.lang||(/^ko/.test(navigator.language)?"ko":"en");document.documentElement.lang=LANG</script>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Company</title><script>const LANG=localStorage.lang||(/^ko/.test(navigator.language)?"ko":"en");document.documentElement.lang=LANG;document.documentElement.dataset.theme=localStorage.theme||"base"</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
 :root{--bg:#141413;--panel:#1e1d1b;--fg:#f5f4ef;--mute:#a8a29e;--line:#2f2d2a;--acc:#d97757;--acc2:#e8957a;--mint:#5eead4;--amber:#f5b041;--shadow:0 6px 22px #00000073;
-  --px:"Galmuri11","Galmuri9",monospace}
+  --px:"Galmuri11","Galmuri9",monospace;--ink:#fff}
+/* 라이트: 화면 틀만 밝게. 사무실 그림은 원래 색 그대로 (밤의 사무실을 창으로 보는 느낌) */
+html[data-theme=light]{--bg:#f5f4f0;--panel:#fff;--fg:#1c1b19;--mute:#6b6862;--line:#e3e0d8;--acc:#c2552f;--acc2:#d97757;--mint:#0f766e;--amber:#b45309;--ink:#000;--shadow:0 4px 16px #0000000f;color-scheme:light}
+html[data-theme=light] .lim .bar{background:#ebe8e1;border-color:#d6d2c8}html[data-theme=light] .lim .bar::after{background:repeating-linear-gradient(90deg,transparent 0 9px,#ebe8e1 9px 11px)}
+html[data-theme=light] .ok{color:#fff}html[data-theme=light] .pen.edit:hover{color:var(--acc)}
+html[data-theme=light] .stk{color:#b91c1c}html[data-theme=light] .panel{box-shadow:var(--shadow)}
+html[data-theme=light] .m-opus{--mc:#7c3aed}html[data-theme=light] .m-sonnet{--mc:#2563eb}html[data-theme=light] .m-haiku{--mc:#15803d}html[data-theme=light] .m-fable{--mc:#b45309}html[data-theme=light] .m-other{--mc:#6b6862}
+html[data-theme=light] #clock{background:var(--panel);border-color:var(--line);text-shadow:none;box-shadow:none}
+html[data-theme=light] #camv{--mint:#5eead4;--amber:#f5b041}  /* 사무실 그림 안은 원래 네온색 */
+html[data-theme=navy]{--bg:#0d1117;--panel:#161b22;--fg:#e6edf3;--mute:#8b949e;--line:#262c36;--acc:#58a6ff;--acc2:#79b8ff}
+html[data-theme=wine]{--bg:#151114;--panel:#1f191d;--fg:#f5eef2;--mute:#a99aa3;--line:#33282e;--acc:#f472b6;--acc2:#f9a8d4}
+html[data-theme=night]{--bg:#000;--panel:#0c0c0c;--fg:#f5f5f5;--mute:#9a9a9a;--line:#222;--acc:#d97757;--acc2:#e8957a}
+html[data-theme=page]{--bg:#121214;--panel:#1b1b1f;--fg:#f4f4f5;--mute:#a1a1aa;--line:#2b2b31;--acc:#818cf8;--acc2:#a5b4fc}  /* 페이지 테마: hyeongjun.site 색 */
 *{box-sizing:border-box}
-::selection{background:#d9775766;color:#fff}
+::selection{background:color-mix(in srgb,var(--acc) 40%,transparent);color:#fff}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#d9775755;border-radius:999px;border:2px solid transparent;background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:#d97757aa;background-clip:padding-box}::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--acc) 33%,transparent);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--acc) 67%,transparent);background-clip:padding-box}::-webkit-scrollbar-corner{background:transparent}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 html{scrollbar-gutter:stable}  /* 스크롤바가 생겨도 폭이 안 바뀌게 */
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 .run{--s:var(--mint)}.wait{--s:var(--acc)}.block{--s:var(--amber)}.idle{--s:#71717a}
 button{font:inherit}
 
-header{display:flex;align-items:center;gap:14px 22px;padding:14px 28px;flex-wrap:wrap;position:sticky;top:0;z-index:100;background:#141413f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:14px 22px;padding:14px 28px;flex-wrap:wrap;position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 /* 제목: 스파크 + 굵은 제목, 아래에 픽셀 글씨로 사장실·날짜 */
 .brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:34px;height:34px;filter:drop-shadow(0 0 10px #d9775740)}
+.brand svg{width:34px;height:34px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 25%,transparent))}
 #date b{font-weight:400;color:var(--mint)}#date b.call{color:var(--acc)}
 h1{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.035em}h1 em{font-style:normal;color:var(--acc)}
 #date{display:block;margin-top:3px;font-family:var(--px);font-size:11px;color:var(--mute);letter-spacing:.02em}.grow{flex:1}
-.vr{width:1px;align-self:stretch;background:var(--line);margin:2px 0}
-.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.acts button,.seg button{white-space:nowrap}.acts .vr{margin-right:12px}
-@media(max-width:1500px){header #limits{order:2;flex-basis:100%;flex-wrap:nowrap;align-items:start}#limits .lim{flex:1 1 0;min-width:0;grid-template-columns:auto minmax(40px,240px) auto}.acts .vr{display:none}}  /* 좁으면: 1줄 제목·시계·버튼, 2줄 한도 */
+.sbody{display:contents}#clock{margin-left:auto}#saveErr{order:4}#railw{order:9}
+.seg button{white-space:nowrap}
+header #limits{order:5;flex-basis:100%;flex-wrap:nowrap;align-items:start}#limits .lim{flex:1 1 0;min-width:0;grid-template-columns:auto minmax(40px,240px) auto}  /* 위쪽 머리일 때: 1줄 제목·시계·버튼, 2줄 한도, 3줄 프로젝트 */
 /* 시계: 한도 막대와 같은 픽셀 계기판 느낌, 가운데 : 가 1초마다 깜빡임 */
 #clock{display:flex;align-items:baseline;font-family:var(--px);font-size:22px;line-height:1;color:var(--mint);text-shadow:0 0 8px #5eead470;background:#0d0d0c;border:2px solid #3a3a46;padding:6px 10px 5px;box-shadow:inset 0 0 12px #5eead414}
 #clock i{font-style:normal;width:.5em;text-align:center}#clock u{text-decoration:none;display:inline-block;width:.62em;text-align:center}#clock i.off{opacity:.12}
 #clock small{font-size:11px;color:#5eead48c;margin-left:6px;text-shadow:none}
 /* 헤더 버튼: 높이·모양 통일 */
-#inboxBtn,#bell,#lang,#h{height:34px;display:inline-flex;align-items:center}
-#h{appearance:none;padding:0 30px 0 14px;cursor:pointer;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a8a29e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
-#h:hover,#inboxBtn:hover,#bell:hover,#lang:hover{border-color:#4a4640}
+#inboxBtn,#bell,#lang,#h,#theme,#cfgBtn{height:34px;display:inline-flex;align-items:center}
+#h,#theme{appearance:none;padding:0 30px 0 14px;cursor:pointer;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a8a29e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+#h:hover,#theme:hover,#inboxBtn:hover,#bell:hover,#lang:hover,#cfgBtn:hover{border-color:#4a4640;color:var(--fg)}
 #limits{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:12px;color:var(--mute)}
 .lim{display:grid;grid-template-columns:auto 130px auto;grid-template-rows:auto auto;column-gap:8px;align-items:center}
 .lim>span{font-weight:600;color:var(--fg);white-space:nowrap}
@@ -41,15 +53,17 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.035e
 .lim .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#24232b 9px 11px)}
 .lim b{font-family:var(--px);font-weight:400;color:var(--lc);font-size:13px;min-width:38px;text-align:right}
 .lim small,.lim em{grid-column:2/4;font-size:11px;font-style:normal}
-.lim em{color:var(--mint)}.lim em.bad{color:#ef4444}
+.lim em{color:var(--mint)}.lim .bar u{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--fg);opacity:.8;z-index:1;border-radius:1px}  /* 기준선 */.lim em.bad{color:#ef4444}
 /* 사무실 보기 전환: 그림(픽셀 사무실) ↔ 목록(그림 없이 프로젝트별 정리) */
 .vbar{display:flex;align-items:center;gap:12px}.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
 .seg button{background:none;border:0;color:var(--mute);font-size:12px;padding:2px 12px;border-radius:999px;cursor:pointer}.seg button.on{background:var(--line);color:var(--fg);font-weight:600}
 body.list .camw{display:none}body:not(.list) #simple{display:none}body.list .vbar .hint{display:none}
 .obody{display:flex}.oview{flex:1;min-width:0}
-#rail{flex:none;width:208px;display:flex;flex-direction:column;gap:2px;padding:10px 8px;border-right:1px solid var(--line);background:#00000014}
+#rail{display:flex;flex-direction:column;gap:2px}.sbh{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 6px;padding:2px 10px;background:none;border:0;border-radius:6px;font:inherit;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer;text-align:left}
+.sbh:hover{color:var(--fg)}.sbh::after{content:"";width:5px;height:5px;margin-left:auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
+.shut>.sbh::after{transform:rotate(-45deg)}.shut>.sbh{margin-bottom:0}@media(min-width:1024px){.shut>:not(.sbh){display:none!important}}  /* 접힌 묶음: 제목만 */  /* 프로젝트 고르기: PC는 사이드바 안 목록, 좁으면 머리 아래 가로 칩 */
 .ri{position:relative;display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-radius:8px;color:var(--mute);text-align:left;padding:7px 8px 7px 10px;cursor:pointer;font-size:13px}
-.ri:hover{background:#ffffff08;color:var(--fg)}.ri.on{background:#d9775714;color:var(--fg);font-weight:700;box-shadow:inset 2px 0 0 var(--acc)}
+.ri:hover{background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--fg)}.ri.drag{opacity:.4}.ri.on{background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--fg);font-weight:700;box-shadow:inset 2px 0 0 var(--acc)}
 .ri .sq{flex:none;width:9px;height:9px;background:var(--pc);box-shadow:inset 0 -2px 0 #0004}
 .ri .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ri .cn{flex:none;display:flex;gap:6px;font:400 10px var(--px);color:var(--mute)}.ri .cn span{display:inline-flex;align-items:center;gap:3px}
@@ -58,33 +72,36 @@ body.list .camw{display:none}body:not(.list) #simple{display:none}body.list .vba
 .ri.all{margin-bottom:6px}.ri.all::after{content:"";position:absolute;left:8px;right:8px;bottom:-4px;border-bottom:1px solid var(--line)}
 .ri .qd{flex:none;display:grid;place-items:center;width:15px;height:15px;margin-left:-2px;border-radius:3px;background:var(--amber);color:#16141c;font:700 10px/1 var(--px);animation:scr2 1.2s steps(2) infinite}  /* 질문 중 */
 .ri.new{color:var(--fg)}.ri .nd{flex:none;width:7px;height:7px;border-radius:50%;margin-left:-4px;background:var(--acc);box-shadow:0 0 7px var(--acc)}
-.ri.fresh{animation:fresh 1.8s ease-out}@keyframes fresh{0%,30%{background:#d977573d}100%{background:transparent}}
-@media(max-width:760px){.obody{flex-direction:column}#rail{width:auto;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+.ri.fresh{animation:fresh 1.8s ease-out}@keyframes fresh{0%,30%{background:color-mix(in srgb,var(--acc) 24%,transparent)}100%{background:transparent}}
+@media(max-width:760px){.obody{flex-direction:column}}
+@media(max-width:1023px){#railw{flex-basis:100%;min-width:0}.sbh{display:none}#rail{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
   .ri{width:auto;flex:none}.ri.all{margin:0}.ri.all::after{display:none}}
-#simple{columns:auto 280px;column-gap:10px;padding:12px}#simple>.tcard{break-inside:avoid;margin-bottom:10px}
-.tcard{border:1px solid var(--line);border-radius:10px;background:#17171b;overflow:hidden}
-.tcard h4{margin:0;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;color:var(--mute)}.tcard h4 .pj{cursor:pointer}
-.mem{display:grid;grid-template-columns:8px minmax(0,1fr) auto;column-gap:10px;row-gap:1px;align-items:center;padding:7px 12px;cursor:pointer;border-top:1px solid #262522}
-.mem:first-of-type{border-top:0}.mem:hover{background:#ffffff06}.mem.on{background:#5eead40d;box-shadow:inset 2px 0 0 var(--mint)}
-.mem .dot{width:8px;height:8px;border-radius:50%;background:var(--s)}.mem.run .dot{box-shadow:0 0 0 3px #5eead426;animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #5eead400}}
-.mem .nm{font-size:14px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;min-width:0}.mem .nm .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:inherit;font-weight:inherit;letter-spacing:inherit}  /* 카드 제목용 .t 크기(16px)가 새어 들어오지 않게 */.mem .nm .app{flex:none}  /* 이름이 길어도 앱 표시는 안 잘리게 */.mem .nm .app{font-size:10px}
-.mem .st{font-size:12px;color:var(--s);white-space:nowrap}.mem .ac{grid-column:2/4;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mem .ac .mdl{margin:0 6px 0 0;vertical-align:0}.mem .ac .mdl i{border:0;padding:0;margin:0;font-size:inherit;color:var(--mute)}.mem .ac i{font-style:normal;color:#d4d4d8;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px;font-size:11px}
-.mem.idle{opacity:.55}.mem .ok{padding:1px 10px;font-size:11px}
+/* 나란히 보기: 세션 하나 = 세로 열 하나, 옆으로 스크롤. 열 안에서는 마지막 답 · 최근 작업만 스크롤 */
+
+#simple{display:flex;gap:12px;overflow-x:auto;padding:12px;height:clamp(480px,72vh,860px)}
+#simple>.col{flex:0 0 400px;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+#simple .colh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:color-mix(in srgb,var(--pc) 13%,#0000);border-bottom:1px solid var(--line);cursor:grab}
+#simple .colh .pst{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;color:var(--pc);letter-spacing:-.02em}#simple .colh .pst i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+#simple .colh small{color:var(--mute);font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}#simple .colh .pj{margin-left:auto}
+#simple .k-run .pst i{animation:pulse 1.6s infinite;box-shadow:0 0 0 3px #5eead426}@keyframes pulse{50%{box-shadow:0 0 0 6px #5eead400}}#simple .k-ask{box-shadow:0 0 0 1px #f8717166,0 0 24px #f871711f}#simple .k-idle{opacity:.55}#simple .k-idle:hover{opacity:1}#simple .drag{opacity:.4}
+#sumbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 12px 0}body.list #sumbar{display:flex}
+#sumbar .sb{display:flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--pc) 12%,#0000);border:1px solid color-mix(in srgb,var(--pc) 45%,#0000);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+#sumbar .sb i{width:8px;height:8px;border-radius:50%;background:var(--pc)}#sumbar .sb b{color:var(--pc);font-size:15px}#sumbar .sb.zero{opacity:.4}#simple .c.full{flex:1;min-height:0;display:flex;flex-direction:column}#simple .full>*{flex:none}#simple .full>.said{flex:1 1 auto;min-height:6em;max-height:none;overflow:auto}#simple .full .acts ul{max-height:9.5em;overflow:auto}
+#simple>.empty{margin:auto}
 #inboxBtn{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer}
-#inboxBtn b{margin-left:6px;font-weight:700}#inboxBtn.has{color:var(--fg);border-color:#d9775788}#inboxBtn.has b{color:#141413;background:var(--acc);padding:0 7px;border-radius:999px}
+#inboxBtn b{margin-left:6px;font-weight:700}#inboxBtn.has{color:var(--fg);border-color:color-mix(in srgb,var(--acc) 53%,transparent)}#inboxBtn.has b{color:#141413;background:var(--acc);padding:0 7px;border-radius:999px}
 #inboxPop{position:absolute;right:28px;top:calc(100% + 6px);width:min(440px,calc(100vw - 24px));max-height:70vh;overflow:auto;z-index:200}
-#main{scroll-margin-top:150px}
-#lang::before{content:"EN"}html[lang=en] #lang::before{content:"KO"}html[lang=en] .en{display:none}
-#bell,#lang{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer}
+#main,#s01,#low .panel{scroll-margin-top:150px}html{scroll-behavior:smooth}
+html[lang=en] .en{display:none}
+#bell,#lang,#cfgBtn{background:var(--panel);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer}
 #bell.on{color:var(--mint);border-color:#5eead466}
 #saveErr{color:#ef4444;font-size:12px}
 select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
 
-.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0a,var(--shadow)}
-.ph{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;background:#ffffff04;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:16px;letter-spacing:-.02em}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent),var(--shadow)}
+.ph{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--ink) 2%,transparent);padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:16px;letter-spacing:-.02em}
 .ph small{color:var(--mute);font-weight:400;font-size:12px;letter-spacing:0}
-.no{display:inline-block;font-family:var(--px);font-weight:400;color:var(--acc);font-size:11px;line-height:1;padding:3px 5px 2px;border:1px solid #d9775766;background:#d977570f;margin-right:8px;vertical-align:2px}.en{color:var(--mute);font-size:12px;font-weight:500;margin-left:6px;white-space:nowrap}.ph>span{white-space:nowrap}
+.no{display:inline-block;font-family:var(--px);font-weight:400;color:var(--acc);font-size:11px;line-height:1;padding:3px 5px 2px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 6%,transparent);margin-right:8px;vertical-align:2px}.en{color:var(--mute);font-size:12px;font-weight:500;margin-left:6px;white-space:nowrap}.ph>span{white-space:nowrap}
 .wrap{padding:16px 28px 0}
 .empty{padding:24px 16px;color:var(--mute);text-align:center;font-size:13px}
 
@@ -92,17 +109,17 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 #feed{max-height:178px;overflow:auto;font-size:13px}
 #feed>div{display:grid;grid-template-columns:76px 200px 1fr;gap:12px;padding:5px 16px;border-bottom:1px solid var(--line);cursor:pointer}
 #feed>div:first-child{animation:flash 1.2s}@keyframes flash{from{background:#5eead41f}}
-#feed>div:hover{background:#ffffff08}
+#feed>div:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
 #feed time{font-family:var(--px);font-size:12px;color:var(--mute)}
 #feed em{font-style:normal;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #feed em::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--c);box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 5px var(--c2)}
 #feed span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-#main{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,36vw,760px);gap:16px;align-items:stretch}
-#side{display:flex;flex-direction:column;gap:16px;position:relative;min-height:520px}
+#main{display:grid;grid-template-columns:minmax(0,1fr)}
+#side{position:relative;flex:0 0 clamp(340px,30vw,620px);border-left:1px solid var(--line);background:color-mix(in srgb,var(--ink) 1%,transparent)}body.list #side{display:none}  /* 작업 내용 = 사무실 판의 오른쪽 칸 */
 #side>#detail{position:absolute;inset:0;overflow:auto}  /* 사무실 높이에 맞추고 넘치면 안에서 스크롤 → 아래 패널이 밀리지 않음 */
 @media(min-width:1151px){#side>#detail{display:flex;flex-direction:column;overflow:hidden}#detail>.c.full{flex:1;min-height:0;display:flex;flex-direction:column}
-  #detail .full>*{flex:none}#detail .full>:is(.said,ul){flex:0 1 auto;min-height:3.5em;max-height:none;overflow:auto}#detail .full>.said{flex-shrink:4}}  /* 패널 전체 대신 마지막 답변 · 최근 작업 두 칸만 안에서 스크롤 */
+  #detail .full>*{flex:none}#detail .full>.said{flex:1 1 auto;min-height:6em;max-height:none;overflow:auto}#detail .full .acts ul{max-height:9.5em;overflow:auto}}  /* 패널 전체 대신 마지막 답변 · 최근 작업 두 칸만 안에서 스크롤 */
 
 /* ── 02 사무실: 위에서 내려다본 픽셀 오피스 ── */
 /* 사무실 그림 전체를 --z 배율로 축소(사람·책상·소파·간격 모두). 글자는 1/--z 로 키워서 화면에선 원래 크기 그대로 */
@@ -267,7 +284,36 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 
 /* 03 작업 내용 · 결재함 · 명부 */
 .c{padding:14px 16px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.t{font-weight:800;font-size:16px;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.t{font-weight:800;font-size:16px;letter-spacing:-.02em}
+.c>.t{display:block;margin-top:10px;font-size:17px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags .b{margin-left:auto!important}.cap{display:flex;align-items:center;gap:6px;margin:14px 0 6px;font-size:11.5px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.cap .sub{font-weight:400;opacity:.8}.cap .pen{margin:0}.cap .pen:first-of-type{margin-left:auto}
+.c .said{margin:0}.acts summary{cursor:pointer;list-style:none}.acts summary::-webkit-details-marker{display:none}.acts summary::after{content:"▸";font-size:9px}.acts[open] summary::after{content:"▾"}
+.kv{position:relative}.kvq{position:absolute;top:6px;right:6px;width:18px;height:18px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--mute);font-size:11px;line-height:1;cursor:pointer}.kvq:hover,body.why .kvq{color:var(--acc);border-color:var(--acc)}
+.kv .why{display:none;grid-column:1/-1;margin:-3px 0 4px;font-size:11.5px;line-height:1.5;color:var(--mute)}body.why .kv .why{display:block}
+.cfoot{display:flex;gap:6px;margin-top:10px}.cfoot .pen{margin:0}
+:is(#simple,#detail) .c.full{overflow-y:auto;overscroll-behavior:contain}
+:is(#simple,#detail) .c.full>.memo{position:sticky;bottom:-14px;margin:auto -16px -14px;padding:2px 16px 14px;background:var(--panel);border-top:1px solid var(--line);z-index:1}
+#simple>.col.pt{border-left:5px solid var(--pt)}.c.pt>.t::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--pt);vertical-align:2px}
+.ptd{display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:2px;background:var(--pt);vertical-align:0}
+#big{padding:0;border:0;background:none;color:var(--fg);width:min(880px,calc(100vw - 24px));max-width:none}#big::backdrop{background:#0b0b0a99}html:has(dialog[open]){overflow:hidden}#bigB{overscroll-behavior:contain}  /* 창이 열려 있으면 뒤 페이지는 안 움직임 */
+#big>.panel{display:flex;flex-direction:column;max-height:86vh}#bigB{padding:16px 18px;overflow:auto}#bigB .said{max-height:none;margin:0;font-size:14.5px;line-height:1.7}
+#bigB{min-height:0}#bigB.withToc{display:grid;grid-template-columns:220px minmax(0,1fr);padding:0;overflow:hidden}#bigB.withToc>*{min-height:0;overflow:auto}
+#bigB.withToc>.said{padding:16px 22px}#bigB .said :is(h5,p){scroll-margin-top:12px}
+.toc{display:flex;flex-direction:column;gap:2px;padding:14px 10px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.toc p{margin:0 0 6px;padding:0 8px;font-size:11.5px;font-weight:700;color:var(--mute)}
+.toc button{padding:6px 8px;background:none;border:0;border-radius:6px;color:var(--mute);font:inherit;font-size:12.5px;line-height:1.4;text-align:left;cursor:pointer}
+.toc button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--fg)}.toc button.on{color:var(--fg);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.said .flash{animation:flash 1.6s ease-out;border-radius:6px}@keyframes flash{0%,25%{background:color-mix(in srgb,var(--acc) 30%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media(max-width:700px){#bigB.withToc{display:block;overflow:auto}#bigB .toc{display:none}}
+#bigB textarea{min-height:45vh;max-height:none;font-size:14px}#bigB .cap{justify-content:flex-end}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.tags>*{margin:0!important;vertical-align:0!important}
+.c .path{margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;align-items:center;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 60%,transparent);font-size:12px}
+.kv dt{color:var(--mute);white-space:nowrap}.kv dd{margin:0;display:flex;align-items:center;gap:8px;min-width:0;color:var(--fg)}
+.kv dd small{color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kv b{font:400 12px var(--px);color:var(--fg)}
+.kv .spark{width:96px;height:14px;flex:none}.kv .gauge{flex:none;width:96px;height:8px;background:var(--bg);border:1px solid var(--line);position:relative}.kv .gauge i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--gc)}
+#simple .c .lbl{display:none}  /* 세션 보기에선 열 위 띠가 상태를 보여줌 */
 .b{white-space:nowrap;font-size:12px;color:var(--s);font-weight:600;display:flex;align-items:center;gap:6px}
 .b::before{content:"";width:7px;height:7px;background:var(--s)}
 .m{color:var(--mute);font-size:12px;word-break:break-all}
@@ -278,8 +324,8 @@ select{background:var(--panel);color:var(--fg);border:1px solid var(--line);bord
 .said>*{margin:0 0 6px}.said>:last-child{margin-bottom:0}
 .said h5{font-size:13px;font-weight:700;margin-top:10px}.said>h5:first-child{margin-top:0}
 .said ul{padding:0;list-style:none}.said li{display:flex;gap:6px;border:0;padding:1px 0}.said li>i{font-style:normal;color:var(--mute);flex:none}
-.said code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#ffffff0d;border-radius:4px;padding:0 4px}
-.said pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#ffffff08;border-radius:6px;padding:6px 8px;white-space:pre-wrap}
+.said code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:4px;padding:0 4px}
+.said pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:6px;padding:6px 8px;white-space:pre-wrap}
 .said table{border-collapse:collapse;font-size:12px;width:100%}.said th{text-align:left;font-weight:600;color:var(--mute)}
 .said th,.said td{padding:3px 8px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .full .said{max-height:340px}
@@ -294,29 +340,30 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 /* 설정 버튼: 픽셀 톱니바퀴 (글자색을 따라감) */
 .cfg{display:inline-flex;align-items:center;gap:5px}.cfg::before{content:"";flex:none;width:9px;height:9px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" shape-rendering="crispEdges"%3E%3Crect x="3" y="0" width="1" height="1"/%3E%3Crect x="4" y="0" width="1" height="1"/%3E%3Crect x="5" y="0" width="1" height="1"/%3E%3Crect x="1" y="1" width="1" height="1"/%3E%3Crect x="3" y="1" width="1" height="1"/%3E%3Crect x="4" y="1" width="1" height="1"/%3E%3Crect x="5" y="1" width="1" height="1"/%3E%3Crect x="7" y="1" width="1" height="1"/%3E%3Crect x="2" y="2" width="1" height="1"/%3E%3Crect x="3" y="2" width="1" height="1"/%3E%3Crect x="4" y="2" width="1" height="1"/%3E%3Crect x="5" y="2" width="1" height="1"/%3E%3Crect x="6" y="2" width="1" height="1"/%3E%3Crect x="0" y="3" width="1" height="1"/%3E%3Crect x="1" y="3" width="1" height="1"/%3E%3Crect x="2" y="3" width="1" height="1"/%3E%3Crect x="6" y="3" width="1" height="1"/%3E%3Crect x="7" y="3" width="1" height="1"/%3E%3Crect x="8" y="3" width="1" height="1"/%3E%3Crect x="0" y="4" width="1" height="1"/%3E%3Crect x="1" y="4" width="1" height="1"/%3E%3Crect x="2" y="4" width="1" height="1"/%3E%3Crect x="6" y="4" width="1" height="1"/%3E%3Crect x="7" y="4" width="1" height="1"/%3E%3Crect x="8" y="4" width="1" height="1"/%3E%3Crect x="0" y="5" width="1" height="1"/%3E%3Crect x="1" y="5" width="1" height="1"/%3E%3Crect x="2" y="5" width="1" height="1"/%3E%3Crect x="6" y="5" width="1" height="1"/%3E%3Crect x="7" y="5" width="1" height="1"/%3E%3Crect x="8" y="5" width="1" height="1"/%3E%3Crect x="2" y="6" width="1" height="1"/%3E%3Crect x="3" y="6" width="1" height="1"/%3E%3Crect x="4" y="6" width="1" height="1"/%3E%3Crect x="5" y="6" width="1" height="1"/%3E%3Crect x="6" y="6" width="1" height="1"/%3E%3Crect x="1" y="7" width="1" height="1"/%3E%3Crect x="3" y="7" width="1" height="1"/%3E%3Crect x="4" y="7" width="1" height="1"/%3E%3Crect x="5" y="7" width="1" height="1"/%3E%3Crect x="7" y="7" width="1" height="1"/%3E%3Crect x="3" y="8" width="1" height="1"/%3E%3Crect x="4" y="8" width="1" height="1"/%3E%3Crect x="5" y="8" width="1" height="1"/%3E%3C/svg%3E') center/9px 9px no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9" shape-rendering="crispEdges"%3E%3Crect x="3" y="0" width="1" height="1"/%3E%3Crect x="4" y="0" width="1" height="1"/%3E%3Crect x="5" y="0" width="1" height="1"/%3E%3Crect x="1" y="1" width="1" height="1"/%3E%3Crect x="3" y="1" width="1" height="1"/%3E%3Crect x="4" y="1" width="1" height="1"/%3E%3Crect x="5" y="1" width="1" height="1"/%3E%3Crect x="7" y="1" width="1" height="1"/%3E%3Crect x="2" y="2" width="1" height="1"/%3E%3Crect x="3" y="2" width="1" height="1"/%3E%3Crect x="4" y="2" width="1" height="1"/%3E%3Crect x="5" y="2" width="1" height="1"/%3E%3Crect x="6" y="2" width="1" height="1"/%3E%3Crect x="0" y="3" width="1" height="1"/%3E%3Crect x="1" y="3" width="1" height="1"/%3E%3Crect x="2" y="3" width="1" height="1"/%3E%3Crect x="6" y="3" width="1" height="1"/%3E%3Crect x="7" y="3" width="1" height="1"/%3E%3Crect x="8" y="3" width="1" height="1"/%3E%3Crect x="0" y="4" width="1" height="1"/%3E%3Crect x="1" y="4" width="1" height="1"/%3E%3Crect x="2" y="4" width="1" height="1"/%3E%3Crect x="6" y="4" width="1" height="1"/%3E%3Crect x="7" y="4" width="1" height="1"/%3E%3Crect x="8" y="4" width="1" height="1"/%3E%3Crect x="0" y="5" width="1" height="1"/%3E%3Crect x="1" y="5" width="1" height="1"/%3E%3Crect x="2" y="5" width="1" height="1"/%3E%3Crect x="6" y="5" width="1" height="1"/%3E%3Crect x="7" y="5" width="1" height="1"/%3E%3Crect x="8" y="5" width="1" height="1"/%3E%3Crect x="2" y="6" width="1" height="1"/%3E%3Crect x="3" y="6" width="1" height="1"/%3E%3Crect x="4" y="6" width="1" height="1"/%3E%3Crect x="5" y="6" width="1" height="1"/%3E%3Crect x="6" y="6" width="1" height="1"/%3E%3Crect x="1" y="7" width="1" height="1"/%3E%3Crect x="3" y="7" width="1" height="1"/%3E%3Crect x="4" y="7" width="1" height="1"/%3E%3Crect x="5" y="7" width="1" height="1"/%3E%3Crect x="7" y="7" width="1" height="1"/%3E%3Crect x="3" y="8" width="1" height="1"/%3E%3Crect x="4" y="8" width="1" height="1"/%3E%3Crect x="5" y="8" width="1" height="1"/%3E%3C/svg%3E') center/9px 9px no-repeat}
 .no.cfg{gap:0;padding-top:3px;padding-bottom:3px}
-.pen.edit{font-family:var(--px);font-size:10px;letter-spacing:.06em;color:var(--acc);border-color:#d9775766;padding:2px 8px 1px}.pen.edit:hover{color:#fff;background:#d977571f}
+.pen.edit{font-family:var(--px);font-size:10px;letter-spacing:.06em;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent);padding:2px 8px 1px}.pen.edit:hover{color:#fff;background:color-mix(in srgb,var(--acc) 12%,transparent)}
 #co{padding:0;border:0;background:none;color:var(--fg);width:min(560px,calc(100vw - 24px));max-width:none;overflow:visible}#co::backdrop{background:#0b0b0a99}#co .ph small{font-family:var(--px);font-weight:400;font-size:10px;color:var(--mute)}
 #bo{padding:0;border:0;background:none;color:var(--fg);width:min(560px,calc(100vw - 24px));max-width:none;overflow:visible}#bo::backdrop{background:#0b0b0a99}#bo .ph small{font-family:var(--px);font-weight:400;font-size:10px;color:var(--mute)}
 .bst{grid-template-columns:repeat(4,minmax(0,1fr))}.bst .th{justify-items:center}.bst .th svg{display:block}
-.sw2s{display:flex;flex-wrap:wrap;gap:7px}.sw2{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid #ffffff2e;cursor:pointer}.sw2.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.sw2s{display:flex;flex-wrap:wrap;gap:7px}.sw2{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer}.sw2.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .pp.ch{text-decoration:none}
-.cpick{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.cpick label{display:flex;align-items:center;gap:6px}.cpick input{width:28px;height:24px;padding:0;border:1px solid #ffffff2e;border-radius:6px;background:none;cursor:pointer}.cpick input::-webkit-color-swatch-wrapper{padding:2px}.cpick input::-webkit-color-swatch{border:0;border-radius:4px}
+.cpick{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--mute)}.cpick label{display:flex;align-items:center;gap:6px}.cpick input{width:28px;height:24px;padding:0;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px;background:none;cursor:pointer}.cpick input::-webkit-color-swatch-wrapper{padding:2px}.cpick input::-webkit-color-swatch{border:0;border-radius:4px}
 .sw2.co{width:30px;background:linear-gradient(var(--a) 0 50%,var(--b) 50% 75%,var(--c) 75%)}
 #ed{padding:0;border:0;background:none;color:var(--fg);width:min(480px,calc(100vw - 24px));max-width:none;overflow:visible}
 #ed::backdrop{background:#0b0b0ab8;backdrop-filter:blur(3px)}
 #ed .ph small{font-family:var(--px);font-weight:400;font-size:10px;color:var(--mute)}
 .edb{display:flex;gap:18px;padding:18px 16px}
-.pv{flex:none;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 6px;background:#0d0d0c;border:2px solid #3a3a46;box-shadow:inset 0 0 14px #d9775712;
+.pv{flex:none;width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 6px;background:#0d0d0c;border:2px solid #3a3a46;box-shadow:inset 0 0 14px color-mix(in srgb,var(--acc) 7%,transparent);
   background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:8px 8px}
 .pv svg{display:block;filter:drop-shadow(0 4px 0 #00000066)}.pv b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 10px var(--px);color:var(--fg);background:#000a;border:1px solid var(--pc);padding:2px 5px 1px}
 .fs{flex:1;min-width:0;display:grid;gap:14px}
 .fs label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--mute)}.fs label small{font-weight:400;font-size:11px;color:#78716c}
 .fs input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--fg);font:inherit;font-size:14px;padding:8px 10px}
-.fs input[type=text]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px #d977571f}.fs input::placeholder{color:#5c5752}
+.send{position:relative}.send textarea{display:block;width:100%;min-height:3.4em;field-sizing:content;max-height:9em;resize:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--fg);font:inherit;font-size:13px;padding:8px 10px}.send textarea:focus{outline:0;border-color:var(--acc)}.send .pen{white-space:nowrap}
+.fs input[type=text]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 12%,transparent)}.fs input::placeholder{color:#5c5752}
 .sws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sws input{width:100%;height:30px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}.sws input:hover{border-color:#57534e}
 .sws input::-webkit-color-swatch-wrapper{padding:0}.sws input::-webkit-color-swatch{border:0;border-radius:5px}.sws input::-moz-color-swatch{border:0;border-radius:5px}
-.ef{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#ffffff04}
+.ef{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--ink) 2%,transparent)}
 .ef .pen{margin:0;padding:5px 12px;font-size:12px}.ef .ok{padding:6px 20px;font-size:13px}
 @media(max-width:480px){.edb{flex-direction:column}.pv{width:auto;height:110px}}
 .cob{padding:18px 16px}.fl{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}.fl small{font-weight:400;font-size:11px;color:#78716c}
@@ -344,10 +391,10 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 .lp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .lp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .lp li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:8px;font-size:12.5px;line-height:1.55;cursor:pointer}
-.lp li time{grid-row:span 2;font:400 10.5px var(--px);color:var(--mute);padding-top:3px}.lp li{border:0;padding:0}.lp li b{font-size:12px;min-width:0;color:var(--fg);font-weight:600}.lp li span{color:#d6d3d1;overflow-wrap:anywhere;white-space:normal;overflow:visible}.lp li:hover span{color:var(--fg)}
+.lp li time{grid-row:span 2;font:400 10.5px var(--px);color:var(--mute);padding-top:3px}.lp li{border:0;padding:0}.lp li b{font-size:12px;min-width:0;color:var(--fg);font-weight:600}.lp li span{color:color-mix(in srgb,var(--fg) 82%,var(--bg));overflow-wrap:anywhere;white-space:normal;overflow:visible}.lp li:hover span{color:var(--fg)}
 .pen{background:none;border:1px solid var(--line);border-radius:999px;color:var(--mute);cursor:pointer;font-size:11px;padding:1px 8px;margin-left:6px}.pen:hover{color:var(--fg)}
 .item{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
-.item:last-child{border-bottom:0}.item:hover{background:#ffffff08}
+.item:last-child{border-bottom:0}.item:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .dot{width:8px;height:8px;margin-top:7px;flex:none;background:var(--s)}
 .item b{display:block;font-size:13px}.item p{margin:2px 0 0;color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .ok{margin-left:auto;align-self:center;flex:none}
@@ -355,8 +402,8 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 #low{display:grid;grid-template-columns:clamp(380px,30vw,560px) minmax(0,1fr);gap:16px;align-items:start;padding:16px 28px 32px}
 /* 04 결재 내역: 세로선 타임라인 (점 = 그 직원 프로젝트 색) */
 #hist{padding:6px 0}
-#hist>div{position:relative;display:grid;grid-template-columns:40px 10px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 16px;font-size:12.5px;cursor:pointer}
-#hist>div:hover{background:#ffffff05}
+#hist>.empty{display:block}#hist>div{position:relative;display:grid;grid-template-columns:40px 10px minmax(0,1fr);column-gap:12px;align-items:center;padding:6px 16px;font-size:12.5px;cursor:pointer}
+#hist>div:hover{background:color-mix(in srgb,var(--ink) 2%,transparent)}
 #hist>div::before{content:"";position:absolute;left:83px;top:0;bottom:0;width:2px;background:var(--line)}
 #hist>div:first-child::before{top:50%}#hist>div:last-child::before{bottom:50%}#hist>div:only-child::before{display:none}
 #hist time{font-family:var(--px);font-size:11px;color:var(--mute)}
@@ -365,8 +412,8 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 /* 06 직원 명부: 표 (한 줄 = 직원 한 명, 최근 1시간 활동 막대 포함) */
 #roster{container-type:inline-size}
 .rr{display:grid;grid-template-columns:112px minmax(200px,1.6fr) 136px minmax(0,1.4fr) 146px 60px 58px 64px;column-gap:14px;align-items:center;min-height:50px;padding:7px 16px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer}
-.rr.head{min-height:0;padding:8px 16px;border-top:0;font-size:11px;color:var(--mute);cursor:default;background:#ffffff03}
-.rr:not(.head):hover{background:#ffffff05}.rr.on{background:#5eead40a;box-shadow:inset 2px 0 0 var(--s)}.rr.idle>*{opacity:.55}
+.rr.head{min-height:0;padding:8px 16px;border-top:0;font-size:11px;color:var(--mute);cursor:default;background:color-mix(in srgb,var(--ink) 1%,transparent)}
+.rr:not(.head):hover{background:color-mix(in srgb,var(--ink) 2%,transparent)}.rr.on{background:#5eead40a;box-shadow:inset 2px 0 0 var(--s)}.rr.idle>*{opacity:.55}
 .rr>*{min-width:0}.c-pj .pj{max-width:100%}
 .c-nm{display:flex;align-items:center;font-size:13.5px;font-weight:700;letter-spacing:-.02em}.c-nm .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:inherit;font-weight:inherit}.c-nm .app{flex:none}
 .c-st{display:flex;align-items:center;gap:7px;color:var(--s);font-weight:600;white-space:nowrap;overflow:hidden}.c-st i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--s)}
@@ -378,10 +425,10 @@ img.ai{width:12px;height:12px;vertical-align:-2px;margin-right:4px;image-renderi
 @container (max-width:900px){.rr{grid-template-columns:104px minmax(150px,1fr) 128px 140px 56px 64px}.c-one,.c-ago{display:none}}
 @container (max-width:560px){.rr{grid-template-columns:minmax(0,1fr) auto auto}.c-pj,.c-one,.c-sp,.c-tok,.c-ago{display:none}.rr.head{display:none}}
 /* 선택지를 묻는 중 (데스크톱 앱 다음 단계 상자 · 질문 창) — 보기만, 답은 앱에서 */
-.ask{margin:10px 0 4px;padding:8px 10px;border:1px solid #d9775755;background:#d977570d;border-radius:8px;font-size:13px}
+.ask{margin:10px 0 4px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--acc) 33%,transparent);background:color-mix(in srgb,var(--acc) 5%,transparent);border-radius:8px;font-size:13px}
 .ask p{margin:0;font-weight:600}.ask p::before{content:"? ";color:var(--acc);font-family:var(--px)}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.opts span{font-size:11.5px;padding:1px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:var(--bg)}
-.opts span:first-child{color:var(--fg);border-color:#d9775788}
+.opts span:first-child{color:var(--fg);border-color:color-mix(in srgb,var(--acc) 53%,transparent)}
 .item .ask{margin:6px 0 2px;padding:6px 8px;font-size:12px}
 /* 03 꾸미기(색 설정)는 접어 둠 */
 h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
@@ -389,7 +436,7 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 #uhour{padding:12px 16px 10px;border-bottom:1px solid var(--line)}.uh-h{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--fg);font-weight:600;margin-bottom:8px}.uh-h small{white-space:nowrap}.uh-h small b{color:var(--fg)}.uh-r b small{font-weight:400;color:var(--mute);font-size:11px}.uh-h small{margin-left:6px;font-weight:400;color:var(--mute);font-size:11.5px}
 .uh-s{display:flex;gap:2px;height:10px;margin-bottom:8px}.uh-s i{min-width:3px}.uh-more{font-size:12px;color:var(--mute);padding:3px 0}
 .uh-r{display:grid;grid-template-columns:minmax(0,1fr) 38% 5.4em;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--fg);font:inherit;font-size:12.5px;padding:3px 0;cursor:pointer;text-align:left}
-.uh-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uh-r .nm i{display:inline-block;width:8px;height:8px;margin-right:7px}.uh-r .bar{height:6px;background:#ffffff12}.uh-r .bar i{display:block;height:100%}.uh-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.uh-r:hover .nm{color:var(--mint)}.uh-s i,.uh-r i{box-shadow:inset 0 0 0 1px #ffffff30}.uh-s i,.uh-r,.uh-more{transition:opacity .12s}#uhour.hl .uh-s i:not(.on),#uhour.hl .uh-r:not(.on),#uhour.hl .uh-more:not(.on){opacity:.3}#uhour.hl .uh-s i.on{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}#uhour.hl .uh-r.on .nm{color:var(--mint)}  /* 05 최근 1시간 세션별 사용량 */
+.uh-r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uh-r .nm i{display:inline-block;width:8px;height:8px;margin-right:7px}.uh-r .bar{height:6px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.uh-r .bar i{display:block;height:100%}.uh-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.uh-r:hover .nm{color:var(--mint)}.uh-s i,.uh-r i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 19%,transparent)}.uh-s i,.uh-r,.uh-more{transition:opacity .12s}#uhour.hl .uh-s i:not(.on),#uhour.hl .uh-r:not(.on),#uhour.hl .uh-more:not(.on){opacity:.3}#uhour.hl .uh-s i.on{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #fff}#uhour.hl .uh-r.on .nm{color:var(--mint)}  /* 05 최근 1시간 세션별 사용량 */
 #uread{padding:12px 16px 0;font-size:13px;color:var(--mute);min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uread b{color:var(--fg);font-weight:700}
 #uchart{display:flex;align-items:flex-end;gap:2px;height:140px;margin:10px 16px 0;border-bottom:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
 #uchart i{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
@@ -397,24 +444,72 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
 #uchart i:hover u,#uchart i.on u{opacity:1}#uchart i.today u{background:var(--acc2);opacity:1}
 .stale{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}.stale.old{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,#0000)}
 #uaxis{display:flex;justify-content:space-between;padding:6px 16px 14px;font-family:var(--px);font-size:11px;color:var(--mute)}
-@media(max-width:1150px){#main,#low{grid-template-columns:minmax(0,1fr)}#side{min-height:0}#side>#detail{position:static}}  /* 1fr은 긴 글자만큼 넓어질 수 있어서 minmax(0,…) */
+@media(max-width:1150px){#main,#low{grid-template-columns:minmax(0,1fr)}.obody{flex-wrap:wrap}#side{flex-basis:100%;border-left:0;border-top:1px solid var(--line)}#side>#detail{position:static}}  /* 1fr은 긴 글자만큼 넓어질 수 있어서 minmax(0,…) */
 @media(max-width:640px){  /* 폰: 상단 고정 풀고, 휴게실은 사무실 아래로 */
-  header{position:relative;padding:14px 12px}#inboxPop{right:12px}.vr{display:none}#clock{display:none}.vbar .hint{display:none}
+  header{position:relative;padding:14px 12px}#inboxPop,#cfgPop{right:12px}#clock{display:none}#inboxBtn{margin-left:auto}.vbar .hint{display:none}
   header #limits{flex-direction:column;align-items:stretch;gap:10px}#limits .lim{flex:none;grid-template-columns:48px minmax(0,1fr) 42px}.lim>span{font-size:12px}  /* 폰: 한도는 막대 길이·위치를 맞춰 한 줄씩 */
   #feed>div{grid-template-columns:62px minmax(0,1fr);row-gap:0}#feed span{grid-column:2}
   .wrap{padding:12px 12px 0}#low{padding:12px 12px 24px}
   #camui .kh{display:none}
 }
+/* 설정 창: 알림 · 언어 · 기간 · 회사/사장 설정 */
+#cfgPop{position:absolute;right:28px;top:calc(100% + 6px);width:min(320px,calc(100vw - 24px));z-index:200}
+.cfgb{display:grid;gap:10px;padding:14px 16px}.cfgb label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.limx summary{cursor:pointer;font-size:12px;color:var(--mute);list-style:none;display:flex;gap:6px;align-items:center}.limx summary::-webkit-details-marker{display:none}
+.limx summary::before{content:"▸";font-size:10px}.limx[open] summary::before{content:"▾"}.limx summary b{font-weight:500;color:var(--fg);margin-left:auto;font-size:11.5px}.limx[open] summary b{display:none}.limx>.lim{margin-top:12px}
+/* 직접 그린 목록 */
+#cfgPop{overflow:visible}.cfgb select{display:none!important}
+.dd{position:relative}.dd>button{height:34px;min-width:120px;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;color:var(--fg);font-size:13px;cursor:pointer}
+.dd>button::after{content:"";width:6px;height:6px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.dd>button:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.dd.open>button{border-color:var(--acc)}.dd.open>button::after{transform:translateY(1px) rotate(-135deg)}
+.dd>ul{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:5;min-width:100%;margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.dd.up>ul{top:auto;bottom:calc(100% + 6px)}.dd.open>ul{display:block}
+.dd li{display:block;padding:0;border:0}.dd li button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px;background:none;border:0;border-radius:8px;color:var(--mute);font-size:13px;text-align:left;white-space:nowrap;cursor:pointer}
+.dd li button:hover,.dd li button:focus-visible{background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--fg);outline:0}
+.dd li button[aria-selected=true]{color:var(--mint)}.dd li button[aria-selected=true]::after{content:"✓";font-size:12px}
+#menu{display:flex;flex-direction:column;gap:2px}
+#menu a{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:13.5px;white-space:nowrap}
+#menu a i{font:400 10px var(--px);font-style:normal;color:var(--acc);width:14px}#menu a small{margin-left:auto;font-size:11.5px;color:var(--mute)}#menu a small.hot{color:var(--fg);font-weight:600}
+#menu a:hover{background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--fg)}#menu a.on{background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--fg);font-weight:600;box-shadow:inset 2px 0 var(--acc)}
+@media(max-width:1023px){#menu{display:none}}
+@media(min-width:1024px){#main,#s01,#low .panel{scroll-margin-top:16px}}
+.cfgr{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+/* PC: 머리를 왼쪽 사이드바로 (단톡위키 관리자처럼). 회사는 위에, 설정은 아래에 붙박이, 가운데(시계 · 결재함 · 프로젝트 · 한도)만 스크롤 */
+@media(min-width:1024px){
+  body{padding-left:272px}
+  header{position:fixed;top:0;bottom:0;left:0;width:272px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:0;border-bottom:0;border-right:1px solid var(--line);background:var(--bg);backdrop-filter:none}
+  header>*{flex-shrink:0}
+  header .brand{padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+  .sbody{display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 12px 16px 16px}.sbody>*{flex-shrink:0}
+  #clock{margin:0;justify-content:center;font-size:18px;padding:5px 8px 4px}
+  #inboxBtn{height:42px;justify-content:space-between;border-radius:10px;font-size:14px}
+  header #limits{order:0;flex-basis:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px;margin:0;padding:14px 20px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+  #limits .lim{flex:none;grid-template-columns:42px minmax(0,1fr) 40px}#limits .stale{align-self:flex-start}
+  #railw{order:0}
+  #cfgBtn{margin:0;height:52px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;justify-content:flex-start;padding:0 20px;gap:8px;font-size:14px}
+  #cfgBtn::before{content:"⚙";font-size:15px}
+  #inboxPop{position:fixed;left:284px;top:16px;right:auto}
+  #cfgPop{position:fixed;left:284px;top:auto;bottom:12px;right:auto}
+}
 </style></head><body>
-<header><div class="brand"><span class="spark-logo"></span><div><h1 id="coH1">Claude <em>Company</em></h1><span id="date"></span></div></div><div class="grow"></div><span id="saveErr"></span><div id="limits"></div><div class="acts"><div class="vr"></div><span id="clock"></span>
-<button id="inboxBtn" onclick="toggleInbox()">결재함<b id="inboxN">0</b></button><button id="bell" onclick="bellToggle()"></button><button id="lang" onclick="setLang()" title="Language"></button><select id="h"><option value="1">최근 1시간</option><option value="6">6시간</option><option value="24" selected>24시간</option><option value="168">7일</option></select></div>
+<header><div class="brand"><span class="spark-logo"></span><div><h1 id="coH1">Claude <em>Company</em></h1><span id="date"></span></div></div>
+<div class="sbody"><span id="clock"></span><button id="inboxBtn" onclick="toggleInbox()">결재함<b id="inboxN">0</b></button><span id="saveErr"></span>
+<nav id="menu" aria-label="바로가기"><button type="button" class="sbh" aria-expanded="true" onclick="fold(this)">바로가기</button><a href="#s01"><i>01</i>실시간 업무 보고<small id="m01"></small></a><a href="#main"><i>02</i>사무실<small id="m02"></small></a><a href="#histp"><i>03</i>결재 내역<small id="m03"></small></a><a href="#usage"><i>04</i>사용 기록<small id="m04"></small></a><a href="#roster"><i>05</i>직원 명부<small id="m05"></small></a><a href="#logp"><i>06</i>업무 일지<small id="m06"></small></a></nav>
+<div id="railw"><button type="button" class="sbh" aria-expanded="true" onclick="fold(this)">프로젝트</button><nav id="rail" aria-label="프로젝트"></nav></div></div>
+<div id="limits"></div>
+<button id="cfgBtn" onclick="toggleCfg()">설정</button>
+<div id="cfgPop" class="panel" hidden><div class="ph"><span>설정<span class="en">Settings</span></span></div><div class="cfgb">
+<label>알림<button id="bell" onclick="bellToggle()"></button></label><label>언어<select id="lang" onchange="localStorage.lang=this.value;location.reload()"><option value="ko">한국어</option><option value="en">English</option></select></label>
+<label>테마<select id="theme" onchange="document.documentElement.dataset.theme=localStorage.theme=this.value"><option value="base">기본</option><option value="light">라이트</option><option value="page">페이지</option><option value="navy">네이비</option><option value="wine">와인</option><option value="night">자정</option></select></label>
+<label>보여줄 기간<select id="h"><option value="1">최근 1시간</option><option value="6">6시간</option><option value="24" selected>24시간</option><option value="168">7일</option></select></label>
+<div class="cfgr"><button class="pen" onclick="toggleCfg();coOpen()">회사 설정</button><button class="pen" onclick="toggleCfg();boOpen()">사장 설정</button></div></div></div>
 <div id="inboxPop" class="panel" hidden><div class="ph"><span>결재함<span class="en">Inbox</span></span><small><button class="pen" id="okAllBtn" onclick="okAll()" hidden>모두 확인</button></small></div><div id="inbox"></div></div></header>
 
-<div class="wrap"><section class="panel"><div class="ph"><span><span class="no">01</span>실시간 업무 보고<span class="en">Live feed</span></span><small>누르면 그 직원 보기</small></div><div id="feed"></div></section></div>
+<div class="wrap"><section class="panel" id="s01"><div class="ph"><span><span class="no">01</span>실시간 업무 보고<span class="en">Live feed</span></span><small>누르면 그 직원 보기</small></div><div id="feed"></div></section></div>
 
 <div class="wrap"><section id="main">
-  <div class="panel"><div class="ph"><span><span class="no">02</span>사무실<span class="en">Office</span></span><small class="vbar"><button class="pen edit cfg" onclick="coOpen()" title="회사 이름 · 인테리어 · 소품">회사 설정</button><span class="hint">직원을 누르면 작업 내용 · 더블클릭은 정보 수정</span><span class="seg"><button data-v="pixel" onclick="setView('pixel')">그림</button><button data-v="list" onclick="setView('list')">목록</button></span></small></div>
-    <div class="obody"><nav id="rail" aria-label="프로젝트"></nav><div class="oview">
+  <div class="panel"><div class="ph"><span><span class="no">02</span>사무실<span class="en">Office</span></span><small class="vbar"><button class="pen edit cfg" onclick="coOpen()" title="회사 이름 · 인테리어 · 소품">회사 설정</button><span class="hint">직원을 누르면 작업 내용 · 더블클릭은 정보 수정</span><span class="seg"><button data-v="pixel" onclick="setView('pixel')">사무실</button><button data-v="list" onclick="setView('list')">프로젝트별 세션</button></span></small></div>
+    <div class="obody"><div class="oview">
     <div class="camw"><div id="camv" tabindex="0" aria-label="사무실 지도: 누르고 WASD로 걷기">
     <div id="office">
       <div id="wall"><div class="win"></div><div class="win"></div><div class="sign"><span class="spark-logo"></span><span id="coSign">Claude Co.</span></div><div class="win"></div><span class="wclock" id="wclock"></span></div>
@@ -425,21 +520,19 @@ h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
       <div id="boss"><span class="lbl" id="bossLbl">사장</span><i class="stick"></i><div class="spr"></div></div>
     </div></div>
     <div id="camui"><span class="kh" id="khint">지도를 누르면 <b>WASD</b>로 걸어요</span><button onclick="zoomBy(-1)" title="축소 (−)">−</button><button onclick="zoomBy(1)" title="확대 (+)">+</button><button class="wide" onclick="zoomFit()" title="층 전체 보기 (0)">전체</button><button class="wide cfg" onclick="boOpen()" title="사장 이름 · 옷 · 걷기">사장 설정</button></div></div>
-    <div id="simple"></div></div></div></div>
-  <div id="side">
-    <div class="panel" id="detail"></div>
-  </div>
+    <div id="sumbar"></div><div id="simple"></div></div><div id="side"><div id="detail"></div></div></div></div>
 </section></div>
 
 <section id="low">
-  <div class="lcol"><div class="panel"><div class="ph"><span><span class="no">04</span>결재 내역<span class="en">History</span></span><small>최근 30건</small></div><div id="hist"></div></div>
-  <div class="panel" id="usage"><div class="ph"><span><span class="no">05</span>사용 기록<span class="en">Usage</span></span><small class="seg" id="useg"><button data-d="30" onclick="uDays(30)">30일</button><button data-d="90" onclick="uDays(90)">90일</button><button data-d="0" onclick="uDays(0)">전체</button></small></div>
+  <div class="lcol"><div class="panel" id="histp"><div class="ph"><span><span class="no">03</span>결재 내역<span class="en">History</span></span><small>최근 30건</small></div><div id="hist"></div></div>
+  <div class="panel" id="usage"><div class="ph"><span><span class="no">04</span>사용 기록<span class="en">Usage</span></span><small class="seg" id="useg"><button data-d="30" onclick="uDays(30)">30일</button><button data-d="90" onclick="uDays(90)">90일</button><button data-d="0" onclick="uDays(0)">전체</button></small></div>
     <div id="uhour"></div><div id="uread"></div><div id="uchart"></div><div id="uaxis"></div></div></div>
   <div class="lcol">
-  <div class="panel" id="roster"><div class="ph"><span><span class="no">06</span>직원 명부<span class="en">Team</span></span><small><button class="pen" id="callBtn" onclick="change({op:'unhide'})" hidden></button><button class="pen" id="homeBtn" onclick="goHome(last.filter(s=>s.state=='idle').map(s=>s.id))" title="쉬는 직원을 화면에서 빼요. 그 세션을 다시 쓰면 저절로 돌아와요" hidden>쉬는 직원 모두 퇴근</button></small></div><div id="g"></div></div>
-  <div class="panel" id="logp"><div class="ph"><span><span class="no">07</span>업무 일지<span class="en">Work log</span></span><small class="seg" id="lseg"><button data-d="1" onclick="lDays(1)">오늘</button><button data-d="7" onclick="lDays(7)">7일</button><button data-d="30" onclick="lDays(30)">30일</button></small></div><div id="wlog"></div></div>
+  <div class="panel" id="roster"><div class="ph"><span><span class="no">05</span>직원 명부<span class="en">Team</span></span><small><button class="pen" id="callBtn" onclick="change({op:'unhide'})" hidden></button><button class="pen" id="homeBtn" onclick="goHome(last.filter(s=>s.state=='idle').map(s=>s.id))" title="쉬는 직원을 화면에서 빼요. 그 세션을 다시 쓰면 저절로 돌아와요" hidden>쉬는 직원 모두 퇴근</button></small></div><div id="g"></div></div>
+  <div class="panel" id="logp"><div class="ph"><span><span class="no">06</span>업무 일지<span class="en">Work log</span></span><small class="seg" id="lseg"><button data-d="1" onclick="lDays(1)">오늘</button><button data-d="7" onclick="lDays(7)">7일</button><button data-d="30" onclick="lDays(30)">30일</button></small></div><div id="wlog"></div></div>
   </div>
 </section>
+<dialog id="big"><div class="panel"><div class="ph"><span id="bigT"></span><small><button class="pen" onclick="big.close()">닫기 · ESC</button></small></div><div id="bigB"></div></div></dialog>
 <dialog id="co"><form method="dialog" class="panel" onsubmit="coSave()">
   <div class="ph"><span><span class="no cfg"></span>회사 설정<span class="en">Office</span></span><small>ESC 닫기</small></div>
   <div class="fs cob">
@@ -562,18 +655,34 @@ const mname=m=>{const p=m.replace(/^claude-/,"").replace(/\[.*?\]/,"").replace(/
 const mtag=s=>s.model?`<span class="mdl m-${(s.model.match(/opus|sonnet|haiku|fable/)||["other"])[0]}" title="모델 · 노력 단계(effort)">${esc(mname(s.model))}${s.effort?`<i>${esc(s.effort)}</i>`:""}</span>`:"";
 function ctxRow(s){
   if(!s.ctx)return "";const pc=s.cmax?Math.min(100,Math.round(s.ctx/s.cmax*100)):0;
-  return `<div class="row ctx" title="대화가 꽉 차면 Claude가 앞부분을 요약해요. 그때 세부 내용을 잊을 수 있어요">대화 용량${s.cmax?` <span class="gauge" style="--p:${pc}%;--gc:${pc>=85?"#ef4444":pc>=60?"var(--amber)":"var(--mint)"}"><i></i></span><b>${pc}%</b>`:""}
-    <span>${fmt(s.ctx)} 토큰${s.cmax?` · 약 ${fmt(s.cmax)}에서 자동 요약`:""}${s.compacts?` · 지금까지 ${s.compacts}번 요약됨`:""}</span></div>`;
+  return `<dt>대화 용량</dt><dd title="대화가 꽉 차면 Claude가 앞부분을 요약해요. 그때 세부 내용을 잊을 수 있어요${s.cmax?` · 약 ${fmt(s.cmax)}에서 자동 요약`:""}${s.compacts?` · 지금까지 ${s.compacts}번 요약됨`:""}">${s.cmax?`<span class="gauge" style="--p:${pc}%;--gc:${pc>=85?"#ef4444":pc>=60?"var(--amber)":"var(--mint)"}"><i></i></span><b>${pc}%</b>`:""}<small>${fmt(s.ctx)}${s.cmax?" / "+fmt(s.cmax):""}${s.compacts?` · 요약 ${s.compacts}번`:""}</small></dd>
+  <dd class="why">Claude가 이 대화를 한 번에 기억하는 양이에요. 꽉 차면 앞부분을 자동으로 요약하는데, 그때 세부 내용을 잊을 수 있어요. 높으면 새 세션으로 시작하는 게 좋아요.</dd>`;
 }
+
 
 // 07 업무 일지: 세션이 일을 마치며 남긴 요약(데스크톱 앱)을 날짜 · 프로젝트별로
 let LOG=[],ldays=+(localStorage.ldays||7);
 async function loadLog(){try{LOG=await (await fetch("/api/log?d="+ldays)).json()}catch(e){}drawLog()}
 function lDays(n){ldays=n;localStorage.ldays=n;loadLog()}
+function drawMenu(){  // 사이드바 바로가기 옆 오늘 숫자
+  const td=new Date().toDateString(),put=(el,t,hot)=>{el.textContent=t;el.classList.toggle("hot",!!hot)};
+  const run=last.filter(s=>s.state=="run").length,h3=hist.filter(x=>new Date(x.t).toDateString()==td).length;
+  put(m01,last.length?ago(Math.min(...last.map(s=>s.age))):"");put(m02,run?`${run}명 근무`:"",run);const lt=(ts,sec)=>ts.length?ago(Date.now()/1000-Math.max(...ts)/sec):"";  // 오늘 없으면 마지막이 언제였는지
+  put(m03,h3?`오늘 ${h3}건`:lt(hist.map(x=>x.t),1000),h3);put(m05,last.length?`${last.length}명`:"");
+  try{const u=U[kday(new Date())];put(m04,u?`오늘 ${fmt(u.tok.reduce((a,b)=>a+b,0))}`:"")}catch(e){}
+  const l6=LOG.filter(r=>new Date(r.t*1000).toDateString()==td).length;put(m06,l6?`오늘 ${l6}건`:lt(LOG.map(r=>r.t),1),l6);
+}
+// 지금 보고 있는 칸 표시: 03~06은 두 줄로 나란히 있어 둘이 함께 보일 수 있음 → 누른 칸이 보이면 그 칸, 아니면 순서상 먼저인 칸
+const MIDS=["s01","main","histp","usage","roster","logp"],mvis=new Set;let mpick="";
+const mmark=()=>{const id=mvis.has(mpick)?mpick:MIDS.find(i=>mvis.has(i));if(id)menu.querySelectorAll("a").forEach(x=>x.classList.toggle("on",x.hash=="#"+id))};
+const menuIO=new IntersectionObserver(es=>{for(const e of es)mvis[e.isIntersecting?"add":"delete"](e.target.id);mmark()},{rootMargin:"0px 0px -60% 0px"});  // 화면 위쪽 40% 안에 든 칸
+MIDS.forEach(id=>menuIO.observe(document.getElementById(id)));
+menu.onclick=e=>{const a=e.target.closest("a");if(a){mpick=a.hash.slice(1);mmark()}};
 function drawLog(){
   lseg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.d==ldays));
   const days=new Map();for(const r of LOG){const k=new Date(r.t*1000).toDateString();if(!days.has(k))days.set(k,new Map());const m=days.get(k);if(!m.has(r.folder))m.set(r.folder,[]);m.get(r.folder).push(r)}
   const today=new Date().toDateString(),yday=new Date(Date.now()-864e5).toDateString();
+  drawMenu();
   wlog.innerHTML=[...days].map(([k,m])=>{const d=new Date(k),n=[...m.values()].reduce((a,x)=>a+x.length,0);
     return `<div class="day"><h5>${k==today?"오늘":k==yday?"어제":`${d.getMonth()+1}월 ${d.getDate()}일 (${"일월화수목금토"[d.getDay()]})`}<small>${n}건</small></h5><div class="lps">${[...m].map(([f,rs])=>
       `<div class="lp"><span class="pj" style="--pc:${projColor(f)}">${esc(pname(f))}</span><ul>${rs.map(r=>
@@ -623,14 +732,21 @@ const cnt=m=>{const r=m.filter(s=>s.state=="run").length,w=m.filter(s=>s.state==
   // 일 · 확인 · 휴식 세 칸은 늘 같은 자리. 0은 흐린 점선
   return `<span class="cn">${[[r,"run","일하는 중"],[w,"wait","확인 필요"],[i,"idle","쉬는 중"]].map(([n,k,t])=>`<span class="${k}${n?"":" z"}" title="${t} ${n}"><i class="${k}"></i>${n}</span>`).join("")}</span>`};
 function drawRail(d){
-  const fs=[...new Set([...d.map(s=>[s.slot,s.folder]),...Object.entries(pins()).map(([f,i])=>[i,f])].sort((a,b)=>a[0]-b[0]).map(x=>x[1]))];
+  const ro=f=>{const i=railOrder.indexOf(f);return i<0?1e9:i};
+  const fs=[...new Set([...d.map(s=>[s.slot,s.folder]),...Object.entries(pins()).map(([f,i])=>[i,f])].sort((a,b)=>a[0]-b[0]).map(x=>x[1]))].sort((a,b)=>ro(a)-ro(b));  // 정한 순서 먼저, 나머지는 사무실 방 순서
   const now=Date.now();
   const row=(f,label,m,c)=>{const nw=f&&f!=pf&&m.some(isNew);if(nw&&!freshAt[f])freshAt[f]=now;if(!nw)delete freshAt[f];
-    return `<button class="ri${f==pf?" on":""}${f?"":" all"}${nw?" new":""}${nw&&now-freshAt[f]<1800?" fresh":""}" data-f="${esc(f)}"${c?` style="--pc:${c}"`:""} title="${esc(label)}">${c?`<i class="sq"></i>`:""}<span class="nm">${esc(label)}</span>${nw?`<b class="nd" title="새 소식"></b>`:""}${(q=>q?`<b class="qd" title="질문 중 ${q}명: 골라 주세요">?</b>`:"")(m.filter(asking).length)}${cnt(m)}</button>`};
+    return `<button${f?' draggable="true"':""} class="ri${f==pf?" on":""}${f?"":" all"}${nw?" new":""}${nw&&now-freshAt[f]<1800?" fresh":""}" data-f="${esc(f)}"${c?` style="--pc:${c}"`:""} title="${esc(label)}">${c?`<i class="sq"></i>`:""}<span class="nm">${esc(label)}</span>${nw?`<b class="nd" title="새 소식"></b>`:""}${(q=>q?`<b class="qd" title="질문 중 ${q}명: 골라 주세요">?</b>`:"")(m.filter(asking).length)}${cnt(m)}</button>`};
   const html=row("","전체",d)+fs.map(f=>row(f,pname(f),d.filter(s=>s.folder==f),projColor(f))).join("");
-  if(html!=railH){railH=html;rail.innerHTML=html}  // 내용이 같으면 그대로 둬서 반짝임이 3초마다 다시 시작하지 않게
+  if(html!=railH&&!railDrag){railH=html;rail.innerHTML=html}  // 내용이 같으면 그대로 둬서 반짝임이 3초마다 다시 시작하지 않게
 }
 rail.onclick=e=>{const b=e.target.closest(".ri");if(b)setPf(b.dataset.f)};
+let railOrder=JSON.parse(localStorage.railOrder||"[]"),railDrag=null;
+rail.ondragstart=e=>{railDrag=e.target.closest(".ri[draggable]");railDrag?.classList.add("drag")};
+rail.ondragover=e=>{const b=e.target.closest(".ri[draggable]");if(!railDrag)return;e.preventDefault();if(!b||b==railDrag)return;
+  const r=b.getBoundingClientRect(),v=getComputedStyle(rail).flexDirection=="column";rail.insertBefore(railDrag,(v?e.clientY<r.top+r.height/2:e.clientX<r.left+r.width/2)?b:b.nextSibling)};
+rail.ondragend=()=>{if(!railDrag)return;railDrag.classList.remove("drag");railDrag=null;
+  railOrder=[...rail.querySelectorAll(".ri[draggable]")].map(b=>b.dataset.f);localStorage.railOrder=JSON.stringify(railOrder);railH="";drawRail(last)};
 async function migrate(){  // 예전 버전이 브라우저에만 저장해 둔 별명을 서버로 한 번 옮김
   const old=JSON.parse(localStorage.names||"{}");
   for(const[id,v]of Object.entries(old))if(!names[id]&&v)await fetch("/api/change",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"name",id,value:v})});
@@ -709,16 +825,51 @@ function card(s,full){
   const btn=s.state=="wait"||s.state=="block"?`<button class="ok" onclick="event.stopPropagation();ok('${s.id}')">확인</button>`
            :s.acked?`<button class="ok undo" onclick="event.stopPropagation();undo('${s.id}')">되돌리기</button>`:"";
   const home=full&&s.state=="idle"?`<button class="pen" title="화면에서 빼요. 이 세션을 다시 쓰면 저절로 돌아와요" onclick="goHome(['${s.id}'])">퇴근시키기</button>`:"";
-  return `<div class="c ${s.state}${full?" full":""}${!full&&s.id==sel?" on":""}" ${full?"":`onclick="pick('${s.id}')"`}>
-  <div class="top"><div><span class="t">${esc(title(s))}</span>${appTag(s)}${mtag(s)}<button class="pen edit cfg" title="직원 설정: 이름 · 프로젝트 · 색" onclick="event.stopPropagation();edit('${s.id}')">설정</button>
-    ${names[s.id]?`<div class="m">${esc(sessName(s))}</div>`:""}</div><div class="b">${s.label}${btn}${home}</div></div>
-  <div class="m">${esc(s.cwd)}${s.branch&&s.branch!="HEAD"?" · "+esc(s.branch):""} · ${ago(s.age)}${full?` <button class="pen" title="PowerShell에 붙여 넣으면 이 대화를 터미널에서 이어서 열어요" onclick="copyResume('${s.id}',this)">이어서 열기 명령 복사</button>`:""}</div>
-  <div class="row"><div class="spark">${spark(s.b)}</div>최근 1시간 ${s.hour}건${HU?` · 사용량 ${share(s)}%`:""}</div>
-  ${full?ctxRow(s):""}${s.stuck?`<div class="stk"><span class="stkm">!</span>${esc(s.stuck)}</div>`:""}
-  <div class="row">오늘 토큰 · 입력 ${fmt(s.usage[0])} · 캐시 쓰기 ${fmt(s.usage[1])} · 캐시 읽기 ${fmt(s.usage[2])} · 출력 ${fmt(s.usage[3])}</div>
-  ${askBox(s)}${s.said?`<div class="said">${md(s.said)}</div>`:""}
-  <ul>${s.actions.slice(0,full?10:4).map(a=>`<li><b>${esc(vname(a))}</b><span title="${esc(a.what)}">${esc(what(a))}</span><i>${since(a.ts)}</i></li>`).join("")}</ul></div>`;
+  const dir=s.cwd.split(/[\\/]/).filter(Boolean),path=dir.length>2?"…\\"+dir.slice(-2).join("\\"):s.cwd;  // 경로는 끝 두 칸만 (전체는 마우스를 올리면)
+  const u=s.usage,tok=u.reduce((a,b)=>a+b,0),acts=s.actions.slice(0,full?10:4);
+  // 위에서부터: 태그(앱 · 모델 · 설정) → 이름 → 위치 → 질문/막힘 → 마지막 답변(가장 크게) → 숫자 → 최근 작업 → 메모
+  return `<div class="c ${s.state}${full?" full":""}${!full&&s.id==sel?" on":""}${(colors[s.id]||{}).point?" pt":""}" style="--pt:${s.point}" ${full?"":`onclick="pick('${s.id}')"`}>
+  <div class="tags">${appTag(s)}${mtag(s)}<button class="pen edit cfg" title="직원 설정: 이름 · 프로젝트 · 색" onclick="event.stopPropagation();edit('${s.id}')">설정<i class="ptd" title="포인트 색"></i></button><span class="b"><span class="lbl">${s.label}</span>${btn}</span></div>
+  <div class="t" title="${esc(title(s))}">${esc(title(s))}</div>${names[s.id]?`<div class="m">${esc(sessName(s))}</div>`:""}
+  <div class="m path" title="${esc(s.cwd)}">${esc(path)}${s.branch&&s.branch!="HEAD"?" · "+esc(s.branch):""} · 마지막 활동 ${ago(s.age)}</div>
+  ${s.stuck?`<div class="stk"><span class="stkm">!</span>${esc(s.stuck)}</div>`:""}${askBox(s)}
+  ${s.said?`<p class="cap">마지막 답변${full?`<button class="pen" onclick="bigSaid('${s.id}')">크게 보기</button>`:""}</p><div class="said">${md(s.said)}</div>`:""}
+  <dl class="kv"><button class="kvq" type="button" onclick="event.stopPropagation();toggleWhy()" title="각 숫자가 뭔지 보기">?</button>
+    <dt>최근 1시간</dt><dd><span class="spark">${spark(s.b)}</span><span>작업 ${s.hour}번${HU?` · 전체의 ${share(s)}%`:""}</span></dd>
+    <dd class="why">막대 하나가 5분이에요. 파일 읽기 · 명령 실행 같은 작업을 몇 번 했는지, 그리고 지난 1시간 동안 모든 세션이 쓴 토큰 중 이 세션 몫이에요.</dd>
+    ${full?ctxRow(s):""}
+    <dt>오늘 토큰</dt><dd title="입력 ${fmt(u[0])} · 캐시 쓰기 ${fmt(u[1])} · 캐시 읽기 ${fmt(u[2])} · 출력 ${fmt(u[3])}"><b>${fmt(tok)}</b><small>그중 출력 ${fmt(u[3])}</small></dd>
+    <dd class="why">오늘 이 세션이 쓴 토큰 합계예요. 대부분은 대화를 다시 읽는 캐시예요. 출력은 Claude가 실제로 쓴 글 · 코드의 양이에요.</dd></dl>
+  ${acts.length?`<details class="acts"${actsOpen?" open":""} ontoggle="actsOpen=this.open;localStorage.actsOpen=this.open?1:''"><summary class="cap">최근 작업 ${acts.length}개</summary>
+  <ul>${acts.map(a=>`<li><b>${esc(vname(a))}</b><span title="${esc(a.what)}">${esc(what(a))}</span><i>${since(a.ts)}</i></li>`).join("")}</ul></details>`:""}
+  ${full?`<div class="memo"><p class="cap">메모<span class="sub">다음에 보낼 말 · 이 브라우저에만 저장</span><button class="pen" onclick="bigMemo('${s.id}')">크게</button><button class="pen" title="복사해서 그 세션 입력창에 붙여 넣으세요" onclick="copyMemo('${s.id}',this)">복사</button></p>
+  <div class="send"><textarea data-id="${s.id}" placeholder="여기에 적어 두세요" oninput="setMemo('${s.id}',this.value)">${esc(memos[s.id]||"")}</textarea></div>
+  <div class="cfoot"><button class="pen" title="PowerShell에 붙여 넣으면 이 대화를 터미널에서 이어서 열어요" onclick="copyResume('${s.id}',this)">이어서 열기 명령 복사</button>${home}</div></div>`:""}</div>`;
 }
+let actsOpen=!!localStorage.actsOpen;
+const folds=JSON.parse(localStorage.folds||"[]");  // 사이드바에서 접어 둔 묶음
+function fold(b){const g=b.parentElement,on=g.classList.toggle("shut");b.setAttribute("aria-expanded",!on);
+  const i=folds.indexOf(g.id);on?i<0&&folds.push(g.id):i>=0&&folds.splice(i,1);localStorage.folds=JSON.stringify(folds)}
+folds.forEach(id=>{const g=document.getElementById(id);if(g){g.classList.add("shut");g.querySelector(".sbh").setAttribute("aria-expanded","false")}});
+function toggleWhy(){document.body.classList.toggle("why",localStorage.why=localStorage.why?"":"1")}
+if(localStorage.why)document.body.classList.add("why");
+big.onclick=e=>{if(e.target==big)big.close()};  // 바깥(어두운 곳)을 누르면 닫힘
+function bigOpen(t,html){bigT.textContent=t;bigB.className="";bigB.innerHTML=html;big.showModal()}
+function bigSaid(id){const s=last.find(x=>x.id==id);if(!s)return;bigOpen(title(s)+" · 마지막 답변",`<div class="said">${md(s.said)}</div>`);
+  // 왼쪽 목차: 제목(#)과 굵은 글씨만 있는 줄. 누르면 그 자리로 스크롤 + 잠깐 반짝
+  const hs=[...bigB.querySelectorAll(".said>h5,.said>p")].filter(e=>e.tagName=="H5"||e.childNodes.length==1&&e.firstChild.nodeName=="B");
+  if(hs.length<2)return;
+  const nav=document.createElement("nav");nav.className="toc";
+  nav.innerHTML="<p>목차</p>"+hs.map((h,i)=>`<button type="button" data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  nav.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const h=hs[b.dataset.i];
+    nav.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));h.scrollIntoView({behavior:"smooth",block:"start"});
+    h.classList.remove("flash");void h.offsetWidth;h.classList.add("flash")};
+  bigB.classList.add("withToc");bigB.prepend(nav)}
+function bigMemo(id){const s=last.find(x=>x.id==id);if(!s)return;
+  bigOpen(title(s)+" · 메모",`<div class="send"><textarea data-id="${id}" placeholder="다음에 보낼 말 적어두기" oninput="setMemo('${id}',this.value)">${esc(memos[id]||"")}</textarea></div><p class="cap"><button class="pen" onclick="copyMemo('${id}',this)">복사</button></p>`);
+  bigB.querySelector("textarea").focus()}
+
+
 
 // 세션별 사용량: 요금 비율로 가중한 토큰(출력 ×5 · 캐시 읽기 ×0.1). 서버가 5분 칸 60개(최근 5시간)를 줌
 let HU=0,HB=1,uwin=localStorage.uwin||"5h";const share=s=>HU?Math.max(s.hu?1:0,Math.round(s.hu/HU*100)):0;  // 06 명부: 최근 1시간 비중
@@ -736,7 +887,7 @@ function drawHour(d){  // 05: 이번 5시간 창(초기화 이후) · 지난 5�
   const lp=w=>{const x=util*w/tot;return x<1?"<1":Math.round(x)},lim=s=>lp(s.win);  // 한도 % 를 쓴 양 비율대로 나눔
   const seg=`<small class="seg uh-w">${[...hasPrev?[["prev","지난 5시간"]]:[],["5h","이번 5시간"],["1h","1시간"]].map(([w,t])=>`<button class="${w==uwin?"on":""}" onclick="uWin('${w}')">${t}</button>`).join("")}</small>`;
   const when=uwin=="1h"?"최근 1시간":uwin=="prev"?`${hm(start)}~${hm(end)}`:live?`${hm(start)}부터 지금까지`:"최근 5시간";
-  const head=`<div class="uh-h">${seg}<span>${when} · 누가 많이 썼나${util!=null?` <small>5시간 한도 <b>${Math.round(util)}%</b> 씀</small>`:""}</span></div>`;  // 고르는 칸이 먼저, 그 창의 설명이 밑에 (좁아도 줄이 엉키지 않게)
+  const head=`<div class="uh-h">${seg}<span>${when} · 누가 많이 썼나${util!=null?` <small>5시간 한도 <b>${(uwin=="prev"?P:f)?.est?"~":""}${Math.round(util)}%</b> 씀</small>`:""}</span></div>`;  // 고르는 칸이 먼저, 그 창의 설명이 밑에 (좁아도 줄이 엉키지 않게)
   if(!tot){uhour.innerHTML=head+`<div class="uh-more">이 동안 쓴 직원 없음</div>`;return}
   const tip=s=>`${esc(title(s))} · 쓴 양의 ${pct(s)}%${util!=null?` · 5시간 한도의 약 ${lim(s)}%`:""}`;
   const row=s=>`<button class="uh-r" data-id="${s.id}" onclick="pick('${s.id}')" title="${tip(s)}"><span class="nm"><i style="background:${s.color}"></i>${esc(title(s))}</span><span class="bar"><i style="width:${s.win/top[0].win*100}%;background:${s.color}"></i></span><b>${util!=null?`<small>한도</small> ${lim(s)}%`:pct(s)+"%"}</b></button>`;
@@ -763,10 +914,9 @@ function render(d){
 
   // 03 작업 내용 (색 고르는 중에는 다시 그리지 않음) · 04 결재함
   const cur=d.find(s=>s.id==sel);
-  if(!detail.contains(document.activeElement))detail.innerHTML=`<div class="ph"><span><span class="no">03</span>작업 내용<span class="en">Detail</span></span></div>`
-    +(cur?card(cur,true):`<div class="empty">사무실에서 직원을 누르면<br>여기에 무슨 일을 하는지 보여요</div>`);
+  if(!detail.contains(document.activeElement))detail.innerHTML=(cur?card(cur,true):`<div class="empty">사무실에서 직원을 누르면<br>여기에 무슨 일을 하는지 보여요</div>`);
   const working=d.filter(s=>s.state=="run").length;
-  liveSum=(working?`<b>${working}명 근무 중</b>`:"모두 쉬는 중")+(calls.length?` · <b class="call">결재 ${calls.length}건</b>`:"");
+  liveSum=working?`<b>${working}명 근무 중</b>`:"모두 쉬는 중";
   inboxN.textContent=calls.length;inboxBtn.classList.toggle("has",calls.length>0);okAllBtn.hidden=calls.length<2;
   homeBtn.hidden=!d.some(s=>s.state=="idle");callBtn.hidden=!raw?.gone;callBtn.textContent=`퇴근한 ${raw?.gone||0}명 다시 부르기`;
   inbox.innerHTML=calls.map(s=>`<div class="item ${s.state}" onclick="fromInbox('${s.id}')"><span class="dot"></span><div><b>${esc(title(s))}</b>
@@ -776,6 +926,7 @@ function render(d){
   // 05 결재 내역 · 06 명부
   document.getElementById("hist").innerHTML=hist.map(x=>`<div onclick="pick('${x.id}')" title="${esc(x.what)}"><time>${new Date(x.t).toTimeString().slice(0,5)}</time><i class="tl" style="--c:${(d.find(s=>s.id==x.id)||{}).color||"#71717a"}"></i><div class="w"><b>${esc(names[x.id]||x.name)}</b><span>${esc(x.what)}</span></div></div>`).join("")
     ||`<div class="empty">확인한 결재가 여기에 쌓여요</div>`;
+  drawMenu();
   g.innerHTML=d.length?`<div class="rr head"><span>프로젝트</span><span>직원</span><span>상태</span><span>지금</span><span>최근 1시간</span><span class="c-tok">오늘 토큰</span><span class="c-ago">마지막</span><span></span></div>`+[...d].sort((a,b)=>(RANK[a.state]-RANK[b.state])||a.age-b.age).map(s=>{  // 일하는 직원 위, 오래 쉰 직원 아래
     const btn=s.state=="wait"||s.state=="block"?`<button class="ok" onclick="event.stopPropagation();ok('${s.id}')">확인</button>`:"";
     return `<div class="rr ${s.state}${asking(s)?" asking":""}${s.id==sel?" on":""}" onclick="pick('${s.id}')"><span class="c-pj"><span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span></span>
@@ -832,7 +983,7 @@ function render(d){
   }
   if(htip.dataset.id)showTip(chars[htip.dataset.id]);
   place();nav();near();if(!work.dataset.cam&&!document.body.classList.contains("list")){work.dataset.cam=1;setZ(Z,true)}  // 처음 한 번: 배율 적용 + 사장 쪽으로 카메라
-  renderList(pf?d.filter(s=>s.folder==pf):d);
+  renderList(shownList=pf?d.filter(s=>s.folder==pf):d);
 }
 const asking=s=>s.ask&&s.state!="run";  // 선택지를 낸 뒤에도 아직 말하는 중이면 "일하는 중"으로 (색 · 문구 · 이모트를 상태와 맞춤)
 const doing=s=>asking(s)?"? 골라 주세요":s.state=="wait"?"✓ 확인해 주세요":s.state=="block"?(s.label.startsWith("질문")?"? 답을 기다려요":"! 승인 대기 중?"):s.acked?"확인 받음 · 휴식":s.state=="idle"?"휴식 중":(s.actions[0]?verb(s.actions[0]):"생각 중…");  // 지금 하는 일 한 줄
@@ -1117,6 +1268,10 @@ function alarm(calls){
 ${s.state=="block"?(s.actions[0]?verb(s.actions[0]):""):(plain(s.said)||T("작업을 마쳤습니다"))}`.slice(0,180)});
     n.onclick=()=>{focus();pick(s.id);n.close()}}
 }
+const memos=JSON.parse(localStorage.memos||"{}");  // 세션별 메모(다음에 보낼 말). 이 브라우저에만 저장
+function setMemo(id,v){if(v.trim())memos[id]=v;else delete memos[id];localStorage.memos=JSON.stringify(memos);
+  document.querySelectorAll(`.send textarea[data-id="${id}"]`).forEach(t=>{if(t!=document.activeElement)t.value=v})}
+async function copyMemo(id,b){if(!memos[id])return;await navigator.clipboard.writeText(memos[id]);b.textContent="복사됨";setTimeout(()=>b.textContent="복사",1500)}
 async function copyResume(id,b){const s=last.find(x=>x.id==id);if(!s)return;
   await navigator.clipboard.writeText(`cd "${s.root||s.cwd}"; claude --resume ${s.id}`);b.textContent="복사됨";setTimeout(()=>b.textContent="이어서 열기 명령 복사",1500)}
 bellDraw();
@@ -1137,22 +1292,47 @@ async function tick(){
 work.onclick=e=>{const n=e.target.closest(".n[data-id]");if(n)pick(n.dataset.id)};
 work.ondblclick=e=>{const n=e.target.closest(".n[data-id]"),f=e.target.closest(".dp[data-f]");if(n)edit(n.dataset.id);else if(f)editProject(f.dataset.f)};
 // 결재함 팝업: 헤더 버튼으로 열고, 바깥 클릭·Esc로 닫음. 항목을 누르면 그 직원으로 이동
-function toggleInbox(){inboxPop.hidden=!inboxPop.hidden}
+function toggleInbox(){inboxPop.hidden=!inboxPop.hidden;cfgPop.hidden=true}
+function toggleCfg(){cfgPop.hidden=!cfgPop.hidden;inboxPop.hidden=true;ddClose()}
+lang.value=LANG;theme.value=localStorage.theme||"base";
+const ddClose=()=>document.querySelectorAll(".dd.open").forEach(d=>{d.classList.remove("open");d.firstChild.setAttribute("aria-expanded","false")});
+document.querySelectorAll(".cfgb select").forEach(sel=>{
+  const d=document.createElement("div"),b=document.createElement("button"),ul=document.createElement("ul");
+  d.className="dd";b.type="button";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");ul.setAttribute("role","listbox");
+  const draw=()=>{b.textContent=sel.selectedOptions[0]?.text||"";ul.innerHTML=[...sel.options].map(o=>`<li><button type="button" role="option" aria-selected="${o.selected}" data-v="${o.value}">${esc(o.text)}</button></li>`).join("")};
+  b.onclick=()=>{const was=d.classList.contains("open");ddClose();if(was)return;draw();d.classList.add("open");b.setAttribute("aria-expanded","true");
+    d.classList.toggle("up",b.getBoundingClientRect().bottom+ul.offsetHeight+8>innerHeight);ul.querySelector("[aria-selected=true]")?.focus()};
+  ul.onclick=e=>{e.stopPropagation();const o=e.target.closest("[data-v]");if(!o)return;  // 다시 그려 떼어진 칸을 "바깥 클릭"으로 보지 않게
+    ddClose();b.focus();if(o.dataset.v!=sel.value){sel.value=o.dataset.v;sel.dispatchEvent(new Event("change"))}draw()};
+  ul.onkeydown=e=>{const l=[...ul.querySelectorAll("button")],i=l.indexOf(document.activeElement);
+    if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();l[(i+(e.key=="ArrowDown"?1:l.length-1))%l.length].focus()}};
+  sel.hidden=true;sel.after(d);d.append(b,ul);draw()});
+addEventListener("click",e=>{if(!e.target.closest(".dd"))ddClose()});
 function fromInbox(id){pick(id);inboxPop.hidden=true;document.getElementById("main").scrollIntoView({behavior:"smooth"})}
-addEventListener("click",e=>{if(!inboxPop.hidden&&!inboxPop.contains(e.target)&&!inboxBtn.contains(e.target))inboxPop.hidden=true});
-addEventListener("keydown",e=>{if(e.key=="Escape")inboxPop.hidden=true});
-// 목록 보기: 픽셀 사무실과 같은 정보(프로젝트별 팀 · 상태 · 하는 일)를 그림 없이
-const KLABEL={code:"코딩",term:"터미널",web:"웹",read:"읽기",write:"글쓰기",video:"영상",game:"게임",chat:"대화"};
+addEventListener("click",e=>{if(!inboxPop.hidden&&!inboxPop.contains(e.target)&&!inboxBtn.contains(e.target))inboxPop.hidden=true;if(!cfgPop.hidden&&!cfgPop.contains(e.target)&&!cfgBtn.contains(e.target))cfgPop.hidden=true});
+addEventListener("keydown",e=>{if(e.key!="Escape")return;if(document.querySelector(".dd.open")){ddClose();return}inboxPop.hidden=cfgPop.hidden=true});
+// 프로젝트별 세션: 한 프로젝트(레일에서 고른 곳, 전체면 모두)의 세션을 작업 내용 카드 그대로 옆으로 늘어놓음.
+// 감독용이라 맨 위 띠로 상태(작업 중 · 질문 · 답변 완료 · 쉬는 중)와 그 상태로 얼마나 됐는지를 크게. 순서는 끌어서 바꾸고 저장
+const PH={ask:["질문 · 승인 대기","#f87171"],wait:["답변 완료 · 확인 필요","var(--acc)"],run:["작업 중","var(--mint)"],idle:["쉬는 중","#71717a"]};
+const phase=s=>asking(s)||s.state=="block"?"ask":s.state=="run"?"run":s.state=="wait"?"wait":"idle";
+let colOrder=JSON.parse(localStorage.colOrder||"[]"),dragId="",shownList=[];
 function renderList(d){
-  const teams=[];for(const s of d)(teams[s.slot]??=[]).push(s);
-  const busy=m=>m.some(s=>s.state!="idle");  // 목록에선 일하는 팀이 위로
-  simple.innerHTML=teams.filter(Boolean).sort((a,b)=>busy(b)-busy(a)).map(m=>{m.sort((a,b)=>a.seat-b.seat);const f=m[0].folder,c=m[0].color,busy=m.filter(s=>s.state!="idle").length;
-    return `<div class="tcard"><h4><span class="pj" style="--pc:${c}" ondblclick="editProject(${esc(JSON.stringify(f))})" title="더블클릭: 정보 수정">${esc(pname(f))}</span>${m.length}명${busy?` · ${busy}명 근무`:""}</h4>${m.map(s=>{
-      const k=kind(s),act=s.state=="idle"?(s.acked?"확인 받음":"쉬는 중")+" · "+ago(s.age):s.state=="wait"?(plain(s.said)||"작업을 마쳤어요"):(s.actions[0]?verb(s.actions[0]):"생각 중");
-      return `<div class="mem ${s.state}${s.id==sel?" on":""}" onclick="pick('${s.id}')" ondblclick="edit('${s.id}')"><span class="dot"></span>
-        <span class="nm" title="${esc(title(s))} · ${esc(s.app)}">${s.stuck?`<span class="stkm" title="${esc(s.stuck)}">!</span>`:""}${appImg(s)}<span class="t">${esc(title(s))}</span></span>${s.state=="wait"||s.state=="block"?`<button class="ok" onclick="event.stopPropagation();ok('${s.id}')">확인</button>`:`<span class="st">${s.label.split(" · ")[0]}</span>`}
-        <span class="ac" title="${esc(act)}">${mtag(s)}${s.state=="run"&&k?`<i>${KLABEL[k]}</i>`:""}${esc(act)}</span></div>`}).join("")}</div>`}).join("")||`<div class="empty">출근한 직원이 없어요</div>`;
+  if(dragId||simple.contains(document.activeElement))return;  // 끄는 중 · 메모 쓰는 중엔 다시 그리지 않음
+  const at=id=>{const i=colOrder.indexOf(id);return i<0?1e9:i},PR={ask:0,wait:1,run:2,idle:3};  // 순서 안 정한 세션은 손 갈 일 많은 순
+  const cols=[...d].sort((a,b)=>(at(a.id)-at(b.id))||(PR[phase(a)]-PR[phase(b)])||a.age-b.age);
+  const n={ask:0,wait:0,run:0,idle:0};cols.forEach(s=>n[phase(s)]++);
+  sumbar.innerHTML=Object.entries(PH).map(([k,[l,c]])=>`<button class="sb${n[k]?"":" zero"}" style="--pc:${c}" onclick="document.querySelector('#simple .k-${k}')?.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})"><i></i>${l}<b>${n[k]}</b></button>`).join("")
+    +(colOrder.length?`<button class="pen" onclick="colOrder=[];localStorage.colOrder='[]';renderList(shownList)">순서 초기화</button>`:"");
+  simple.innerHTML=cols.map(s=>{const k=phase(s),[l,c]=PH[k],how=k=="run"?(s.actions[0]?verb(s.actions[0]):s.label):ago(s.age).replace(" 전","")+(k=="idle"?"째 쉬는 중":"째 대기");
+    const pt=(colors[s.id]||{}).point;
+    return `<div class="col k-${k}${pt?" pt":""}" data-id="${s.id}" style="--pc:${c}${pt?";--pt:"+pt:""}"><div class="colh" draggable="true" title="끌어서 순서 바꾸기"><span class="pst"><i></i>${l}</span><small>${esc(how)}</small>${pf?"":`<span class="pj" style="--pc:${s.color}">${esc(pname(s.folder))}</span>`}</div>${card(s,true)}</div>`}).join("")
+    ||`<div class="empty">출근한 직원이 없어요</div>`;
 }
+simple.ondragstart=e=>{const c=e.target.closest(".col");if(!c)return;dragId=c.dataset.id;c.classList.add("drag");e.dataTransfer.effectAllowed="move"};
+simple.ondragover=e=>{if(!dragId)return;e.preventDefault();const c=e.target.closest(".col"),me=simple.querySelector(".drag");if(!c||!me||c==me)return;
+  const r=c.getBoundingClientRect();simple.insertBefore(me,e.clientX<r.left+r.width/2?c:c.nextSibling)};
+simple.ondragend=()=>{const ids=[...simple.querySelectorAll(".col")].map(c=>c.dataset.id);
+  colOrder=[...ids,...colOrder.filter(id=>!ids.includes(id))];localStorage.colOrder=JSON.stringify(colOrder);dragId="";renderList(shownList)};
 function setView(v){localStorage.view=v;document.body.classList.toggle("list",v=="list");document.querySelectorAll(".vbar .seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
   if(v=="pixel"&&last.length){place();decorate();nav();follow()}}  // 숨겨져 있던 동안 못 맞춘 자리를 바로 맞춤
 setView(localStorage.view||"pixel");
@@ -1168,33 +1348,43 @@ clk();setInterval(clk,1000);
 // 요금제 한도 (5시간 · 주간): 남은 시간 + 초기화 시각
 function resetText(iso){
   const t=new Date(iso);let m=Math.max(0,Math.round((t-Date.now())/60000));const d=Math.floor(m/1440);m-=d*1440;const hh=Math.floor(m/60);m-=hh*60;
-  const left=(d?d+"일 ":"")+(hh?hh+"시간 ":"")+(d?"":m+"분 ")+"후";
+  const left=(d?d+"일 ":"")+(hh?hh+"시간 ":"")+(d?"":m+"분 ")+"남음";
   const hm=t.toTimeString().slice(0,5),today=t.toDateString()==new Date().toDateString();
-  const at=today?hm:`${t.getMonth()+1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]}) ${hm}`;
-  return `${left} · ${at} 초기화`;
+  const at=today?hm:`${t.getMonth()+1}/${t.getDate()} ${hm}`;
+  return `↻ ${at} · ${left}`;  // 짧게: 초기화 시각 · 남은 시간 (요일 · 전체 날짜는 마우스를 올리면)
 }
 // 지금 쓰는 속도 그대로 가면: 한도가 남는지, 언제 바닥나는지
+const evenAt=(v,w)=>v.resets_at?Math.max(0,Math.min(100,Math.round((1-(Date.parse(v.resets_at)-Date.now())/60000/w)*100))):null;  // 기준선: 창이 지난 만큼(%) = 이만큼 썼으면 초기화 때 딱 100%
 function pace(v,w){
-  const u=v.utilization??0,el=w-(Date.parse(v.resets_at)-Date.now())/60000;
-  if(!v.resets_at||el<w*.1||u<=0||u>=100)return "";
+  const u=v.utilization??0,el=w-(Date.parse(v.resets_at)-Date.now())/60000,ev=evenAt(v,w);
+  if(ev==null)return "";
+  const base=`기준 ${ev}%`,tip=`기준 ${ev}% = 창이 ${ev}% 지났어요. 지금까지 이만큼 썼으면 초기화 때 딱 100%가 돼요`;
+  if(el<w*.1||u<=0||u>=100)return `<em title="${tip}">${base}</em>`;
   const proj=u*w/el;
-  if(proj<=100)return `<em title="남는 한도는 초기화되면 사라져요">이 속도면 초기화 때 ${Math.round(proj)}% · ${proj<60?"직원 더 굴려도 돼요":"여유 있음"}</em>`;
+  if(proj<=100)return `<em title="${tip} · 이 속도면 초기화 때 ${Math.round(proj)}% · 남는 한도는 초기화되면 사라져요">${base} · 예상 ${Math.round(proj)}% · ${proj<60?"여유 많음":"여유"}</em>`;
   const t=new Date(Date.now()+(100-u)*el/u*60000),hm=t.toTimeString().slice(0,5);
-  return `<em class="bad">이 속도면 ${t.toDateString()==new Date().toDateString()?hm:`${t.getMonth()+1}/${t.getDate()} ${hm}`}에 바닥나요</em>`;
+  const at=t.toDateString()==new Date().toDateString()?hm:`${t.getMonth()+1}/${t.getDate()} ${hm}`;
+  return `<em class="bad" title="${tip} · 이 속도면 ${at}에 바닥나요">${base} · ${at} 소진 예상</em>`;
 }
+
 let L=null;
 function staleTag(){  // 조회가 막혀 마지막 값을 보여주는 중: 얼마나 묵은 값인지, 왜 막혔는지
   const m=L.ok_at?Math.round((Date.now()/1000-L.ok_at)/60):null,age=m==null?"이전 값":m<60?`${Math.max(1,m)}분 전 값`:m<1440?`${Math.round(m/60)}시간 전 값`:`${Math.round(m/1440)}일 전 값`;
   const login=String(L.err||"").startsWith("로그인");  // 토큰 만료: 터미널에서 claude를 한 번 쓰면 풀림
-  return `<span class="stale${m==null||m>=60||login?" old":""}" title="${esc((L.err||"사용량 조회 실패")+(L.why?" · "+L.why:"")+" · 5분마다 다시 조회해요")}">${login?"로그인 만료 · ":""}${age}</span>`}
+  return `<span class="stale${m==null||m>=60||login?" old":""}" title="${esc((L.err||"사용량 조회 실패")+(L.why?" · "+L.why:"")+" · 자동으로 다시 조회해요")}">${login?"로그인 만료 · ":""}${age}</span>`}
+let limOpen=false;
 function drawLim(){
   if(!L)return;
   if(L.error){limits.innerHTML=`<span title="${esc(L.why||L.error)}">한도 정보 없음 · ${esc(L.error)}</span>`;return}
-  limits.innerHTML=[["5시간",L.five_hour,300],["주간",L.seven_day,10080],...(L.scoped||[]).map(x=>[x.name,x,10080])].filter(x=>x[1]).map(([n,v,w])=>{
+  const one=([n,v,w])=>{
     if(v.resets_at&&Date.parse(v.resets_at)<Date.now())  // 마지막 값 이후 이미 초기화됨 → 옛날 %는 틀린 값이라 안 보여줌
       return `<div class="lim" style="--lc:var(--mint)"><span>${n}</span><div class="bar"><i style="width:0"></i></div><b>—</b><small>초기화됨 · 새 값 기다리는 중</small></div>`;
     const u=Math.round(v.utilization??0),lc=u<50?"var(--mint)":u<80?"var(--amber)":"#ef4444";
-    return `<div class="lim" style="--lc:${lc}"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u)}%"></i></div><b>${u}%</b><small>${v.resets_at?resetText(v.resets_at):""}</small>${pace(v,w)}</div>`}).join("")+(L.stale?staleTag():"");
+    return `<div class="lim" style="--lc:${lc}"${v.est?` title="조회가 막혀 이 컴퓨터에서 쓴 토큰으로 어림한 값이에요 · 웹 채팅 등은 빠져요"`:""}><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u)}%"></i>${evenAt(v,w)!=null?`<u style="left:${evenAt(v,w)}%" title="기준선: 지금까지 이만큼 썼으면 초기화 때 딱 100%"></u>`:""}</div><b>${v.est?"~":""}${u}%</b><small${v.resets_at?` title="${new Date(v.resets_at).toLocaleString(LANG=="en"?"en-US":"ko-KR",{month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"})}"`:""}>${[v.est&&"어림",v.resets_at&&resetText(v.resets_at)].filter(Boolean).join(" · ")}</small>${pace(v,w)}</div>`};
+  const sc=(L.scoped||[]).filter(Boolean);
+  limits.innerHTML=[["5시간",L.five_hour,300],["주간",L.seven_day,10080]].filter(x=>x[1]).map(one).join("")
+    +(sc.length?`<details class="limx"${limOpen?" open":""} ontoggle="limOpen=this.open"><summary>모델별 한도 <b>${sc.map(x=>`${esc(x.name)} ${Math.round(x.utilization??0)}%`).join(" · ")}</b></summary>${sc.map(x=>one([x.name,x,10080])).join("")}</details>`:"")
+    +(L.stale?staleTag():"");
 }
 async function lim(){try{L=await (await fetch("/api/limits")).json()}catch(e){}drawLim();drawHour(last)}
 // 06 사용 기록: 날짜별 토큰(daily.json). 막대 하나 = 하루, 위에 올리면 그날 내역
@@ -1211,7 +1401,7 @@ function drawUsage(){
   const days=[];for(const d=new Date(start.getFullYear(),start.getMonth(),start.getDate());d<=end;d.setDate(d.getDate()+1))days.push(kday(d));
   const tot=k=>U[k]?U[k].tok.reduce((a,b)=>a+b,0):0,max=Math.max(1,...days.map(tot)),used=days.filter(tot),all=uSum(days).reduce((a,b)=>a+b,0);
   const sum=`${udays?"최근 "+udays+"일":"전체 "+days.length+"일"} · <b>${fmt(all)}</b> 토큰 · 쓴 날 ${used.length}일 · 쓴 날 평균 ${fmt(used.length?all/used.length:0)}`;
-  uread.innerHTML=sum;
+  uread.innerHTML=sum;drawMenu();
   uchart.style.gap=days.length>60?"0":"";  // 날이 많으면 틈 없이 (좁은 화면에서 막대가 사라지지 않게)
   uchart.innerHTML=days.map(k=>`<i data-k="${k}"${k===kday(end)?' class="today"':""}><u style="height:${tot(k)/max*100}%"></u></i>`).join("");
   uchart.onmouseover=e=>{const i=e.target.closest("i");if(i)uread.innerHTML=uLine(i.dataset.k)};
@@ -1226,7 +1416,9 @@ lim();setInterval(lim,60000);setInterval(drawLim,30000);
 const EN={
 "결재함":"Inbox","최근 1시간":"Last 1h","6시간":"6h","24시간":"24h","7일":"7d","30일":"30d","90일":"90d","모두 확인":"Ack all",
 "실시간 업무 보고":"Live feed","누르면 그 직원 보기":"Click to view the employee","사무실":"Office","회사 이름":"Company name","인테리어":"Interior","소품":"Props",
-"회사 설정":"Company","직원을 누르면 작업 내용":"Click an employee for details","더블클릭은 정보 수정":"double-click to edit","그림":"Map","목록":"List","프로젝트":"Projects",
+"회사 설정":"Company","직원을 누르면 작업 내용":"Click an employee for details","더블클릭은 정보 수정":"double-click to edit","그림":"Map","프로젝트별 세션":"Sessions by project","보여줄 기간":"Time range","테마":"Theme","바로가기":"Go to","한국어":"한국어","네이비":"Navy","라이트":"Light","마지막 답변":"Last reply","목차":"Contents","포인트 색":"Point color","막대 하나가 5분이에요. 파일 읽기 · 명령 실행 같은 작업을 몇 번 했는지, 그리고 지난 1시간 동안 모든 세션이 쓴 토큰 중 이 세션 몫이에요.":"Each bar is 5 minutes. How many actions (reading files, running commands) it took, and this session's share of all tokens used in the last hour.",
+"오늘 이 세션이 쓴 토큰 합계예요. 대부분은 대화를 다시 읽는 캐시예요. 출력은 Claude가 실제로 쓴 글 · 코드의 양이에요.":"Tokens this session used today. Most are cache re-reads of the conversation; output is what Claude actually wrote.",
+"Claude가 이 대화를 한 번에 기억하는 양이에요. 꽉 차면 앞부분을 자동으로 요약하는데, 그때 세부 내용을 잊을 수 있어요. 높으면 새 세션으로 시작하는 게 좋아요.":"How much of Claude's memory this conversation fills. When full, older parts get summarized and details can be lost. When it's high, consider a new session.","크게 보기":"Expand","크게":"Expand","메모":"Memo","다음에 보낼 말 · 이 브라우저에만 저장":"next message · saved in this browser","여기에 적어 두세요":"Write it here","닫기 · ESC":"Close · ESC","각 숫자가 뭔지 보기":"What do these numbers mean?","와인":"Wine","자정":"Midnight","모델별 한도":"Per-model limits","기본":"Default","페이지":"Page","언어":"Language","알림":"Alerts","여유 많음":"plenty left","여유":"on track","프로젝트":"Projects",
 "사무실 지도: 누르고 WASD로 걷기":"Office map: click, then walk with WASD","로비":"Lobby","휴게실":"Lounge","사장":"Boss","지도를 누르면":"Click the map, then","로 걸어요":" to walk",
 "축소 (−)":"Zoom out (−)","확대 (+)":"Zoom in (+)","층 전체 보기 (0)":"Whole floor (0)","전체":"All","사장 이름":"Boss name","옷":"Outfit","걷기":"Walking","사장 설정":"Boss",
 "결재 내역":"Review log","최근 30건":"Last 30","사용 기록":"Usage","직원 명부":"Roster","쉬는 직원을 화면에서 빼요. 그 세션을 다시 쓰면 저절로 돌아와요":"Takes idle employees off the screen. They come back when you use the session again",
@@ -1264,11 +1456,11 @@ const EN={
 "서버가 예전 버전이에요":"The server is outdated","서버 창을 닫고 다시 켜 주세요":"close the server window and start it again","서버":"Server","서버가 꺼져 있어요":"The server is off",
 "서버를 다시 켜 주세요":"start the server again","코딩":"Coding","웹":"Web","읽기":"Reading","글쓰기":"Writing","영상":"Video","게임":"Games","대화":"Chat",
 "작업을 마쳤어요":"Finished","남는 한도는 초기화되면 사라져요":"unused limit is lost at reset","직원 더 굴려도 돼요":"room to run more employees","여유 있음":"plenty left",
-"이전 값":"previous value","로그인":"Login","사용량 조회 실패":"Usage lookup failed","5분마다 다시 조회해요":"retries every 5 min","로그인 만료":"Login expired","5시간":"5h","주간":"Weekly",
+"이전 값":"previous value","로그인":"Login","사용량 조회 실패":"Usage lookup failed","자동으로 다시 조회해요":"retries automatically","어림":"est.","메모":"Note","다음에 보낼 말 적어두기":"jot down what to send next","복사해서 그 세션 입력창에 붙여 넣으세요":"copy, then paste into that session","복사":"Copy","질문 · 승인 대기":"Asking","확인 필요":"needs a look","째 대기":" waiting","째 쉬는 중":" idle","끌어서 순서 바꾸기":"drag to reorder","순서 초기화":"Reset order","조회가 막혀 이 컴퓨터에서 쓴 토큰으로 어림한 값이에요":"lookup is blocked, so this is estimated from tokens used on this computer","웹 채팅 등은 빠져요":"web chat etc. not included","터미널에서 claude를 한 번 켜면 갱신돼요":"open claude in a terminal once to refresh","로그인 만료":"Login expired","5시간":"5h","주간":"Weekly",
 "초기화됨":"Reset","새 값 기다리는 중":"waiting for a new value","사용 안 함":"unused","토큰":"tokens","입력":"input",
 "맡긴 일 기다리는 중":"Waiting on delegated work","질문·계획 승인 대기":"Waiting for an answer or plan approval","답변 완료":"Answered","입력 대기":"waiting for input",
 "승인 대기 중일 수 있음":"May be awaiting approval","긴 작업 중":"Long task running","작업 중":"Working","도구가 계속 실패해요":"Tools keep failing","확인 완료":"Acknowledged",
-"로그인 정보 없음":"No login info","Claude Code를 한 번 실행하면 갱신돼요":"run Claude Code once to refresh","조회가 잠깐 막힘":"Lookup briefly blocked","조회 실패":"Lookup failed",
+"로그인 정보 없음":"No login info","Claude Code를 한 번 실행하면 갱신돼요":"run Claude Code once to refresh","조회가 잠깐 막힘":"Lookup briefly blocked","조회가 잠깐 막힘 (429)":"Lookup briefly blocked (429)","조회 실패":"Lookup failed",
 "커밋":"Commit","PR 만들기":"Create PR","머지":"Merge","CI 고치기":"Fix CI","리뷰 반영":"Address review","충돌 해결":"Resolve conflicts","확인하기":"Verify","보관":"Archive","새 세션":"New session",
 };
 const DAY="일월화수목금토",DAYEN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -1276,18 +1468,18 @@ const ENRX=[  // 숫자가 들어간 문구: 한 칸(" · " 사이)씩 차례로
 [/^(\d+)월 (\d+)일 \(([일월화수목금토])\)$/,(_,m,d,w)=>`${DAYEN[DAY.indexOf(w)]}, ${MON[m-1]} ${d}`],
 [/\(([일월화수목금토])\)/g,(_,w)=>` ${DAYEN[DAY.indexOf(w)]}`],
 [/^질문 중 (\d+)명: 골라 주세요$/,"$1 asking: pick one"],[/^최근 1시간 (\d+)건$/,"last hour: $1"],[/^활동 (\d+)건$/,"$1 events"],[/^결재 (\d+)건$/,"$1 to review"],
-[/^퇴근한 (\d+)명 다시 부르기$/,"Call back $1 sent home"],[/^(\d+)명 근무 중$/,"$1 working"],[/^(\d+)명 근무$/,"$1 working"],[/^그 밖에 (\d+)명$/,"$1 others"],[/^(\d+)명$/,"$1"],[/^(\d+)건$/,"$1"],
+[/^오늘 (\d+)건$/,"$1 today"],[/^작업 (\d+)번$/,"$1 actions"],[/^전체의 (\d+)%$/,"$1% of all"],[/^그중 출력 (.+)$/,"output $1"],[/^최근 작업 (\d+)개$/,"Recent actions ($1)"],[/^마지막 활동 (.+)$/,"last active $1"],[/^오늘 ([\d.]+[KMB]?)$/,"$1 today"],[/^(\d+)명 근무$/,"$1 working"],[/^퇴근한 (\d+)명 다시 부르기$/,"Call back $1 sent home"],[/^(\d+)명 근무 중$/,"$1 working"],[/^(\d+)명 근무$/,"$1 working"],[/^그 밖에 (\d+)명$/,"$1 others"],[/^(\d+)명$/,"$1"],[/^(\d+)건$/,"$1"],
 [/^최근 1시간 사용량\(5분 칸, 모든 직원 같은 눈금\)$/,"Last hour usage (5-min bins, same scale for everyone)"],
 [/^사용량 (.+)%$/,"$1% of usage"],[/^쓴 양의 (.+)%$/,"$1% of usage"],[/^5시간 한도의 약 (.+)%$/,"~$1% of the 5h limit"],[/^한도 (.+)%$/,"limit $1%"],
 [/^(.+)부터 지금까지$/,"Since $1"],[/^입력 (.+)$/,"input $1"],[/^캐시 쓰기 (.+)$/,"cache write $1"],[/^캐시 읽기 (.+)$/,"cache read $1"],[/^출력 (.+)$/,"output $1"],
 [/^(.+) 토큰$/,"$1 tokens"],[/^(.+) 토큰 \(출력 (.+)$/,"$1 tokens (output $2"],[/^캐시 읽기 (.+)\)$/,"cache read $1)"],
 [/^약 (.+)에서 자동 요약$/,"auto-summary at ~$1"],[/^지금까지 (\d+)번 요약됨$/,"summarized $1× so far"],[/^(.+) 폴더 직원 모두$/,"everyone in $1"],
-[/^최근 6번 중 (\d+)번$/,"$1 of the last 6"],[/^(\d+)분째 소식이 없어요$/,"no news for $1m"],[/^(.+)째 기다리는 중$/,"waiting $1"],[/^(\d+)분 뒤 다시$/,"retry in $1m"],
+[/^최근 6번 중 (\d+)번$/,"$1 of the last 6"],[/^(\d+)분째 소식이 없어요$/,"no news for $1m"],[/^(.+)째 기다리는 중$/,"waiting $1"],[/^(\d+)분 뒤 다시$/,"retry in $1m"],[/^(\d+)시간 뒤 다시$/,"retry in $1h"],
 [/^이 속도면 초기화 때 (.+)%$/,"at this pace, $1% by reset"],[/^이 속도면 (.+)에 바닥나요$/,"at this pace, runs out at $1"],[/^(.+) 초기화$/,"resets $1"],
 [/^한도 정보 없음$/,"No limit info"],[/^최근 (\d+)일$/,"Last $1 days"],[/^전체 (\d+)일$/,"All $1 days"],[/^쓴 날 (\d+)일$/,"$1 active days"],[/^쓴 날 평균 (.+)$/,"avg $1 per active day"],
 [/ 외 (\d+)개/," +$1 more"],[/^(\d+)분 전 값$/,"value from $1m ago"],[/^(\d+)시간 전 값$/,"value from $1h ago"],[/^(\d+)일 전 값$/,"value from $1d ago"],
 [/(\d+)초 전/g,"$1s ago"],[/(\d+)분 전/g,"$1m ago"],[/(\d+)시간 전/g,"$1h ago"],[/(\d+)일 전/g,"$1d ago"],
-[/^([\d일시간분 ]+?)\s*후$/,"in $1"],[/(\d+)일(?![가-힣])/g,"$1d"],[/(\d+)시간/g,"$1h"],[/(\d+)분/g,"$1m"],[/(\d+)초/g,"$1s"],
+[/^([\d일시간분 ]+?)\s*후$/,"in $1"],[/^([\d일시간분 ]+?)\s*남음$/,"$1 left"],[/^예상 (\d+)%$/,"proj. $1%"],[/^기준 (\d+)%$/,"pace $1%"],[/^(.+) 소진 예상$/,"runs out $1"],[/(\d+)일(?![가-힣])/g,"$1d"],[/(\d+)시간/g,"$1h"],[/(\d+)분/g,"$1m"],[/(\d+)초/g,"$1s"],
 ];
 const HAN=/[가-힣]/,trPart=p=>EN[p]??EN[p.replace(/ \d+$/,"")]?.concat(p.match(/ \d+$/)?.[0])??(p.length>40?p:ENRX.reduce((a,[r,t])=>HAN.test(a)?a.replace(r,t):a,p));  // 긴 글은 직원이 쓴 내용이라 숫자 규칙을 안 씀
 function tr(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),c=m[2];if(!HAN.test(c))return s;
@@ -1298,7 +1490,7 @@ function trNode(n){if(n.nodeType==3){if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.pare
 function trTree(r){trNode(r);if(r.nodeType!=1)return;const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())trNode(n)}
 if(LANG=="en"){trTree(document.body);new MutationObserver(ms=>{for(const m of ms)m.type=="childList"?m.addedNodes.forEach(trTree):trNode(m.target)})
   .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA})}
-function setLang(){localStorage.lang=LANG=="en"?"ko":"en";location.reload()}
+
 // 번역 빠진 글자 찾기(개발용): 콘솔에서 trMissing()
 const trMissing=()=>{const o=new Set,w=document.createTreeWalker(document.body,5);let n;while(n=w.nextNode()){if(n.nodeType==3){if(HAN.test(n.data)&&!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))o.add(n.data.trim())}else for(const a of TRA){const v=n.getAttribute(a);if(v&&HAN.test(v))o.add("@"+a+": "+v)}}return[...o]};
 </script>

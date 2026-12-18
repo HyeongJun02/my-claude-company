@@ -4,17 +4,18 @@
 """
 from collections import Counter, defaultdict
 import json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path.home() / ".claude" / "projects"
 PORT = 8787
-VERSION = "1.7.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
+VERSION = "1.8.0"  # 릴리스할 때 CHANGELOG.md 와 함께 올림
 DAILY = HERE / "daily.json"  # 날짜별 토큰 합계. Claude Code가 30일 지난 기록을 지워도 여기엔 남음
 PREFS = HERE / "prefs.json"  # 별명·색·책상 자리·확인 상태·결재 내역 (모든 창이 같은 값을 봄)
 CRED = Path.home() / ".claude" / ".credentials.json"
+RATES = HERE / "rate_limits.json"  # Claude Code 상태줄이 넘겨준 5시간·주간 한도 (--statusline)
 TAIL_BYTES = 512 * 1024  # 현재 상태는 꼬리만 읽음(파일이 수백 MB). 제목·토큰은 아래 scan()이 전체를 이어 읽음
 APPS = {"claude-desktop": "데스크톱 앱", "claude-vscode": "VS Code", "cli": "터미널"}
 KEYS = ("description", "file_path", "command", "pattern", "url", "path", "query", "prompt")
@@ -511,16 +512,51 @@ def oauth_token():
         return os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
 
 
+def save_rates(raw):
+    """상태줄 명령(python claude_monitor.py --statusline): Claude Code가 응답마다 넘겨주는 한도를 파일로 남김.
+    Pro·Max 구독일 때만, 세션의 첫 응답 뒤부터 들어옴. 아무것도 출력하지 않아 상태줄은 비어 있음."""
+    rl = (json.loads(raw) or {}).get("rate_limits") or {}
+    w = {k: {"utilization": v["used_percentage"], "resets_at": datetime.fromtimestamp(v["resets_at"], timezone.utc).isoformat()}
+         for k, v in rl.items() if k in ("five_hour", "seven_day") and isinstance(v, dict)
+         and v.get("used_percentage") is not None and v.get("resets_at")}
+    if w:
+        tmp = RATES.with_suffix(f".{os.getpid()}.tmp")  # 세션 여러 개가 동시에 써도 안 섞이게
+        tmp.write_text(json.dumps(dict(w, at=time.time())), encoding="utf-8")
+        os.replace(tmp, RATES)
+
+
+def _save_limits():
+    tmp = LIMCACHE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(_limits, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, LIMCACHE)
+
+
 def limits():
-    """5시간·주간 한도(%). Claude Code 로그인 토큰으로 Anthropic 사용량 API를 조회(3분 캐시, 실패하면 5분+ 쉼).
+    """5시간·주간 한도(%). Claude Code 상태줄이 최근(10분 안)에 넘겨준 값이 있으면 그걸 씀 → API를 안 불러 429에 안 막힘.
+    없으면 Claude Code 로그인 토큰으로 Anthropic 사용량 API를 조회(3분 캐시, 실패하면 5분+ 쉬고 429가 이어지면 1·2·4·8시간).
     토큰은 api.anthropic.com 으로만 보내고, 브라우저로는 절대 내보내지 않음."""
+    try:
+        sl = json.loads(RATES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        sl = None
+    if sl and time.time() - sl["at"] < 600:
+        old = _limits[1] or {}
+        if sl["at"] > old.get("ok_at", 0):
+            out = {k: v for k, v in old.items() if k not in ("error", "stale", "err", "why")}
+            out.update({k: sl[k] for k in ("five_hour", "seven_day") if k in sl})
+            out["prev5"] = _prev5(old, out)
+            out["ok_at"] = sl["at"]
+            _calibrate(out, old)
+            _limits[1] = out
+            _save_limits()
+        return _estimate(_limits[1])  # ponytail: 모델별 주간 한도(scoped)는 상태줄에 없어 마지막 API 값 그대로
     try:
         fresh_login = CRED.stat().st_mtime > _limits[2]  # 그 사이 Claude Code가 로그인 토큰을 갱신함
     except OSError:
         fresh_login = False
     failed = "error" in (_limits[1] or {}) or (_limits[1] or {}).get("stale")
     if time.time() < _limits[0] and not (fresh_login and failed):  # 막혀 있다가 로그인 토큰이 새로 생기면 바로 다시 조회
-        return _left(_limits[1])
+        return _left(_estimate(_limits[1]))
     wait = 0
     try:
         token = oauth_token()
@@ -541,34 +577,93 @@ def limits():
             why = json.loads(e.read()).get("error", {}).get("message", "")[:80]
         except Exception:
             why = ""
-        wait = int(e.headers.get("retry-after") or 0) if e.code == 429 else 0
-        out = {"error": "로그인 만료 · Claude Code를 한 번 실행하면 갱신돼요" if e.code == 401
+        wait = max(1, int(e.headers.get("retry-after") or 0)) if e.code == 429 else 0  # 429면 0이 아님
+        out = {"error": "로그인 만료 · 터미널에서 claude를 한 번 켜면 갱신돼요" if e.code == 401
                else "조회가 잠깐 막힘 (429)" if e.code == 429 else f"조회 실패 ({e.code})", "why": why}
     except Exception:
         out = {"error": "조회 실패"}
     now = time.time()
     if "error" in out:
-        backoff = max(300, wait)
+        # 429가 이어지면 1·2·4·8시간으로 점점 오래 쉼: 막힌 동안 다시 두드리면 막힘이 계속 늘어나는 듯함
+        blocks = (_limits[1] or {}).get("blocks", 0) + 1 if wait else 0
+        backoff = max(300, wait) * 2 ** min(max(blocks - 1, 0), 3)
         if _limits[1] and "error" not in _limits[1]:
             out = dict(_limits[1], stale=True, err=out["error"], why=out.get("why", ""))  # 실패하면 마지막 값을 계속 보여주되, 왜 막혔는지도 같이
+        out["blocks"] = blocks
         _limits[:] = [now + backoff, out, now]
     else:
         out["prev5"] = _prev5(_limits[1] or {}, out)
         out["ok_at"] = now  # 마지막으로 제대로 받은 시각 → 화면에 "몇 시간 전 값"
+        _calibrate(out, _limits[1] or {})
         _limits[:] = [now + 180, out, now]  # 3분마다 (한도 %는 천천히 변함)
-    tmp = LIMCACHE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(_limits, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, LIMCACHE)
-    return _left(out)
+    _save_limits()
+    return _left(_estimate(out))
+
+
+def _ts(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def _iso(t):
+    return datetime.fromtimestamp(t, timezone.utc).isoformat()
+
+
+def _m5(since):
+    """since 이후 바뀐 모든 기록(서브에이전트 포함)의 5분 칸별 가중 토큰. 칸은 최근 10시간치만 남아 있음."""
+    out = Counter()
+    for p in [*ROOT.glob("*/*.jsonl"), *ROOT.glob("*/*/subagents/*.jsonl")]:
+        try:
+            if p.stat().st_mtime < since:
+                continue
+        except OSError:
+            continue
+        for k, v in list(scan(p)["m5"].items()):
+            out[k] += v
+    return out
+
+
+def _used(m5, a, b):
+    return sum(v for k, v in m5.items() if a <= k * 300 < b)
+
+
+def _calibrate(out, old):
+    """제대로 받은 5시간 % ÷ 그 창에서 이 컴퓨터가 쓴 토큰 = 토큰 하나가 한도를 몇 % 닳게 하나. 막혔을 때 어림에 씀.
+    % 가 작으면 반올림 오차가 커서 5% 이상일 때만 새로 잼."""
+    f = out.get("five_hour") or {}
+    u, rs = f.get("utilization_precise", f.get("utilization")), _ts(f.get("resets_at"))
+    w = _used(_m5(rs - 18000), rs - 18000, rs) if u and u >= 5 and rs else 0
+    out["per_tok"] = u / w if w else old.get("per_tok")
+
+
+def _estimate(d):
+    """조회가 막혀 값이 묵었거나 그 사이 창이 초기화됐으면: 마지막 진짜 값 + 그 뒤 쓴 토큰 × per_tok 로 5시간 % 를 어림.
+    새 창은 초기화 뒤 첫 사용 시각(정시로 내림)에 시작한다고 봄. 이 컴퓨터 밖(웹 채팅 등)에서 쓴 양은 빠져 실제보다 낮을 수 있음.
+    ponytail: 칸이 10시간치뿐이라 10시간 넘게 막히면 그 앞의 사용량은 못 셈."""
+    if not d or "error" in d or not d.get("per_tok") or not d.get("ok_at"):
+        return d
+    now, r, f = time.time(), d["per_tok"], d.get("five_hour") or {}
+    rs = _ts(f.get("resets_at"))
+    if not rs or (not d.get("stale") and rs > now):
+        return d
+    m5 = _m5(min(d["ok_at"], rs - 18000))
+    u, t, prev = f.get("utilization_precise", f.get("utilization")) or 0, d["ok_at"], d.get("prev5")
+    while rs <= now:  # 막혀 있는 동안 지나간 창들
+        prev = {"utilization": min(100, u + r * _used(m5, t, rs)), "resets_at": _iso(rs), "est": True}
+        nxt = min((k * 300 for k, v in m5.items() if k * 300 >= rs and v), default=None)
+        if nxt is None:  # 초기화 뒤로 아직 안 씀
+            return dict(d, five_hour={"utilization": 0, "resets_at": None, "est": True}, prev5=prev)
+        t = nxt // 3600 * 3600
+        rs, u = t + 18000, 0
+    return dict(d, five_hour={"utilization": min(100, u + r * _used(m5, t, now)), "resets_at": _iso(rs), "est": True}, prev5=prev)
 
 
 def _prev5(old, new):
     """5시간 창이 바뀌면 끝난 창의 마지막 % 를 남겨 둠 → 화면의 '지난 5시간 한도 N%'. 초기화 전 마지막 조회 값이라 최대 3분 늦음."""
     def at(x):
-        try:
-            return datetime.fromisoformat(str((x.get("five_hour") or {}).get("resets_at")).replace("Z", "+00:00")).timestamp()
-        except ValueError:
-            return None
+        return _ts((x.get("five_hour") or {}).get("resets_at"))
     a, b = at(old), at(new)
     if a and (b is None or abs(a - b) > 600):  # 초기화 시각이 바뀜 = 새 창
         return {"utilization": old["five_hour"].get("utilization"), "resets_at": old["five_hour"]["resets_at"]}
@@ -578,7 +673,8 @@ def _prev5(old, new):
 def _left(out):
     """429면 '몇 분 뒤 다시'를 지금 기준으로 다시 셈 (저장된 문구에 분을 박아 두면 그대로 멈춰 있음)."""
     if out and str(out.get("error", "")).startswith("조회가 잠깐 막힘"):
-        out = dict(out, error=f"조회가 잠깐 막힘 (429) · {max(1, round((_limits[0] - time.time()) / 60))}분 뒤 다시")
+        m = max(1, round((_limits[0] - time.time()) / 60))
+        out = dict(out, error=f"조회가 잠깐 막힘 (429) · {f'{m}분' if m < 90 else f'{round(m / 60)}시간'} 뒤 다시")
     return out
 
 
@@ -702,6 +798,12 @@ def serve():
     srv.serve_forever()
 
 
+if __name__ == "__main__" and sys.argv[1:] == ["--statusline"]:
+    try:
+        save_rates(sys.stdin.buffer.read())
+    except Exception:
+        pass  # 상태줄은 조용히: 실패해도 Claude Code 화면에 오류를 띄우지 않음
+    sys.exit()
 if __name__ == "__main__":
     if os.environ.get("CLAUDE_MONITOR_CHILD"):
         serve()

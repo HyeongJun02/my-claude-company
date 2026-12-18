@@ -2,6 +2,7 @@
 prefs.json
 daily.json
 limits_cache.json
+rate_limits.json
 
 __pycache__/
 *.zip

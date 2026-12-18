@@ -13,7 +13,7 @@ You are the boss and every session is an employee. Busy employees sit at their d
 - **Every** session in one place: the desktop app, VS Code and the terminal
 - Nothing to install: the Python standard library plus one HTML file
 - Only opens on your own computer (127.0.0.1)
-- Korean and English UI: switch with the **EN / KO** button in the header (follows your browser language at first)
+- Korean and English UI and six themes (Default · Light · Page · Navy · Wine · Midnight): change them in **⚙ Settings** at the bottom of the sidebar
 
 Changes are listed in [CHANGELOG.md](CHANGELOG.md) (in Korean).
 
@@ -61,40 +61,54 @@ Each project gets a room, and employees sit at partitioned desks in groups of fo
 | + − · mouse wheel | Zoom in · out (the wheel zooms around the cursor) |
 | Drag the empty floor | Pan the view (the camera follows the boss again once you walk) |
 
-Clicking an employee or their computer also opens the details. Drag an employee to another seat in the same room to move them (swapping if the seat is taken). Click the list on the left or a plaque to jump to that room. Drag a room's plaque onto another room to swap the two, or onto a "Move here" slot at the end of a row to move it between the rows above and below the hallway. Click the pushpin on a plaque to keep the room in place, empty, even after everyone goes home. Switch to "List" to see cards instead of the map.
+Clicking an employee or their computer also opens the details. Drag an employee to another seat in the same room to move them (swapping if the seat is taken). Click the list on the left or a plaque to jump to that room. Drag a room's plaque onto another room to swap the two, or onto a "Move here" slot at the end of a row to move it between the rows above and below the hallway. Click the pushpin on a plaque to keep the room in place, empty, even after everyone goes home. Clicking an employee shows their details in the panel on the right of the office.
+
+## Sessions by project
+
+Switch the office to **Sessions by project** (top right) to lay every session out side by side, one column each. It's made for running several sessions in one project: you can see at a glance who's done and who's stuck on a question.
+
+- The band on top of each column shows the state and how long it's been like that: 🔴 asking · awaiting approval, 🟠 done · needs review, 🟢 working, ⚪ idle (dimmed). Chips above count each state; click one to jump there
+- Drag a band to reorder the columns (saved). Pick a **point color** in the employee settings and the column gets a stripe in that color, so you can tell roles like prep · build · test apart
+- Each card: last reply (**Expand** opens it in a large window with a table of contents) · the numbers (**?** explains each one) · recent actions · **Memo** (jot down what to send next; expand · copy, saved in this browser only) · copy the resume command
 
 ## Screen layout
 
 | Area | Shows |
 |---|---|
-| **Header** | 5-hour · weekly · per-model usage limits and when you'll run out at this pace, the inbox, alerts, language |
+| **Sidebar** | Inbox · Go to (01–06 with today's numbers) · Projects (drag to reorder) · 5-hour · weekly limits and ⚙ Settings pinned at the bottom. Click a group title to fold it. On narrow screens it becomes a top bar |
+| **Limit bars** | The white line is the **pace line**: how much of the window has passed, so using that much means exactly 100% at the reset. Below: pace · projected % at the reset (or when you'll run out). Per-model limits are folded |
 | **01 Live feed** | What every session just did |
-| **02 Office** | The map above |
-| **03 Details** | Last answer · recent work · tokens today · model and effort · context (how close it is to auto-summary) |
-| **04 Review log** | What you've acknowledged |
-| **05 Usage** | Who used how much in the previous or current 5-hour window (since the reset) or the last hour, and what share of the 5-hour limit that is; daily token usage |
-| **06 Roster** | A table of every session: state · last-hour usage · tokens today |
-| **07 Work log** | Summaries sessions left when they finished, by date and project |
+| **02 Office** | The map above, with the selected employee's details on the right (last answer · recent work · tokens today · model and effort · context). Can switch to Sessions by project |
+| **03 Review log** | What you've acknowledged |
+| **04 Usage** | Who used how much in the previous or current 5-hour window (since the reset) or the last hour, and what share of the 5-hour limit that is; daily token usage |
+| **05 Roster** | A table of every session: state · last-hour usage · tokens today |
+| **06 Work log** | Summaries sessions left when they finished, by date and project |
 
 ## Settings
 
 - **Company** (above the office): company name · interior · props
 - **Boss** (bottom right of the office): name · outfit (from a suit to a swimsuit or Santa) · outfit colors (presets or your own) · hair · sunglasses · walking speed · walk through walls · WASD anywhere
-- **Employee** (Settings in the details, or double-click an employee): employee name · project name · uniform colors
-- **Send home**: take sessions you're not using off the screen with Send home in the details (or Send all idle home in 06 Roster). Transcripts are not deleted, and the employee comes back when you use the session again.
-- **Language**: the EN / KO button in the header. Names you typed and what the sessions wrote stay as they are.
+- **Employee** (Settings in the details, or double-click an employee): employee name · project name · uniform colors · point color
+- **⚙ Settings** (bottom of the sidebar): alerts · language · theme · time range, plus shortcuts to the company and boss settings
+- **Send home**: take sessions you're not using off the screen with Send home in the details (or Send all idle home in 05 Roster). Transcripts are not deleted, and the employee comes back when you use the session again.
+- **Language**: in ⚙ Settings. Names you typed and what the sessions wrote stay as they are.
 
 ## Privacy
 
 - **Reads**: the Claude Code transcripts on this computer (`~/.claude/projects`)
-- **Stores**, inside this folder: `prefs.json` (nicknames · colors · review log), `daily.json` (daily usage), `limits_cache.json` (limit %)
-  → Delete these three files before handing the folder to someone else. (They're in `.gitignore`, so they never go to git.)
+- **Stores**, inside this folder: `prefs.json` (nicknames · colors · review log), `daily.json` (daily usage), `limits_cache.json` (limit %), `rate_limits.json` (limit % from the status line, only if you connect it)
+  → Delete these files before handing the folder to someone else. (They're in `.gitignore`, so they never go to git.)
 - **Sends out**: your Claude Code login token, only to `api.anthropic.com`, to read your usage limits. The token never appears in the browser.
+- Memos, the theme and the column and project order are kept in the browser (localStorage) only.
 - The server only listens on 127.0.0.1, so other devices on the same Wi-Fi can't connect.
 
 ## Good to know
 
-- **The usage limit bars** use an API Anthropic hasn't published. If it changes or gets blocked you'll see "No limit info", and everything else keeps working. Asking too often can get you blocked for about an hour, so it checks only once every 3 minutes.
+- **The usage limit bars** use an API Anthropic hasn't published. If it changes or gets blocked you'll see "No limit info", and everything else keeps working. Asking too often can get you blocked, so it checks only once every 3 minutes, and if it's blocked it waits longer each time (1 · 2 · 4 · 8 hours). Meanwhile it shows an estimate like `~5%` from the tokens used on this computer (web chats aren't counted).
+- **Status line bridge (optional)**: if you use Claude Code in a terminal, add this to `~/.claude/settings.json` and the limits Claude Code passes along with each reply are used instead of the API (Pro · Max only; the desktop app doesn't seem to run status lines). The status line itself stays empty.
+  ```json
+  "statusLine": {"type": "command", "command": "python \"/path/to/this/folder/claude_monitor.py\" --statusline"}
+  ```
 - **On a Mac** the login lives in the Keychain, so the first time it reads the limits you may get a "Keychain access" prompt. If you deny it, only the limit bars disappear.
 - The choice box, the work log, and seating sub-sessions at their parent's desk only apply to sessions opened in the Claude **desktop app**.
 - States (working · needs review · awaiting approval) are guessed from the transcripts, so they're occasionally wrong.
